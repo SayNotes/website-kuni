@@ -1,4 +1,5 @@
 import { CaraKerja } from "@/components/CaraKerja";
+import { CommandMenuProvider } from "@/components/CommandMenu";
 import { Contoh } from "@/components/Contoh";
 import { Faq } from "@/components/Faq";
 import { Harga } from "@/components/Harga";
@@ -10,7 +11,7 @@ import { Produk } from "@/components/Produk";
 
 export default function Home() {
   return (
-    <>
+    <CommandMenuProvider>
       <Navbar />
       <main>
         <Hero />
@@ -24,6 +25,6 @@ export default function Home() {
         <Cta />
       </main>
       <Footer />
-    </>
+    </CommandMenuProvider>
   );
 }
