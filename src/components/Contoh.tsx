@@ -1,3 +1,5 @@
+import { SectionTitle } from "./SectionTitle";
+
 type Mini = {
   jenis: string;
   desk: string;
@@ -11,42 +13,45 @@ const contoh: Mini[] = [
   { jenis: "Toko online", desk: "Katalog, keranjang, pembayaran", bg: "#fbf3e8", ink: "#6b3e26", accent: "#e8a33d", layout: "toko" },
   { jenis: "Company profile", desk: "Profil usaha yang meyakinkan", bg: "#eef5f6", ink: "#0f4c5c", accent: "#f2994a", layout: "profil" },
   { jenis: "Undangan digital", desk: "RSVP dan peta lokasi", bg: "#fbf1f1", ink: "#8a4a5c", accent: "#9bb59a", layout: "undangan" },
-  { jenis: "Landing page", desk: "Satu halaman, satu tujuan", bg: "#16134a", ink: "#f3f4fb", accent: "#f7b32b", layout: "landing" },
+  { jenis: "Landing page", desk: "Satu halaman, satu tujuan", bg: "#12304f", ink: "#f5f9fc", accent: "#f59e3b", layout: "landing" },
   { jenis: "Menu digital", desk: "Pesan langsung dari meja", bg: "#f2f7ec", ink: "#2f5d2a", accent: "#e4572e", layout: "menu" },
   { jenis: "Kursus online", desk: "Video materi dan kuis", bg: "#f1efff", ink: "#3d2fa8", accent: "#12a57b", layout: "kursus" },
 ];
 
 export function Contoh() {
-  const row = [...contoh, ...contoh];
   return (
-    <section id="contoh" className="overflow-hidden bg-tinta py-20 text-kertas md:py-28">
-      <div className="mx-auto max-w-6xl px-5">
-        <h2
-          className="font-display text-4xl leading-[1.02] font-extrabold tracking-[-0.025em] md:text-5xl"
-          style={{ fontVariationSettings: '"wdth" 90' }}
-        >
-          Contoh tampilan yang bisa kami buat.
-        </h2>
-        <p className="mt-4 max-w-lg text-kertas/70">
-          Ilustrasi contoh desain. Warna, huruf, dan gaya disesuaikan dengan brand Anda.
-        </p>
-      </div>
+    <section id="contoh" className="bg-kertas-2/60 py-24 md:py-32">
+      <SectionTitle eyebrow="Contoh" desc="Warna, huruf, dan gaya disesuaikan dengan brand Anda." className="px-5">
+        Seperti ini hasilnya.
+      </SectionTitle>
 
-      <div className="group mt-12 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-        <ul className="flex w-max animate-marquee gap-6 group-hover:[animation-play-state:paused]">
-          {row.map((c, i) => (
-            <li key={i} className="w-[260px] shrink-0 sm:w-[300px]" aria-hidden={i >= contoh.length}>
-              <div
-                className="relative aspect-[4/5] overflow-hidden rounded-2xl p-4 ring-1 ring-white/10"
-                style={{ background: c.bg }}
-              >
+      {/* Daftar untuk pembaca layar; marquee di bawahnya hanya visual */}
+      <ul className="sr-only">
+        {contoh.map((c) => (
+          <li key={c.jenis}>
+            {c.jenis}: {c.desk}
+          </li>
+        ))}
+      </ul>
+
+      {/* Mobile: geser horizontal (snap). Desktop: grid 3 kolom. Hanya visual. */}
+      <div
+        aria-hidden="true"
+        className="mx-auto mt-14 flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:pb-0"
+      >
+        {contoh.map((c) => (
+          <div key={c.jenis} className="w-[78%] shrink-0 snap-center sm:w-[45%] md:w-auto">
+            <div className="rounded-[28px] bg-white p-2 ring-1 ring-garis transition-transform duration-300 hover:-translate-y-1">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] p-4 md:aspect-square" style={{ background: c.bg }}>
                 <MiniLayout c={c} />
               </div>
-              <p className="mt-3 font-semibold">{c.jenis}</p>
-              <p className="text-sm text-kertas/60">{c.desk}</p>
-            </li>
-          ))}
-        </ul>
+              <div className="px-3 pt-3 pb-2">
+                <p className="font-display font-semibold text-tinta">{c.jenis}</p>
+                <p className="text-sm text-tinta-2">{c.desk}</p>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -117,7 +122,7 @@ function MiniLayout({ c }: { c: Mini }) {
           <p className="my-2 text-3xl">Rani &amp; Dimas</p>
           <p className="text-xs">12 Desember 2026</p>
           <span className="mt-3 block h-px w-16" style={{ background: c.accent }} />
-          <span className="mt-6 rounded-full px-4 py-2 text-[11px] font-bold text-white" style={{ background: c.ink }}>
+          <span className="mt-6 rounded-full px-4 py-2 text-xs font-bold text-white" style={{ background: c.ink }}>
             Konfirmasi hadir
           </span>
         </div>
@@ -145,11 +150,11 @@ function MiniLayout({ c }: { c: Mini }) {
           {["Nasi goreng", "Mie ayam", "Es teh", "Pisang bakar"].map((m, k) => (
             <div key={m} className="mb-2 flex items-center gap-2 rounded-xl bg-white p-2">
               <span className="size-9 shrink-0 rounded-lg" style={{ background: k === 0 ? c.accent : c.ink, opacity: k === 0 ? 1 : 0.2 }} />
-              <span className="flex-1 text-[11px] font-semibold" style={{ color: c.ink }}>{m}</span>
+              <span className="flex-1 text-xs font-semibold" style={{ color: c.ink }}>{m}</span>
               <span className="grid size-5 place-items-center rounded-full text-xs font-bold text-white" style={{ background: c.accent }}>+</span>
             </div>
           ))}
-          <p className="absolute bottom-4 left-4 text-[10px] font-semibold" style={{ color: c.ink }}>Meja 07</p>
+          <p className="absolute bottom-4 left-4 text-xs font-semibold" style={{ color: c.ink }}>Meja 07</p>
         </>
       );
     case "kursus":

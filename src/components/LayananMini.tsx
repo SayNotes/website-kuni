@@ -1,46 +1,46 @@
+import { ArrowLeftRight, ArrowUpRight, Bug, Globe, Heart, ShieldCheck, Smartphone } from "lucide-react";
 import { layananMini, waLink } from "@/lib/data";
+import { SectionTitle } from "./SectionTitle";
+
+// ikon sesuai urutan data layananMini
+const ikon = [Globe, Heart, Bug, ArrowLeftRight, ShieldCheck, Smartphone];
 
 export function LayananMini() {
   return (
-    <section id="layanan" className="bg-kertas-2/70 py-20 md:py-28">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr]">
-        <div>
-          <h2
-            className="font-display text-4xl leading-[1.02] font-extrabold tracking-[-0.025em] md:text-5xl"
-            style={{ fontVariationSettings: '"wdth" 90' }}
-          >
-            Bantuan kecil, harga kecil.
-          </h2>
-          <p className="mt-4 max-w-sm text-tinta-2">
-            Hanya butuh sedikit bantuan? Ini layanan yang paling sering dipesan.
-          </p>
-        </div>
+    <section id="layanan" className="bg-kertas-2/60 py-24 md:py-32">
+      <div className="mx-auto max-w-6xl px-5">
+        <SectionTitle eyebrow="Layanan" desc="Butuh bantuan kecil saja? Ini yang paling sering dipesan.">
+          Bantuan kecil, harga kecil.
+        </SectionTitle>
 
-        <ul className="divide-y divide-garis">
-          {layananMini.map((l) => (
-            <li key={l.nama}>
-              <a
-                href={waLink(`Halo Webkuni, saya mau pesan ${l.nama}`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-4 py-5"
-              >
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-baseline gap-3">
-                    <span className="font-display text-lg font-bold whitespace-nowrap transition-colors group-hover:text-kobalt">
-                      {l.nama}
-                    </span>
-                    <span className="hidden h-px flex-1 translate-y-[-4px] border-b-2 border-dotted border-garis sm:block" />
+        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {layananMini.map((l, i) => {
+            const Icon = ikon[i % ikon.length];
+            return (
+              <li key={l.nama}>
+                <a
+                  href={waLink(`Halo Webkuni, saya mau pesan ${l.nama}`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-full items-start gap-4 rounded-3xl bg-white p-6 ring-1 ring-garis transition-shadow hover:shadow-[0_16px_40px_-24px_rgb(35_100_170/0.5)] hover:ring-langit/60"
+                >
+                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-kertas-2 text-kobalt">
+                    <Icon className="size-5" aria-hidden="true" />
                   </span>
-                  <span className="mt-1 block text-sm text-tinta-2">{l.desk}</span>
-                </span>
-                <span className="font-display text-lg font-bold whitespace-nowrap">{l.harga}</span>
-                <span className="hidden rounded-xl border-2 border-tinta px-3 py-1.5 text-sm font-semibold transition-colors group-hover:bg-tinta group-hover:text-kertas sm:inline-block">
-                  Pesan
-                </span>
-              </a>
-            </li>
-          ))}
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-start justify-between gap-2">
+                      <span className="font-display font-semibold text-tinta transition-colors group-hover:text-kobalt">
+                        {l.nama}
+                      </span>
+                      <ArrowUpRight className="size-4 shrink-0 text-tinta-2 transition-colors group-hover:text-kobalt" aria-hidden="true" />
+                    </span>
+                    <span className="mt-1 block text-sm text-tinta-2">{l.desk}</span>
+                    <span className="mt-3 block font-display font-bold text-tinta">{l.harga}</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

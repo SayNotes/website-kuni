@@ -1,98 +1,38 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
 import { WA_KONSULTASI } from "@/lib/data";
-import { BuildingBrowser } from "./BuildingBrowser";
-
-const ease = [0.22, 1, 0.36, 1] as const;
-
-const words = ["Website", "untuk", "usaha", "Anda,", "dirakit", "dalam", "hitungan", "hari."];
+import { Button } from "@/components/ui/button";
+import { HeroMockup } from "./HeroMockup";
 
 export function Hero() {
-  const reduce = useReducedMotion();
-
   return (
-    <section className="blueprint relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-kertas" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
-        <div>
-          <h1
-            className="font-display text-[clamp(2.6rem,6.2vw,4.9rem)] leading-[0.98] font-extrabold tracking-[-0.022em] text-tinta"
-            style={{ fontVariationSettings: '"wdth" 92' }}
-          >
-            {words.map((w, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-1 align-bottom">
-                <motion.span
-                  className="inline-block"
-                  initial={reduce ? false : { y: "105%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.7, delay: 0.08 + i * 0.06, ease }}
-                >
-                  {w}
-                </motion.span>
-                {i < words.length - 1 && " "}
-              </span>
-            ))}
-          </h1>
+    <section className="relative overflow-hidden pt-32 md:pt-40">
+      {/* cahaya lembut dari dua biru logo */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] bg-[radial-gradient(60%_50%_at_50%_0%,rgb(63_167_219/0.22),transparent_70%)]"
+      />
 
-          <motion.div
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-          >
-            <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-tinta-2">
-              Landing page, company profile, sampai toko online dengan pembayaran otomatis.
-              Cepat dibuka, rapi di semua layar, dan siap ditemukan di Google. Mulai Rp149rb.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={WA_KONSULTASI}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 rounded-2xl bg-kobalt px-6 py-4 font-semibold text-white shadow-[0_10px_30px_-10px_rgb(47_69_255/0.7)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
-              >
-                <WaIcon />
-                Konsultasi via WhatsApp
-              </a>
-              <a
-                href="#harga"
-                className="inline-flex items-center rounded-2xl border-2 border-tinta px-6 py-4 font-semibold text-tinta transition-colors hover:bg-tinta hover:text-kertas"
-              >
-                Lihat paket harga
-              </a>
-            </div>
-
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-tinta-2">
-              {["SSL gratis", "Revisi termasuk", "Bayar DP 50%"].map((t) => (
-                <li key={t} className="flex items-center gap-2">
-                  <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
-                    <circle cx="10" cy="10" r="10" fill="#12a57b" opacity=".15" />
-                    <path d="M6 10.5l2.5 2.5L14 7.5" stroke="#12a57b" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
+      <div className="mx-auto max-w-3xl px-5 text-center">
+        <h1 className="animate-in fade-in slide-in-from-bottom-3 font-display text-[clamp(2.6rem,7vw,5rem)] leading-[1.02] font-bold tracking-[-0.035em] text-tinta duration-700 motion-reduce:animate-none">
+          Website jadi,
+          <br />
+          <span className="text-kobalt">usaha jalan.</span>
+        </h1>
+        <p className="animate-in fade-in mt-6 text-lg text-tinta-2 delay-150 duration-700 fill-mode-both motion-reduce:animate-none md:text-xl">
+          Dibuat cepat, mulai Rp149rb.
+        </p>
+        <div className="animate-in fade-in mt-9 flex justify-center delay-300 duration-700 fill-mode-both motion-reduce:animate-none">
+          <Button asChild size="xl">
+            <a href={WA_KONSULTASI} target="_blank" rel="noopener noreferrer">
+              <WaIcon />
+              Chat WhatsApp
+            </a>
+          </Button>
         </div>
-
-        <BuildingBrowser />
       </div>
 
-      <dl className="relative mx-auto mt-16 grid max-w-6xl grid-cols-2 gap-y-6 px-5 md:mt-20 md:grid-cols-4">
-        {[
-          ["15", "jenis website tersedia"],
-          ["Rp149rb", "harga mulai dari"],
-          ["3–5 hari", "pengerjaan landing page"],
-          ["DP 50%", "sisanya setelah Anda setuju"],
-        ].map(([v, l]) => (
-          <div key={l} className="border-l-2 border-garis pl-4">
-            <dt className="text-sm text-tinta-2">{l}</dt>
-            <dd className="font-display text-2xl font-bold md:text-3xl">{v}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="animate-in fade-in slide-in-from-bottom-8 mx-auto mt-16 max-w-5xl px-5 delay-300 duration-1000 fill-mode-both motion-reduce:animate-none md:mt-20">
+        <HeroMockup />
+      </div>
     </section>
   );
 }

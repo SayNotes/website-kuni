@@ -54,6 +54,8 @@ export type Paket = {
   nama: string;
   desk: string;
   harga: string;
+  /** harga dalam rupiah, untuk animasi angka (NumberFlow) */
+  hargaAngka: number;
   fitur: string[];
   laris?: boolean;
 };
@@ -64,12 +66,14 @@ export const paket: Record<"Website" | "Toko Online", Paket[]> = {
       nama: "Landing Page",
       desk: "Satu halaman untuk promo, jasa, atau personal branding.",
       harga: "Rp149rb",
+      hargaAngka: 149000,
       fitur: ["1 halaman penuh", "Desain responsif", "Tombol WhatsApp & form kontak", "SSL gratis", "1x revisi"],
     },
     {
       nama: "Company Profile",
       desk: "Website resmi untuk UMKM, kantor, atau komunitas.",
       harga: "Rp349rb",
+      hargaAngka: 349000,
       laris: true,
       fitur: ["Sampai 5 halaman", "Domain .my.id 1 tahun", "Hosting 1 tahun", "SEO dasar & Google Maps", "Dashboard edit konten", "3x revisi"],
     },
@@ -77,6 +81,7 @@ export const paket: Record<"Website" | "Toko Online", Paket[]> = {
       nama: "Company Plus",
       desk: "Untuk bisnis yang rutin menulis artikel dan ingin tampil lebih kuat.",
       harga: "Rp599rb",
+      hargaAngka: 599000,
       fitur: ["Sampai 10 halaman", "Blog & artikel", "Galeri & portofolio", "Domain .com 1 tahun", "Email bisnis", "5x revisi"],
     },
   ],
@@ -85,12 +90,14 @@ export const paket: Record<"Website" | "Toko Online", Paket[]> = {
       nama: "Toko Online Basic",
       desk: "Mulai jualan online, pesanan masuk lewat WhatsApp.",
       harga: "Rp799rb",
+      hargaAngka: 799000,
       fitur: ["Sampai 50 produk", "Keranjang & checkout WhatsApp", "Kategori & pencarian", "Dashboard kelola produk", "Domain & hosting 1 tahun", "3x revisi"],
     },
     {
       nama: "Toko Online Pro",
       desk: "Toko lengkap dengan pembayaran otomatis dan cek ongkir.",
       harga: "Rp1,49jt",
+      hargaAngka: 1490000,
       laris: true,
       fitur: ["Produk tanpa batas", "QRIS, VA & e-wallet otomatis", "Cek ongkir semua kurir", "Manajemen stok & pesanan", "Voucher & diskon", "Notifikasi pesanan WhatsApp", "Domain .com & hosting 1 tahun"],
     },
@@ -98,6 +105,7 @@ export const paket: Record<"Website" | "Toko Online", Paket[]> = {
       nama: "Toko Online Premium",
       desk: "Untuk brand yang tumbuh: laporan, member, dan iklan.",
       harga: "Rp2,49jt",
+      hargaAngka: 2490000,
       fitur: ["Semua fitur Toko Online Pro", "Akun pelanggan & riwayat order", "Laporan & grafik penjualan", "Varian produk (ukuran, warna)", "Pixel iklan & Google Analytics", "Pelatihan 1 jam", "Maintenance gratis 3 bulan"],
     },
   ],
