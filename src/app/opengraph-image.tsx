@@ -36,7 +36,7 @@ export default async function Image() {
             Website rapi untuk usaha Anda.
           </span>
           <span style={{ marginTop: 24, fontSize: 32, color: "#56677c" }}>
-            Landing page, company profile, toko online. Mulai Rp149rb.
+            Landing page, company profile, toko online. Mulai Rp199rb.
           </span>
         </div>
 

@@ -32,7 +32,7 @@ export function Cta() {
         {(["pagi", "senja", "malam"] as const).map((v, i) => (
           <div key={v} className="relative h-40 overflow-hidden rounded-[20px] shadow-kartu sm:h-56">
             <Pemandangan varian={v} />
-            <div className="absolute inset-x-4 bottom-0 rounded-t-lg bg-white/90 p-2.5 shadow-jendela backdrop-blur sm:inset-x-8 sm:p-3">
+            <div className="absolute inset-x-4 bottom-0 rounded-t-lg bg-white/95 p-2.5 shadow-jendela sm:inset-x-8 sm:p-3">
               <div className="flex gap-1">
                 <span className="size-1.5 rounded-full bg-[#ff5f57]" />
                 <span className="size-1.5 rounded-full bg-[#febc2e]" />
@@ -56,7 +56,7 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-redup">
-            Jasa pembuatan website, toko online, dan aplikasi untuk UMKM di seluruh Indonesia.
+            Jasa pembuatan website, toko online, dan undangan digital untuk UMKM di seluruh Indonesia.
           </p>
         </div>
         <nav aria-label="Tautan footer">

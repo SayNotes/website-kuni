@@ -22,7 +22,7 @@ export function Navbar() {
         transition={{ type: "spring", stiffness: 260, damping: 32 }}
         className={`mx-auto flex items-center justify-between rounded-2xl px-4 py-2.5 ${
           scrolled
-            ? "max-w-3xl bg-white/90 shadow-[0_0_0_0.5px_rgb(16_24_40/0.12),0_8px_24px_-12px_rgb(16_24_40/0.25)] backdrop-blur-md"
+            ? "max-w-3xl bg-white/95 shadow-[0_0_0_0.5px_rgb(16_24_40/0.12),0_8px_24px_-12px_rgb(16_24_40/0.25)]"
             : "max-w-6xl bg-transparent"
         }`}
         aria-label="Navigasi utama"

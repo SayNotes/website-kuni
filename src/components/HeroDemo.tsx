@@ -1,15 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useInView,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { fotoKopi, ukuran } from "@/lib/foto";
 import { Pemandangan } from "./Pemandangan";
@@ -113,20 +105,11 @@ export function HeroDemo() {
     if (langkah === "terkirim" || langkah === "notif") setKursor((k) => ({ ...k, tampil: false }));
   }, [langkah, ukur, reduce]);
 
-  // kemiringan 3D yang meluruskan diri saat di-scroll
-  const { scrollYProgress } = useScroll({ target: bingkai, offset: ["start end", "start 25%"] });
-  const halus = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-  const rotateX = useTransform(halus, [0, 1], [16, 0]);
-  const scale = useTransform(halus, [0, 1], [0.93, 1]);
-
   const mengklik = langkah === "klik1" || langkah === "klik2" || langkah === "chatWa";
 
   return (
-    <div ref={bingkai} className="[perspective:1800px]">
-      <motion.div
-        style={reduce ? undefined : { rotateX, scale, transformOrigin: "50% 0%" }}
-        className="relative overflow-hidden rounded-[28px] shadow-kartu"
-      >
+    <div ref={bingkai}>
+      <div className="relative overflow-hidden rounded-[28px] shadow-kartu [contain:paint]">
         <Pemandangan varian="pagi" />
 
         <div className="relative px-3 pt-8 sm:px-10 md:px-16 md:pt-14">
@@ -222,7 +205,7 @@ export function HeroDemo() {
                       <Bintang /> 4,9 dari 1.240 ulasan
                     </span>
                   </div>
-                  <Cangkir />
+                  <Cangkir hidup={terlihat && !reduce} />
                 </div>
 
                 <div className="mt-4 grid grid-cols-3 gap-2.5 sm:mt-5 sm:gap-4">
@@ -373,7 +356,7 @@ export function HeroDemo() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="absolute inset-0 grid place-items-center bg-[#1b1410]/40 backdrop-blur-[2px]"
+                    className="absolute inset-0 grid place-items-center bg-[#1b1410]/45"
                   >
                     <motion.div
                       initial={{ scale: 0.9, y: 14 }}
@@ -519,7 +502,7 @@ export function HeroDemo() {
             </div>
           </motion.div>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -528,7 +511,7 @@ export function HeroDemo() {
 
 function Notifikasi({ kecil = false }: { kecil?: boolean }) {
   return (
-    <div className={`flex gap-2 rounded-2xl bg-white/90 shadow-jendela backdrop-blur ${kecil ? "p-2" : "p-2.5"}`}>
+    <div className={`flex gap-2 rounded-2xl bg-white shadow-jendela ${kecil ? "p-2" : "p-2.5"}`}>
       <span className={`grid shrink-0 place-items-center rounded-lg bg-[#25d366] text-white ${kecil ? "size-7" : "size-8"}`}>
         <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
           <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" />
@@ -586,7 +569,7 @@ function Bintang() {
 }
 
 /** Foto latte dengan uap yang naik. */
-function Cangkir() {
+function Cangkir({ hidup }: { hidup: boolean }) {
   return (
     <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-[#e9c49a]">
       <Image
@@ -599,7 +582,7 @@ function Cangkir() {
         className="object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
-      {[0, 1, 2].map((n) => (
+      {hidup && [0, 1, 2].map((n) => (
         <motion.svg
           key={n}
           viewBox="0 0 20 60"

@@ -16,8 +16,8 @@ export function Hero() {
     reduce
       ? {}
       : {
-          initial: { opacity: 0, y: 16, filter: "blur(10px)" },
-          animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+          initial: { opacity: 0, y: 16, filter: "blur(6px)" },
+          animate: { opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } },
           transition: { duration: 0.9, delay, ease },
         };
 
@@ -73,7 +73,7 @@ export function Hero() {
             <a href="#harga" className="tombol-kedua pr-1.5">
               Lihat paket
               <span className="ml-2 border-l border-garis pl-3 pr-2 text-redup">
-                mulai Rp149rb
+                mulai Rp199rb
               </span>
             </a>
           </motion.div>
@@ -86,8 +86,8 @@ export function Hero() {
 
       <div className="relative mx-auto mt-16 max-w-6xl">
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 40, filter: "blur(12px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={reduce ? false : { opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, delay: 0.35, ease }}
         >
           <HeroDemo />
