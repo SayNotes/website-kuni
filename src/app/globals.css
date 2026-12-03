@@ -15,21 +15,45 @@
     kunyit  #F59E3B  (amber) — badge, bintang, highlight kecil saja.
 */
 @theme {
-  --color-kertas: #f5f9fc;
+  /* Palet Webkuni dari logo WK, ditata dengan gaya kalem ala Tarn */
+  --color-kanvas: #f7f9fc;
+  --color-tinta: #0f1f33;
+  --color-redup: #56677c;
+  --color-garis: #dbe4ee;
+  --color-biru: #2364aa;
+  --color-biru-tua: #1b4f88;
+  --color-biru-muda: #e6f0f9;
+  --color-langit: #3fa7db;
+  --color-awan: #d6e6f5;
+  --color-wa: #25d366;
+  --color-hijau: #12a57b;
+
+  /* nama lama, masih dipakai beberapa komponen */
+  --color-kertas: #f7f9fc;
   --color-kertas-2: #e6f0f9;
-  --color-tinta: #0a1f38;
-  --color-tinta-2: #4a5d75;
+  --color-tinta-2: #56677c;
   --color-kobalt: #2364aa;
   --color-kobalt-tua: #1b4f88;
-  --color-langit: #3fa7db;
   --color-langit-muda: #bfe3f6;
-  --color-navy-2: #12304f;
   --color-kunyit: #f59e3b;
   --color-daun: #12a57b;
-  --color-garis: #d5e2ee;
 
-  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --font-tangan: "Caveat Variable", cursive;
+
+  --shadow-kartu: 0 0 0 0.5px rgb(16 24 40 / 0.12), 0 1px 2px rgb(16 24 40 / 0.06);
+  --shadow-jendela: 0 0 0 0.5px rgb(16 24 40 / 0.2), 0 2px 4px rgb(16 24 40 / 0.06),
+    0 28px 56px -16px rgb(16 24 40 / 0.4);
+  --shadow-tombol: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 2px rgb(16 24 40 / 0.14);
+
+  --animate-geser: geser 45s linear infinite;
+  @keyframes geser {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 @theme inline {
@@ -96,8 +120,8 @@
 
 /* Token shadcn/ui dipetakan ke palet logo */
 :root {
-  --background: #f5f9fc;
-  --foreground: #0a1f38;
+  --background: #f7f9fc;
+  --foreground: #0f1f33;
   --card: #ffffff;
   --card-foreground: #0a1f38;
   --popover: #ffffff;
@@ -171,7 +195,7 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
   }
   body {
     @apply bg-background text-foreground;
@@ -186,13 +210,17 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+  body {
+    text-rendering: optimizeLegibility;
+  }
   ::selection {
-    background: var(--color-langit-muda);
+    background: var(--color-awan);
     color: var(--color-tinta);
   }
   :focus-visible {
-    outline: 2px solid var(--color-langit);
+    outline: 2px solid var(--color-biru);
     outline-offset: 3px;
+    border-radius: 8px;
   }
 }
 
@@ -204,7 +232,31 @@
   background-size: 32px 32px;
 }
 
+@layer components {
+  .judul-bagian {
+    @apply text-center text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.02] font-medium tracking-[-0.03em] text-balance;
+  }
+  .sub-bagian {
+    @apply mx-auto mt-5 max-w-xl text-center text-lg leading-relaxed text-redup text-pretty;
+  }
+  .kartu {
+    @apply rounded-[20px] bg-white shadow-kartu;
+  }
+  .tombol-utama {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-biru px-5 text-[15px] font-medium text-white shadow-tombol transition-colors hover:bg-biru-tua;
+  }
+  .tombol-kedua {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-white px-5 text-[15px] font-medium text-tinta shadow-kartu transition-colors hover:bg-kanvas;
+  }
+  .label-mono {
+    @apply inline-flex items-center rounded-md border border-garis bg-white px-2 py-0.5 font-mono text-xs text-tinta;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-geser {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }

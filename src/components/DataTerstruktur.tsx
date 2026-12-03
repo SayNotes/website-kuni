@@ -1,0 +1,32 @@
+import { WA_NUMBER } from "@/lib/data";
+import { SITE_DESC, SITE_NAME, SITE_URL } from "@/lib/site";
+
+/** Data terstruktur (schema.org) agar Google paham Webkuni adalah jasa lokal. */
+export function DataTerstruktur() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/logo-wk.png`,
+    image: `${SITE_URL}/opengraph-image`,
+    description: SITE_DESC,
+    telephone: `+${WA_NUMBER}`,
+    email: "halo@webkuni.id",
+    priceRange: "Rp149.000 – Rp1.500.000",
+    areaServed: { "@type": "Country", name: "Indonesia" },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Bandung",
+      addressRegion: "Jawa Barat",
+      addressCountry: "ID",
+    },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
+}
