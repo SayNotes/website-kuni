@@ -1,23 +1,29 @@
 import type { Metadata } from "next";
-import "@fontsource/poppins/600.css";
-import "@fontsource/poppins/700.css";
-import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/caveat";
+import "@fontsource/dm-mono/400.css";
+import "@fontsource/dm-mono/500.css";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
+import { Analytics } from "@/components/Analytics";
+import { SITE_DESC, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: "Webkuni — Jasa Pembuatan Website & Toko Online",
-  description:
-    "Webkuni membuat landing page, company profile, toko online, undangan digital, dan aplikasi untuk UMKM. Mulai Rp149rb, selesai dalam hitungan hari.",
+  description: SITE_DESC,
   icons: { icon: "/logo-wk.png" },
   openGraph: {
     title: "Webkuni — Jasa Pembuatan Website & Toko Online",
     description:
-      "Landing page, company profile, hingga toko online dengan pembayaran otomatis. Mulai Rp149rb.",
+      "Landing page, company profile, hingga toko online yang pesanannya masuk ke WhatsApp. Mulai Rp149rb.",
     locale: "id_ID",
     type: "website",
+    siteName: "Webkuni",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -26,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full">
         <TooltipProvider delayDuration={200}>{children}</TooltipProvider>
         <Toaster theme="light" position="bottom-center" richColors={false} />
+        <Analytics />
       </body>
     </html>
   );

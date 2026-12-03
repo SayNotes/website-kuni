@@ -1,48 +1,42 @@
-import { ArrowLeftRight, ArrowUpRight, Bug, Globe, Heart, ShieldCheck, Smartphone } from "lucide-react";
 import { layananMini, waLink } from "@/lib/data";
-import { SectionTitle } from "./SectionTitle";
-
-// ikon sesuai urutan data layananMini
-const ikon = [Globe, Heart, Bug, ArrowLeftRight, ShieldCheck, Smartphone];
+import { Reveal } from "./Reveal";
 
 export function LayananMini() {
   return (
-    <section id="layanan" className="bg-kertas-2/60 py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-5">
-        <SectionTitle eyebrow="Layanan" desc="Butuh bantuan kecil saja? Ini yang paling sering dipesan.">
-          Bantuan kecil, harga kecil.
-        </SectionTitle>
+    <section id="layanan" className="mx-auto max-w-6xl px-4 py-24 md:py-36">
+      <Reveal>
+        <h2 className="judul-bagian">Bantuan kecil, harga kecil.</h2>
+        <p className="sub-bagian">Sudah punya website dan hanya butuh sedikit bantuan? Ini yang paling sering dipesan.</p>
+      </Reveal>
 
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {layananMini.map((l, i) => {
-            const Icon = ikon[i % ikon.length];
-            return (
-              <li key={l.nama}>
-                <a
-                  href={waLink(`Halo Webkuni, saya mau pesan ${l.nama}`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex h-full items-start gap-4 rounded-3xl bg-white p-6 ring-1 ring-garis transition-shadow hover:shadow-[0_16px_40px_-24px_rgb(35_100_170/0.5)] hover:ring-langit/60"
-                >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-kertas-2 text-kobalt">
-                    <Icon className="size-5" aria-hidden="true" />
+      <Reveal className="kartu mx-auto mt-14 max-w-4xl overflow-hidden">
+        <ul className="grid divide-y divide-garis md:grid-cols-2 md:divide-y-0">
+          {layananMini.map((l, i) => (
+            <li
+              key={l.nama}
+              className={`border-garis ${i % 2 === 0 ? "md:border-r" : ""} ${i < layananMini.length - 2 ? "md:border-b" : ""}`}
+            >
+              <a
+                href={waLink(`Halo Webkuni, saya mau pesan ${l.nama}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-start justify-between gap-4 p-6 transition-colors hover:bg-kanvas"
+              >
+                <span>
+                  <span className="block text-[17px] font-medium tracking-[-0.01em]">{l.nama}</span>
+                  <span className="mt-1 block text-[14px] leading-relaxed text-redup">{l.desk}</span>
+                </span>
+                <span className="shrink-0 text-right">
+                  <span className="block text-[17px] font-medium">{l.harga}</span>
+                  <span className="mt-1 block text-[13px] text-biru opacity-0 transition-opacity group-hover:opacity-100">
+                    Pesan
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-start justify-between gap-2">
-                      <span className="font-display font-semibold text-tinta transition-colors group-hover:text-kobalt">
-                        {l.nama}
-                      </span>
-                      <ArrowUpRight className="size-4 shrink-0 text-tinta-2 transition-colors group-hover:text-kobalt" aria-hidden="true" />
-                    </span>
-                    <span className="mt-1 block text-sm text-tinta-2">{l.desk}</span>
-                    <span className="mt-3 block font-display font-bold text-tinta">{l.harga}</span>
-                  </span>
-                </a>
-              </li>
-            );
-          })}
+                </span>
+              </a>
+            </li>
+          ))}
         </ul>
-      </div>
+      </Reveal>
     </section>
   );
 }

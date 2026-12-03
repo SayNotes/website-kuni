@@ -1,97 +1,96 @@
 import { navLinks, WA_KONSULTASI, WA_NUMBER } from "@/lib/data";
-import { Button } from "@/components/ui/button";
-import { Marquee } from "@/components/ui/marquee";
-import { CopyButton } from "./CopyButton";
 import { WaIcon } from "./Hero";
 import { Logo } from "./Logo";
-
-const ticker = [
-  "Landing Page",
-  "Company Profile",
-  "Toko Online",
-  "Undangan Digital",
-  "Aplikasi Android",
-  "Setup Hosting",
-  "Menu Digital",
-  "Website Sekolah",
-];
-
-const waDisplay = `+${WA_NUMBER.slice(0, 2)} ${WA_NUMBER.slice(2, 5)}-${WA_NUMBER.slice(5, 9)}-${WA_NUMBER.slice(9)}`;
-
-/** Baris tenang berisi jenis layanan, tepat di bawah hero. */
-export function Ticker() {
-  return (
-    <div className="border-y border-garis bg-white py-5" aria-hidden="true">
-      <Marquee
-        repeat={2}
-        className="p-0 [--duration:40s] [--gap:3rem] [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
-      >
-        {ticker.map((t) => (
-          <span key={t} className="flex items-center gap-12 text-sm font-semibold tracking-wide text-tinta-2/80 uppercase">
-            {t}
-            <span className="size-1 rounded-full bg-langit" />
-          </span>
-        ))}
-      </Marquee>
-    </div>
-  );
-}
+import { Pemandangan } from "./Pemandangan";
+import { Reveal } from "./Reveal";
 
 export function Cta() {
   return (
-    <section className="px-4 pb-6">
-      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[36px] bg-kobalt px-6 py-20 text-center text-white md:py-28">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_70%_at_50%_0%,rgb(63_167_219/0.6),transparent_70%)]"
-        />
-        <div className="relative mx-auto max-w-2xl">
-          <h2 className="font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.05] font-bold tracking-[-0.03em]">
-            Mulai dari satu pesan.
-          </h2>
-          <p className="mt-4 text-lg text-langit-muda">Konsultasi gratis, dibalas di hari yang sama.</p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Button asChild size="xl" variant="light">
-              <a href={WA_KONSULTASI} target="_blank" rel="noopener noreferrer">
-                <WaIcon />
-                Chat WhatsApp
-              </a>
-            </Button>
-            <CopyButton text={waDisplay} label="Salin nomor" toastTitle="Nomor WhatsApp disalin" variant="lightSoft" />
-          </div>
+    <section className="px-3 pt-12 pb-6 md:pt-24">
+      <Reveal className="mx-auto max-w-3xl px-4 text-center">
+        <h2 className="text-[clamp(2.5rem,6vw,4.25rem)] leading-[1] font-medium tracking-[-0.045em] text-balance">
+          Kirim satu pesan.
+        </h2>
+        <p className="mt-2 font-tangan text-[clamp(2rem,4.5vw,3rem)] leading-none text-biru">
+          website Anda mulai dirakit
+        </p>
+        <p className="mx-auto mt-6 max-w-md text-lg text-redup">
+          Kami balas dengan rekomendasi paket dan estimasi waktu, gratis.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a href={WA_KONSULTASI} target="_blank" rel="noopener noreferrer" className="tombol-utama">
+            <WaIcon className="size-[18px]" />
+            Chat WhatsApp sekarang
+          </a>
+          <a href="#harga" className="tombol-kedua">
+            Lihat paket harga
+          </a>
         </div>
-      </div>
+      </Reveal>
+
+      <Reveal className="mx-auto mt-16 grid max-w-6xl grid-cols-3 gap-3" delay={0.1}>
+        {(["pagi", "senja", "malam"] as const).map((v, i) => (
+          <div key={v} className="relative h-40 overflow-hidden rounded-[20px] shadow-kartu sm:h-56">
+            <Pemandangan varian={v} />
+            <div className="absolute inset-x-4 bottom-0 rounded-t-lg bg-white/90 p-2.5 shadow-jendela backdrop-blur sm:inset-x-8 sm:p-3">
+              <div className="flex gap-1">
+                <span className="size-1.5 rounded-full bg-[#ff5f57]" />
+                <span className="size-1.5 rounded-full bg-[#febc2e]" />
+                <span className="size-1.5 rounded-full bg-[#28c840]" />
+              </div>
+              <div className="mt-2 h-1.5 w-1/2 rounded-full bg-tinta/70" />
+              <div className={`mt-1.5 h-1.5 rounded-full bg-garis ${i === 1 ? "w-2/3" : "w-1/3"}`} />
+            </div>
+          </div>
+        ))}
+      </Reveal>
     </section>
   );
 }
 
 export function Footer() {
+  const waDisplay = `+${WA_NUMBER.slice(0, 2)} ${WA_NUMBER.slice(2, 5)}-${WA_NUMBER.slice(5, 9)}-${WA_NUMBER.slice(9)}`;
   return (
-    <footer className="mx-auto max-w-6xl px-5 py-12">
-      <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-        <Logo />
+    <footer className="mx-auto max-w-6xl px-4 pt-16 pb-10">
+      <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
+        <div>
+          <Logo />
+          <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-redup">
+            Jasa pembuatan website, toko online, dan aplikasi untuk UMKM di seluruh Indonesia.
+          </p>
+        </div>
         <nav aria-label="Tautan footer">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-tinta-2">
+          <h2 className="text-[15px] font-medium">Jelajahi</h2>
+          <ul className="mt-4 space-y-2.5 text-[15px] text-redup">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="hover:text-kobalt">
+                <a href={l.href} className="transition-colors hover:text-tinta">
                   {l.label}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
+        <div>
+          <h2 className="text-[15px] font-medium">Kontak</h2>
+          <ul className="mt-4 space-y-2.5 text-[15px] text-redup">
+            <li>
+              <a href={WA_KONSULTASI} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-tinta">
+                WhatsApp {waDisplay}
+              </a>
+            </li>
+            <li>
+              <a href="mailto:halo@webkuni.id" className="transition-colors hover:text-tinta">
+                halo@webkuni.id
+              </a>
+            </li>
+            <li>Bandung, Indonesia</li>
+          </ul>
+        </div>
       </div>
-      <div className="mt-8 flex flex-col gap-3 border-t border-garis pt-6 text-sm text-tinta-2 md:flex-row md:justify-between">
-        <p>© 2026 Webkuni · Bandung, Indonesia</p>
-        <p className="flex flex-wrap gap-x-5 gap-y-1">
-          <a href={WA_KONSULTASI} target="_blank" rel="noopener noreferrer" className="hover:text-kobalt">
-            WhatsApp {waDisplay}
-          </a>
-          <a href="mailto:halo@webkuni.id" className="hover:text-kobalt">
-            halo@webkuni.id
-          </a>
-        </p>
+      <div className="mt-14 flex flex-col justify-between gap-3 border-t border-garis pt-6 text-sm text-redup sm:flex-row">
+        <p>© 2026 Webkuni. Semua hak dilindungi.</p>
+        <p>Dibuat dengan Next.js</p>
       </div>
     </footer>
   );
