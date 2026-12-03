@@ -24,15 +24,15 @@ type Produk = { nama: string; desk: string; harga: string; kategori: Kategori };
 
 /** Jenis website yang ditawarkan saat ini. */
 export const produk: Produk[] = [
-  { nama: "Landing Page", desk: "Satu halaman untuk promo, jasa, atau iklan.", harga: "Rp149rb", kategori: "Bisnis" },
+  { nama: "Landing Page", desk: "Satu halaman untuk promo, jasa, atau iklan.", harga: "Rp199rb", kategori: "Bisnis" },
   { nama: "Company Profile", desk: "Profil usaha lengkap dengan layanan, tim, dan kontak.", harga: "Rp799rb", kategori: "Bisnis" },
   { nama: "Portofolio & Personal", desk: "Tampilkan karya dan CV untuk freelancer atau kreator.", harga: "Rp299rb", kategori: "Bisnis" },
   { nama: "Blog & Berita", desk: "Website artikel dengan kategori, pencarian, dan SEO.", harga: "Rp999rb", kategori: "Bisnis" },
   { nama: "Toko Online", desk: "Katalog produk dan keranjang, pesanan masuk ke WhatsApp.", harga: "Rp1,5jt", kategori: "Toko" },
   { nama: "Restoran & Menu Digital", desk: "Menu berfoto dan QR meja, pesanan masuk ke WhatsApp.", harga: "Rp499rb", kategori: "Toko" },
   { nama: "Properti & Katalog", desk: "Daftar rumah atau kendaraan dengan filter, tanya langsung via WhatsApp.", harga: "Rp999rb", kategori: "Toko" },
-  { nama: "Sekolah & Pesantren", desk: "Profil, berita, info PPDB, dan galeri kegiatan.", harga: "Rp1,2jt", kategori: "Edukasi" },
-  { nama: "Undangan Digital", desk: "Undangan pernikahan atau acara dengan RSVP.", harga: "Rp79rb", kategori: "Acara & Sosial" },
+  { nama: "Sekolah & Pesantren", desk: "Profil, berita, info PPDB, dan galeri kegiatan.", harga: "Rp1,5jt", kategori: "Edukasi" },
+  { nama: "Undangan Digital", desk: "Undangan pernikahan atau acara dengan RSVP.", harga: "Rp99rb", kategori: "Acara & Sosial" },
   { nama: "Donasi & Yayasan", desk: "Galeri program, laporan kegiatan, dan info rekening donasi.", harga: "Rp799rb", kategori: "Acara & Sosial" },
 ];
 
@@ -56,15 +56,17 @@ export type Paket = {
   hargaAngka: number;
   fitur: string[];
   laris?: boolean;
+  /** pilihan tambahan yang bisa dicentang di kartu harga */
+  tambahan?: { label: string; hargaAngka: number; fitur: string; pesan: string };
 };
 
 export const paket: Paket[] = [
   {
     nama: "Landing Page",
-    desk: "Satu halaman untuk promo, jasa, atau personal branding. Domain bisa ditambah.",
-    harga: "Rp149rb",
-    hargaAngka: 149000,
-    fitur: ["1 halaman penuh", "Desain responsif", "Tombol WhatsApp & form kontak", "SSL gratis", "1x revisi"],
+    desk: "Satu halaman untuk promo, jasa, atau personal branding. Langsung online dan siap dibagikan.",
+    harga: "Rp199rb",
+    hargaAngka: 199000,
+    fitur: ["1 halaman penuh", "Desain responsif", "Tombol WhatsApp & form kontak", "Domain & hosting 1 tahun", "SSL gratis", "1x revisi", "Garansi perbaikan bug 1 bulan"],
   },
   {
     nama: "Company Profile",
@@ -72,31 +74,31 @@ export const paket: Paket[] = [
     harga: "Rp799rb",
     hargaAngka: 799000,
     laris: true,
-    fitur: ["Sampai 5 halaman", "Domain .com atau .id 1 tahun", "Hosting 1 tahun", "SEO dasar & Google Maps", "Dashboard edit konten", "3x revisi"],
+    fitur: ["Sampai 5 halaman", "Domain 1 tahun", "Hosting 1 tahun", "SEO dasar & Google Maps", "Dashboard edit konten", "3x revisi", "Garansi perbaikan bug 1 bulan"],
   },
   {
     nama: "Company Plus",
     desk: "Untuk usaha yang rutin menulis artikel dan ingin tampil lebih kuat.",
     harga: "Rp1,5jt",
     hargaAngka: 1500000,
-    fitur: ["Sampai 10 halaman", "Blog & artikel", "Galeri & portofolio", "Domain .com 1 tahun", "Email bisnis", "5x revisi"],
+    fitur: ["Sampai 10 halaman", "Blog & artikel", "Galeri & portofolio", "Domain & hosting 1 tahun", "Email bisnis", "5x revisi", "Garansi perbaikan bug 1 bulan"],
   },
   {
     nama: "Toko Online",
-    desk: "Mulai jualan online, pesanan langsung masuk ke WhatsApp Anda.",
+    desk: "Pesanan langsung masuk ke WhatsApp Anda. Tanpa biaya bulanan dan tanpa batas pesanan.",
     harga: "Rp1,5jt",
     hargaAngka: 1500000,
-    fitur: ["Sampai 100 produk", "Keranjang & pesan via WhatsApp", "Kategori & pencarian", "Dashboard kelola produk", "Domain & hosting 1 tahun", "3x revisi"],
+    fitur: ["Sampai 100 produk", "Keranjang & pesan via WhatsApp", "Tanpa batas jumlah pesanan", "Kategori & pencarian", "Dashboard kelola produk", "Domain & hosting 1 tahun", "3x revisi", "Garansi perbaikan bug 1 bulan"],
   },
 ];
 
 export const layananMini = [
-  { nama: "Setup domain & hosting", desk: "Sambungkan domain, pasang SSL, upload website.", harga: "Rp49rb" },
-  { nama: "Undangan digital", desk: "Pernikahan atau acara dengan RSVP dan peta.", harga: "Rp79rb" },
-  { nama: "Perbaikan bug", desk: "Tampilan rusak, form error, atau website lambat.", harga: "Rp39rb" },
+  { nama: "Setup domain & hosting", desk: "Sambungkan domain, pasang SSL, upload website.", harga: "Rp75rb" },
+  { nama: "Undangan digital", desk: "Pernikahan atau acara dengan RSVP dan peta.", harga: "Rp99rb" },
+  { nama: "Perbaikan bug", desk: "Tampilan rusak, form error, atau website lambat.", harga: "mulai Rp50rb" },
   { nama: "Migrasi website", desk: "Pindah hosting dengan downtime sesingkat mungkin.", harga: "Rp99rb" },
   { nama: "Maintenance bulanan", desk: "Backup, update konten, dan pemantauan keamanan.", harga: "Rp100rb/bln" },
-  { nama: "Aplikasi Android", desk: "Aplikasi katalog atau WebView siap Play Store.", harga: "Rp499rb" },
+  { nama: "Google Maps & Profil Bisnis", desk: "Usaha muncul di Google Maps lengkap dengan jam buka dan foto.", harga: "Rp99rb" },
 ];
 
 export const langkah = [
@@ -124,6 +126,14 @@ export const faq = [
     a: "Bisa. Paket Company Profile, Company Plus, dan Toko Online punya dashboard untuk mengganti teks, gambar, dan produk.",
   },
   {
+    q: "Apakah website jadi milik saya?",
+    a: "Ya. Domain didaftarkan atas nama Anda, dan semua akses (dashboard, hosting, domain) kami serahkan setelah lunas. Tidak ada biaya bulanan ke Webkuni; yang tersisa hanya perpanjangan domain dan hosting per tahun ke penyedianya.",
+  },
+  {
+    q: "Kalau ada error setelah website online?",
+    a: "Ada garansi perbaikan bug gratis selama 1 bulan sejak website online. Setelah itu, perbaikan bisa lewat layanan Perbaikan bug atau Maintenance bulanan.",
+  },
+  {
     q: "Bagaimana pembayarannya?",
     a: "DP 50% di awal dan pelunasan 50% setelah website selesai serta Anda setujui.",
   },
@@ -137,7 +147,8 @@ export const faq = [
  * ------------------------------------------------------------------ */
 
 /** Biaya perpanjangan domain + hosting per tahun, mis. "Rp250rb–Rp450rb per tahun". */
-export const biayaPerpanjangan: string | null = null;
+export const biayaPerpanjangan: string | null =
+  "mulai puluhan ribu per tahun untuk Landing Page, dan sekitar Rp400–800rb per tahun untuk paket dengan dashboard (domain + hosting), tergantung penyedia. Dibayar langsung ke penyedianya, bukan ke Webkuni";
 
 export type Portofolio = {
   nama: string; // nama usaha klien

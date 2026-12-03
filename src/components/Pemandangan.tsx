@@ -67,9 +67,11 @@ export function Pemandangan({ varian = "pagi", className = "" }: { varian?: Vari
           <stop offset="0" stopColor={p.kabut} stopOpacity="0" />
           <stop offset="1" stopColor={p.kabut} stopOpacity="0.85" />
         </linearGradient>
-        <filter id={`${id}-lembut`}>
-          <feGaussianBlur stdDeviation="2" />
-        </filter>
+        <radialGradient id={`${id}-awan`}>
+          <stop offset="0" stopColor="#ffffff" stopOpacity="1" />
+          <stop offset="0.6" stopColor="#ffffff" stopOpacity="0.6" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+        </radialGradient>
       </defs>
 
       <rect width="1600" height="900" fill={`url(#${id}-langit)`} />
@@ -80,7 +82,7 @@ export function Pemandangan({ varian = "pagi", className = "" }: { varian?: Vari
         ].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 2.2 : 1.4} fill="#fff" opacity="0.8" />)}
 
       {/* clouds */}
-      <g fill="#ffffff" opacity={varian === "malam" ? 0.08 : 0.55} filter={`url(#${id}-lembut)`}>
+      <g fill={`url(#${id}-awan)`} opacity={varian === "malam" ? 0.1 : 0.7}>
         <ellipse cx="260" cy="210" rx="170" ry="26" />
         <ellipse cx="360" cy="192" rx="110" ry="22" />
         <ellipse cx="1260" cy="160" rx="200" ry="24" />

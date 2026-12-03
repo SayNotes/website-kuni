@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import {
   motion,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -54,25 +55,27 @@ const ikon: Posisi[] = [
 /** Ikon teknologi yang melayang di sekitar teks hero dan sedikit mengikuti kursor. */
 export function StackMelayang() {
   const reduce = useReducedMotion();
+  const wadah = useRef<HTMLDivElement>(null);
+  const terlihat = useInView(wadah);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 60, damping: 20 });
   const sy = useSpring(my, { stiffness: 60, damping: 20 });
 
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || !terlihat) return;
     const onMove = (e: PointerEvent) => {
       mx.set(e.clientX / window.innerWidth - 0.5);
       my.set(e.clientY / window.innerHeight - 0.5);
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
-  }, [mx, my, reduce]);
+  }, [mx, my, reduce, terlihat]);
 
   return (
-    <div className="pointer-events-none absolute inset-0 -z-0" aria-hidden="true">
+    <div ref={wadah} className="pointer-events-none absolute inset-0 -z-0" aria-hidden="true">
       {ikon.map((p, i) => (
-        <Ikon key={p.ikon.slug} p={p} i={i} sx={sx} sy={sy} reduce={!!reduce} />
+        <Ikon key={p.ikon.slug} p={p} i={i} sx={sx} sy={sy} reduce={!!reduce || !terlihat} />
       ))}
     </div>
   );

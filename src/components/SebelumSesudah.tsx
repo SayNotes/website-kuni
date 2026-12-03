@@ -78,6 +78,7 @@ function Perbandingan() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const terlihat = useInView(ref, { once: true, margin: "-120px" });
+  const dilayar = useInView(ref);
   const posisi = useMotionValue(reduce ? 50 : 88);
   const [nilai, setNilai] = useState(reduce ? 50 : 88);
   const [disentuh, setDisentuh] = useState(false);
@@ -131,7 +132,7 @@ function Perbandingan() {
             <div className="relative aspect-[4/5] select-none sm:aspect-[16/10]">
               <HalamanBaru />
               <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - nilai}% 0 0)` }}>
-                <HalamanLama />
+                <HalamanLama hidup={dilayar && !reduce} />
               </div>
 
               {/* garis & pegangan */}
@@ -139,7 +140,7 @@ function Perbandingan() {
                 <div className="absolute inset-y-0 -left-px w-0.5 bg-white shadow-[0_0_0_1px_rgb(16_24_40/0.15),0_0_16px_rgb(16_24_40/0.25)]" />
                 <motion.div
                   className="absolute top-1/2 left-0 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-tinta shadow-jendela"
-                  animate={disentuh || reduce ? { scale: 1 } : { scale: [1, 1.08, 1] }}
+                  animate={disentuh || reduce || !dilayar ? { scale: 1 } : { scale: [1, 1.08, 1] }}
                   transition={{ duration: 1.6, repeat: disentuh ? 0 : Infinity }}
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -176,7 +177,7 @@ function Perbandingan() {
 }
 
 /** Website lama: font bawaan, warna mencolok, tata letak berantakan. */
-function HalamanLama() {
+function HalamanLama({ hidup }: { hidup: boolean }) {
   return (
     <div
       className="absolute inset-0 overflow-hidden p-3 sm:p-5"
@@ -190,8 +191,8 @@ function HalamanLama() {
       <div className="overflow-hidden border-2 border-[#d4b800] bg-[#fff36b] py-1 text-[10px] font-bold text-[#a00000] sm:text-[12px]">
         <motion.div
           className="whitespace-nowrap"
-          animate={{ x: ["100%", "-100%"] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "linear" }}
+          animate={hidup ? { x: ["100%", "-100%"] } : { x: "0%" }}
+          transition={hidup ? { duration: 9, repeat: Infinity, ease: "linear" } : { duration: 0 }}
         >
           *** SELAMAT DATANG DI WEBSITE KAMI!!! *** PROMO KUE ENAK MURAH *** HUB SMS ***
         </motion.div>

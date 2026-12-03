@@ -119,8 +119,8 @@ function Catatan({
 
   return (
     <motion.figure
-      initial={reduce ? false : { opacity: 0, y: 24, rotate: miring * 2, scale: 0.94, filter: "blur(8px)" }}
-      whileInView={{ opacity: 1, y: 0, rotate: miring, scale: 1, filter: "blur(0px)" }}
+      initial={reduce ? false : { opacity: 0, y: 24, rotate: miring * 2, scale: 0.94 }}
+      whileInView={{ opacity: 1, y: 0, rotate: miring, scale: 1 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ type: "spring", stiffness: 140, damping: 17, delay }}
       whileHover={reduce ? undefined : { rotate: 0, y: -6, scale: 1.03 }}
