@@ -172,6 +172,7 @@ export function HeroDemo() {
                     ref={refCart}
                     type="button"
                     tabIndex={-1}
+                    aria-hidden="true"
                     className="relative grid size-8 place-items-center rounded-full bg-white shadow-kartu"
                   >
                     <Keranjang />
@@ -195,9 +196,9 @@ export function HeroDemo() {
                 <div className="mt-4 grid grid-cols-[1.2fr_1fr] items-center gap-4 sm:mt-5 sm:gap-6">
                   <div>
                     <p className="text-[10px] font-semibold tracking-wide text-[#c2410c] sm:text-[11px]">Sangrai minggu ini</p>
-                    <h3 className="mt-1 text-[clamp(1rem,2.5vw,1.9rem)] leading-[1.08] font-bold tracking-[-0.02em]">
+                    <p className="mt-1 text-[clamp(1rem,2.5vw,1.9rem)] leading-[1.08] font-bold tracking-[-0.02em]">
                       Kopi sangrai segar, diantar hari ini.
-                    </h3>
+                    </p>
                     <p className="mt-2 hidden text-[12px] text-[#7a6150] sm:block">
                       Biji pilihan dari petani Nusantara, digiling sesuai alat seduh Anda.
                     </p>
@@ -237,6 +238,7 @@ export function HeroDemo() {
                             ref={ref}
                             type="button"
                             tabIndex={-1}
+                            aria-hidden="true"
                             className={`relative min-w-6 rounded-md px-1.5 py-1 text-[10px] font-semibold transition-colors sm:px-2 ${
                               ditambah ? "bg-[#1f9d6b] text-white" : "bg-[#3b2a20] text-white"
                             }`}
@@ -339,6 +341,7 @@ export function HeroDemo() {
                     ref={refPesan}
                     type="button"
                     tabIndex={-1}
+                    aria-hidden="true"
                     animate={{ scale: langkah === "chatWa" ? [1, 0.94, 1] : 1 }}
                     transition={{ duration: 0.3 }}
                     className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#25d366] py-2 text-[11px] font-semibold text-white sm:text-[12px]"
