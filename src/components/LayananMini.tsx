@@ -6,7 +6,7 @@ export function LayananMini() {
     <section id="layanan" className="mx-auto max-w-6xl px-4 py-24 md:py-36">
       <Reveal>
         <h2 className="judul-bagian">Bantuan kecil, harga kecil.</h2>
-        <p className="sub-bagian">Sudah punya website dan hanya butuh sedikit bantuan? Ini yang paling sering dipesan.</p>
+        <p className="sub-bagian">Untuk website yang dibuat di tempat lain, atau kebutuhan kecil yang tidak perlu paket tahunan.</p>
       </Reveal>
 
       <Reveal className="kartu mx-auto mt-14 max-w-4xl overflow-hidden">
