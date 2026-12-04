@@ -264,7 +264,7 @@ function HalamanBaru() {
           <h3 className="mt-1 text-[clamp(1.2rem,2.8vw,2.1rem)] leading-[1.05] font-bold tracking-[-0.025em]">
             Kue ulang tahun, diantar hari ini.
           </h3>
-          <p className="mt-2 text-[11px] text-[#8a6a5f] sm:text-[13px]">Pesan sampai jam 12, sampai sore di Bandung.</p>
+          <p className="mt-2 text-[11px] text-[#8a6a5f] sm:text-[13px]">Pesan sampai jam 12, sampai sore di Solo.</p>
           <div className="mt-3 flex items-center gap-3">
             <span className="rounded-lg bg-[#4a2b22] px-3 py-2 text-[11px] font-semibold text-white sm:text-[12px]">Lihat menu</span>
             <span className="text-[11px] text-[#8a6a5f]">★ 4,9 (860 ulasan)</span>

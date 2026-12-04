@@ -33,7 +33,7 @@ export function Fitur() {
                 </div>
                 <div className="mt-4 space-y-0.5">
                   <p className="text-[11px] text-redup">tokokuemama.com</p>
-                  <p className="text-[15px] text-[#1a0dab]">Toko Kue Mama — Kue Ulang Tahun di Bandung</p>
+                  <p className="text-[15px] text-[#1a0dab]">Toko Kue Mama — Kue Ulang Tahun di Solo</p>
                   <p className="text-[12px] leading-snug text-redup">Pesan kue ulang tahun dan hampers, diantar hari ini…</p>
                 </div>
                 <div className="mt-3 space-y-1.5 opacity-50">
