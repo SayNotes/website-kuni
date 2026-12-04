@@ -124,7 +124,7 @@ function Catatan({
       viewport={{ once: true, margin: "-40px" }}
       transition={{ type: "spring", stiffness: 140, damping: 17, delay }}
       whileHover={reduce ? undefined : { rotate: 0, y: -6, scale: 1.03 }}
-      className="relative w-full max-w-[250px]"
+      className="terang relative w-full max-w-[250px]"
       style={{ filter: "drop-shadow(0 18px 24px rgb(16 24 40 / 0.18)) drop-shadow(0 1px 1px rgb(16 24 40 / 0.12))" }}
     >
       {/* kertas */}

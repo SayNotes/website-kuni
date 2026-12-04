@@ -38,7 +38,7 @@ export function KataBerganti() {
         onMouseLeave={() => setJeda(false)}
         onFocus={() => setJeda(true)}
         onBlur={() => setJeda(false)}
-        className="relative inline-flex h-[1.7em] items-center overflow-hidden rounded-[12px] bg-white px-3.5 text-biru shadow-kartu transition-colors hover:bg-biru-muda"
+        className="relative inline-flex h-[1.7em] items-center overflow-hidden rounded-[12px] bg-permukaan px-3.5 text-biru shadow-kartu transition-colors hover:bg-biru-muda"
         aria-label={`Konsultasi ${kata} via WhatsApp`}
       >
         {/* kata terpanjang (tak terlihat) menahan lebar kotak agar tidak bergeser */}

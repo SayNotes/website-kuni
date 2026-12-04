@@ -31,7 +31,7 @@ export function Cta() {
 
       <Reveal className="mx-auto mt-16 grid max-w-6xl grid-cols-3 gap-3" delay={0.1}>
         {(["pagi", "senja", "malam"] as const).map((v, i) => (
-          <div key={v} className="relative h-40 overflow-hidden rounded-[20px] shadow-kartu sm:h-56">
+          <div key={v} className="terang relative h-40 overflow-hidden rounded-[20px] shadow-kartu sm:h-56">
             <Pemandangan varian={v} />
             <div className="absolute inset-x-4 bottom-0 rounded-t-lg bg-white/95 p-2.5 shadow-jendela sm:inset-x-8 sm:p-3">
               <div className="flex gap-1">
@@ -94,7 +94,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label={k.label}
                     title={k.label}
-                    className="grid size-11 place-items-center rounded-full bg-white text-tinta shadow-kartu transition-colors hover:bg-biru hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-biru"
+                    className="grid size-11 place-items-center rounded-full bg-permukaan text-tinta shadow-kartu transition-colors hover:bg-biru hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-biru"
                   >
                     {k.ikon}
                   </a>

@@ -60,9 +60,9 @@ export function Faq() {
         <p className="sub-bagian">Pilih pertanyaan di bawah, atau tanya langsung lewat WhatsApp.</p>
       </Reveal>
 
-      <Reveal className="mx-auto mt-14 max-w-2xl overflow-hidden rounded-[20px] bg-white shadow-jendela">
+      <Reveal className="mx-auto mt-14 max-w-2xl overflow-hidden rounded-[20px] bg-permukaan shadow-jendela">
         <div className="flex items-center gap-3 border-b border-garis px-5 py-4">
-          <span className="grid size-10 place-items-center rounded-full bg-white shadow-kartu">
+          <span className="grid size-10 place-items-center rounded-full bg-permukaan shadow-kartu">
             <LogoWK className="h-4 w-auto" />
           </span>
           <span>
@@ -87,7 +87,7 @@ export function Faq() {
                   className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed ${
                     m.dari === "anda"
                       ? "rounded-br-md bg-biru text-white"
-                      : "rounded-bl-md bg-white text-tinta shadow-kartu"
+                      : "rounded-bl-md bg-permukaan text-tinta shadow-kartu"
                   }`}
                 >
                   {m.teks}
@@ -102,7 +102,7 @@ export function Faq() {
                 exit={{ opacity: 0 }}
                 className="flex"
               >
-                <span className="flex gap-1 rounded-2xl rounded-bl-md bg-white px-4 py-3.5 shadow-kartu" aria-label="Sedang mengetik">
+                <span className="flex gap-1 rounded-2xl rounded-bl-md bg-permukaan px-4 py-3.5 shadow-kartu" aria-label="Sedang mengetik">
                   {[0, 1, 2].map((d) => (
                     <motion.span
                       key={d}
@@ -126,7 +126,7 @@ export function Faq() {
                   type="button"
                   onClick={() => tanya(f.i)}
                   disabled={mengetik}
-                  className="rounded-full border border-garis bg-white px-3.5 py-2 text-left text-[14px] transition-colors hover:border-biru hover:text-biru disabled:opacity-50"
+                  className="rounded-full border border-garis bg-permukaan px-3.5 py-2 text-left text-[14px] transition-colors hover:border-biru hover:text-biru disabled:opacity-50"
                 >
                   {f.q}
                 </button>

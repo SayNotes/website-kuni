@@ -23,7 +23,7 @@ export function Produk() {
 
       <Reveal className="mt-12 flex justify-center">
         <div
-          className="flex max-w-full gap-1 overflow-x-auto rounded-[14px] bg-white p-1 shadow-kartu"
+          className="flex max-w-full gap-1 overflow-x-auto rounded-[14px] bg-permukaan p-1 shadow-kartu"
           role="tablist"
           aria-label="Filter kategori"
         >
@@ -42,7 +42,7 @@ export function Produk() {
                   transition={{ type: "spring", stiffness: 420, damping: 34 }}
                 />
               )}
-              <span className={`relative transition-colors ${aktif === k ? "text-white" : "text-redup hover:text-tinta"}`}>
+              <span className={`relative transition-colors ${aktif === k ? "text-kanvas" : "text-redup hover:text-tinta"}`}>
                 {k}
               </span>
             </button>

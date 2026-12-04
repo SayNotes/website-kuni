@@ -97,7 +97,7 @@ export function Contoh() {
                   key={k.nama}
                   aria-hidden={d !== 0}
                   onClick={() => d !== 0 && geser(d)}
-                  className={`absolute top-1/2 left-1/2 -mt-[220px] -ml-[150px] h-[440px] w-[300px] overflow-hidden rounded-[16px] border border-garis bg-white shadow-[0_24px_50px_-18px_rgba(15,31,51,.28)] sm:-mt-[245px] sm:-ml-[168px] sm:h-[490px] sm:w-[336px] ${d !== 0 ? "cursor-pointer" : ""}`}
+                  className={`absolute top-1/2 left-1/2 -mt-[220px] -ml-[150px] h-[440px] w-[300px] terang overflow-hidden rounded-[16px] border border-garis bg-white shadow-[0_24px_50px_-18px_rgba(15,31,51,.28)] sm:-mt-[245px] sm:-ml-[168px] sm:h-[490px] sm:w-[336px] ${d !== 0 ? "cursor-pointer" : ""}`}
                   initial={false}
                   animate={{
                     x: `${d * 64}%`,
@@ -113,7 +113,7 @@ export function Contoh() {
                   </div>
                   {/* kartu samping sedikit memudar agar kartu tengah menonjol */}
                   <div
-                    className="pointer-events-none absolute inset-0 bg-kanvas transition-opacity duration-500"
+                    className="pointer-events-none absolute inset-0 bg-kanvas transition-opacity duration-500 dark:bg-[#081526]"
                     style={{ opacity: d === 0 ? 0 : jauh === 1 ? 0.35 : 0.55 }}
                   />
                 </motion.div>
@@ -125,7 +125,7 @@ export function Contoh() {
             type="button"
             onClick={() => geser(-1)}
             aria-label="Contoh sebelumnya"
-            className="absolute top-1/2 left-3 z-20 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-white text-tinta shadow-kartu transition-colors hover:bg-kanvas sm:left-6 sm:grid"
+            className="absolute top-1/2 left-3 z-20 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-permukaan text-tinta shadow-kartu transition-colors hover:bg-kanvas sm:left-6 sm:grid"
           >
             <ChevronLeft className="size-5" />
           </button>
@@ -133,7 +133,7 @@ export function Contoh() {
             type="button"
             onClick={() => geser(1)}
             aria-label="Contoh berikutnya"
-            className="absolute top-1/2 right-3 z-20 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-white text-tinta shadow-kartu transition-colors hover:bg-kanvas sm:right-6 sm:grid"
+            className="absolute top-1/2 right-3 z-20 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-permukaan text-tinta shadow-kartu transition-colors hover:bg-kanvas sm:right-6 sm:grid"
           >
             <ChevronRight className="size-5" />
           </button>

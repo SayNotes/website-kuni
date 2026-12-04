@@ -26,7 +26,7 @@ export function Langkah() {
       <ol className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {langkah.map((l, i) => (
           <Reveal as="li" key={l.judul} delay={i * 0.08} className="kartu flex flex-col p-2">
-            <div className="relative h-52 overflow-hidden rounded-[14px] bg-gradient-to-b from-awan to-[#eef3f9]">
+            <div className="terang relative h-52 overflow-hidden rounded-[14px] bg-gradient-to-b from-awan to-[#eef3f9]">
               {ilustrasi[i]}
             </div>
             <div className="p-4 pt-5">

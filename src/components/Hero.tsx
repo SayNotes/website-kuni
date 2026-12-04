@@ -49,7 +49,7 @@ export function Hero() {
             className="mt-5 max-w-xl text-lg leading-relaxed text-redup text-pretty"
           >
             Ceritakan kebutuhan lewat{" "}
-            <kbd className="mx-0.5 inline-flex -translate-y-px items-center gap-1 rounded-md border border-garis bg-white px-1.5 py-0.5 align-middle font-sans text-[13px] text-tinta shadow-[0_1px_0_rgb(16_24_40/0.08)]">
+            <kbd className="mx-0.5 inline-flex -translate-y-px items-center gap-1 rounded-md border border-garis bg-permukaan px-1.5 py-0.5 align-middle font-sans text-[13px] text-tinta shadow-[0_1px_0_rgb(16_24_40/0.08)]">
               <WaIcon className="size-3.5 text-wa" />
               WhatsApp
             </kbd>

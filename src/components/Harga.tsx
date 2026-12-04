@@ -63,7 +63,7 @@ export function Harga() {
       <p className="mt-1 text-center text-[13px] text-redup sm:hidden">Geser untuk melihat paket lain →</p>
 
       <Reveal>
-        <div className="mt-12 rounded-3xl border border-garis bg-white p-6 sm:p-8">
+        <div className="mt-12 rounded-3xl border border-garis bg-permukaan p-6 sm:p-8">
           <h3 className="text-center text-lg font-medium tracking-[-0.02em]">Semua paket sudah termasuk</h3>
           <ul className="mt-7 flex flex-wrap justify-center gap-x-8 gap-y-6">
             {termasuk.map((t) => (
