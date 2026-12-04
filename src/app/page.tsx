@@ -1,24 +1,17 @@
-import dynamic from "next/dynamic";
 import { CommandMenuProvider } from "@/components/CommandMenu";
 import { DataTerstruktur } from "@/components/DataTerstruktur";
 import { WaMengambang } from "@/components/WaMengambang";
+import { Contoh } from "@/components/Contoh";
+import { Faq } from "@/components/Faq";
 import { Fitur } from "@/components/Fitur";
+import { Harga } from "@/components/Harga";
 import { Hero } from "@/components/Hero";
 import { Langkah } from "@/components/Langkah";
+import { LayananMini } from "@/components/LayananMini";
 import { Navbar } from "@/components/Navbar";
-
-const SebelumSesudah = dynamic(() =>
-  import("@/components/SebelumSesudah").then((m) => m.SebelumSesudah)
-);
-const Produk = dynamic(() => import("@/components/Produk").then((m) => m.Produk));
-const Contoh = dynamic(() => import("@/components/Contoh").then((m) => m.Contoh));
-const Harga = dynamic(() => import("@/components/Harga").then((m) => m.Harga));
-const LayananMini = dynamic(() =>
-  import("@/components/LayananMini").then((m) => m.LayananMini)
-);
-const Faq = dynamic(() => import("@/components/Faq").then((m) => m.Faq));
-const Cta = dynamic(() => import("@/components/Penutup").then((m) => m.Cta));
-const Footer = dynamic(() => import("@/components/Penutup").then((m) => m.Footer));
+import { Cta, Footer } from "@/components/Penutup";
+import { Produk } from "@/components/Produk";
+import { SebelumSesudah } from "@/components/SebelumSesudah";
 
 export default function Home() {
   return (
