@@ -42,6 +42,9 @@ export function Contoh() {
   const [hover, setHover] = useState(false);
   const panggung = useRef<HTMLDivElement>(null);
   const terlihat = useInView(panggung, { margin: "-20% 0px" });
+  // isi kartu (mockup situs) baru digambar saat bagian ini mendekati layar:
+  // menghemat elemen DOM dan unduhan huruf khusus di pemuatan pertama.
+  const dekat = useInView(panggung, { once: true, margin: "800px 0px" });
   const kurangiGerak = useReducedMotion();
 
   const geser = useCallback((arah: number) => setAktif((a) => (a + arah + N) % N), []);
@@ -109,7 +112,7 @@ export function Contoh() {
                 >
                   <BilahBrowser nama={k.nama} />
                   <div aria-hidden="true" className="relative h-[calc(100%-30px)] overflow-hidden text-[10px] leading-snug select-none">
-                    <k.Situs />
+                    {dekat && <k.Situs />}
                   </div>
                   {/* kartu samping sedikit memudar agar kartu tengah menonjol */}
                   <div

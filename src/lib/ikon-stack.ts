@@ -74,3 +74,19 @@ export const siFlutter: IkonStack = {
   hex: "02569B",
   path: "M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z",
 };
+
+/** Nama teknologi di hero, sesuai urutan ikon melayang (untuk pembaca layar). */
+export const namaStack = [
+  siReact,
+  siLaravel,
+  siTailwindcss,
+  siWordpress,
+  siFigma,
+  siNextdotjs,
+  siVuedotjs,
+  siNodedotjs,
+  siTypescript,
+  siFlutter,
+]
+  .map((i) => i.title)
+  .join(", ");

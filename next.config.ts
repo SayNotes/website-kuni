@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
   partialPrefetching: true,
+  experimental: {
+    optimizePackageImports: ["lucide-react", "motion"],
+  },
   turbopack: {
     rules: {
       "*.css": {

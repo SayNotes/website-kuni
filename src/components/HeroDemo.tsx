@@ -77,12 +77,19 @@ export function HeroDemo() {
   const chatBuka = langkah === "chatWa" || langkah === "terkirim";
   const babakAktif = [...babak].reverse().find((b) => idx >= b.dari)?.label;
 
+  // tunda mulai animasi sejenak supaya tidak berebut thread utama dengan cat pertama halaman
+  const [mulai, setMulai] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setMulai(true), 1200);
+    return () => clearTimeout(t);
+  }, []);
+
   // jalankan alur
   useEffect(() => {
-    if (reduce || !terlihat || jeda) return;
+    if (reduce || !terlihat || jeda || !mulai) return;
     const t = setTimeout(() => setI((n) => (n + 1) % urutan.length), urutan[i].ms);
     return () => clearTimeout(t);
-  }, [i, terlihat, jeda, reduce]);
+  }, [i, terlihat, jeda, reduce, mulai]);
 
   // gerakkan kursor ke elemen yang dituju
   const ukur = useCallback((el: HTMLElement | null) => {

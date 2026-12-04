@@ -315,7 +315,54 @@
   }
 }
 
+/* Animasi masuk Hero dengan CSS murni: teks langsung tampil saat halaman digambar,
+   tidak menunggu JavaScript selesai dimuat (penting untuk LCP di HP). */
+@keyframes hero-masuk {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes hero-naik {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes hero-muncul {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-masuk {
+  animation: hero-masuk 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--tunda, 0s) both;
+}
+.hero-naik {
+  animation: hero-naik 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-muncul {
+  animation: hero-muncul 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-masuk,
+  .hero-naik,
+  .hero-muncul {
+    animation: none;
+  }
   .animate-geser {
     animation: none;
   }

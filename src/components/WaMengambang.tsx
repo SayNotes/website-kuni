@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { WA_KONSULTASI } from "@/lib/data";
-import { WaIcon } from "./Hero";
+import { WaIcon } from "./WaIcon";
 
 /** Tombol WhatsApp yang muncul di pojok bawah setelah pengunjung melewati hero. */
 export function WaMengambang() {

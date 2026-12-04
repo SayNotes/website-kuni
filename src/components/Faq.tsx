@@ -13,7 +13,7 @@ const faq = biayaPerpanjangan
       },
     ]
   : faqDasar;
-import { WaIcon } from "./Hero";
+import { WaIcon } from "./WaIcon";
 import { LogoWK } from "./Logo";
 import { Reveal } from "./Reveal";
 
