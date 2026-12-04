@@ -108,7 +108,7 @@ export function Contoh() {
                   style={{ zIndex: 10 - jauh, pointerEvents: jauh > 2 ? "none" : "auto" }}
                 >
                   <BilahBrowser nama={k.nama} />
-                  <div className="relative h-[calc(100%-30px)] overflow-hidden text-[10px] leading-snug select-none">
+                  <div aria-hidden="true" className="relative h-[calc(100%-30px)] overflow-hidden text-[10px] leading-snug select-none">
                     <k.Situs />
                   </div>
                   {/* kartu samping sedikit memudar agar kartu tengah menonjol */}
@@ -156,7 +156,7 @@ export function Contoh() {
                 onClick={() => setAktif(i)}
                 aria-label={`Contoh ${i + 1}: ${k.jenis}`}
                 aria-current={i === aktif}
-                className="grid h-6 place-items-center px-0.5"
+                className="grid h-6 min-w-6 place-items-center"
               >
                 <span className={`block h-1.5 rounded-full transition-all ${i === aktif ? "w-6 bg-tinta" : "w-1.5 bg-tinta/20"}`} />
               </button>
