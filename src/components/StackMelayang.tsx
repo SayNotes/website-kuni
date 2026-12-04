@@ -123,4 +123,3 @@ function Ikon({
   );
 }
 
-export const namaStack = ikon.map((p) => p.ikon.title).join(", ");

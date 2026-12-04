@@ -1,5 +1,5 @@
 import { ALAMAT, EMAIL, INSTAGRAM_URL, navLinks, TIKTOK_URL, WA_KONSULTASI } from "@/lib/data";
-import { WaIcon } from "./Hero";
+import { WaIcon } from "./WaIcon";
 import { Logo } from "./Logo";
 import { Pemandangan } from "./Pemandangan";
 import { PitaFooter } from "./PitaFooter";

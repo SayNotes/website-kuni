@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
-import { WaIcon } from "./Hero";
+import { WaIcon } from "./WaIcon";
 
 /**
  * Animasi kecil untuk tiap panel "Cara kerja".
