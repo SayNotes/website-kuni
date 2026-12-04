@@ -31,7 +31,7 @@ type Produk = { nama: string; desk: string; harga: string; kategori: Kategori; s
 
 /** Jenis website yang ditawarkan saat ini. */
 export const produk: Produk[] = [
-  { nama: "Landing Page", desk: "Satu halaman untuk promo, jasa, atau iklan.", harga: "Rp149rb", kategori: "Bisnis" },
+  { nama: "Landing Page", desk: "Satu halaman untuk promo, jasa, atau iklan.", harga: "Rp199rb", kategori: "Bisnis" },
   { nama: "Company Profile", desk: "Profil usaha lengkap dengan layanan, tim, dan kontak.", harga: "Rp599rb", kategori: "Bisnis" },
   { nama: "Portofolio & Personal", desk: "Tampilkan karya dan CV untuk freelancer atau kreator.", harga: "Rp199rb", kategori: "Bisnis" },
   { nama: "Blog & Berita", desk: "Website artikel dengan kategori, pencarian, dan SEO.", harga: "Rp499rb", kategori: "Bisnis" },
@@ -72,8 +72,8 @@ export const paket: Paket[] = [
   {
     nama: "Landing Page",
     desk: "Satu halaman untuk promo, jasa, atau personal branding. Langsung online dan siap dibagikan.",
-    harga: "Rp149rb",
-    hargaAngka: 149000,
+    harga: "Rp199rb",
+    hargaAngka: 199000,
     perpanjangan: 129000,
     fitur: ["1 halaman penuh", "Tombol WhatsApp & form kontak", "Ubah isi lewat WhatsApp 2x/bulan", "1x revisi"],
   },

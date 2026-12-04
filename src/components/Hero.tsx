@@ -73,7 +73,7 @@ export function Hero() {
             <a href="#harga" className="tombol-kedua pr-1.5">
               Lihat paket
               <span className="ml-2 border-l border-garis pl-3 pr-2 text-redup">
-                mulai Rp149rb
+                mulai Rp199rb
               </span>
             </a>
           </motion.div>
