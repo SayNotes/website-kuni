@@ -13,12 +13,12 @@ export function DataTerstruktur() {
     description: SITE_DESC,
     telephone: `+${WA_NUMBER}`,
     email: "halo@webkuni.id",
-    priceRange: "Rp99.000 – Rp1.500.000",
+    priceRange: "Rp99.000 – Rp1.290.000",
     areaServed: { "@type": "Country", name: "Indonesia" },
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Bandung",
-      addressRegion: "Jawa Barat",
+      addressLocality: "Surakarta",
+      addressRegion: "Jawa Tengah",
       addressCountry: "ID",
     },
   };
