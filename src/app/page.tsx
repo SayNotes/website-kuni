@@ -18,7 +18,7 @@ export default function Home() {
     <CommandMenuProvider>
       <a
         href="#konten"
-        className="sr-only z-[60] rounded-lg bg-white px-4 py-2 shadow-jendela focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-[60] rounded-lg bg-permukaan px-4 py-2 shadow-jendela focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Lewati ke konten
       </a>

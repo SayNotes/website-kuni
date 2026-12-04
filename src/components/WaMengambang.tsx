@@ -25,7 +25,7 @@ export function WaMengambang() {
           animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
           exit={{ opacity: 0, y: 16, scale: 0.95, filter: "blur(6px)" }}
           transition={{ type: "spring", stiffness: 320, damping: 26 }}
-          className="fixed right-4 bottom-4 z-40 flex items-center gap-2.5 rounded-full bg-white p-1.5 pr-1.5 shadow-jendela sm:right-6 sm:bottom-6 sm:pr-5"
+          className="fixed right-4 bottom-4 z-40 flex items-center gap-2.5 rounded-full bg-permukaan p-1.5 pr-1.5 shadow-jendela sm:right-6 sm:bottom-6 sm:pr-5"
           aria-label="Chat WhatsApp dengan Webkuni"
         >
           <span className="grid size-11 place-items-center rounded-full bg-wa text-white">

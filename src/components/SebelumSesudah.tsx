@@ -100,7 +100,7 @@ function Perbandingan() {
         <span className={`font-tangan text-3xl transition-colors ${lama ? "text-biru/50" : "text-biru"}`}>Sesudah</span>
       </div>
 
-      <div className="relative overflow-hidden rounded-[28px] shadow-kartu">
+      <div className="terang relative overflow-hidden rounded-[28px] shadow-kartu">
         <Pemandangan varian="siang" />
         <div className="relative px-3 pt-8 sm:px-10 md:px-16 md:pt-12">
           <div className="relative mx-auto max-w-[880px] overflow-hidden rounded-t-[14px] bg-white shadow-jendela">

@@ -108,7 +108,7 @@ function Ikon({
       transition={{ delay: 0.45 + i * 0.06, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
     >
       <motion.span
-        className={`pointer-events-auto grid place-items-center bg-white shadow-[0_0_0_0.5px_rgb(16_24_40/0.12),0_10px_24px_-12px_rgb(16_24_40/0.35)] ${ukuran}`}
+        className={`terang pointer-events-auto grid place-items-center bg-white shadow-[0_0_0_0.5px_rgb(16_24_40/0.12),0_10px_24px_-12px_rgb(16_24_40/0.35)] ${ukuran}`}
         style={{ rotate: p.miring }}
         animate={reduce ? undefined : { y: [0, -10, 0] }}
         transition={{ duration: 4.5 + (i % 4) * 0.8, repeat: Infinity, ease: "easeInOut", delay: i * 0.3 }}

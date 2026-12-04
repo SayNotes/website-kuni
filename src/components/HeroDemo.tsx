@@ -108,7 +108,7 @@ export function HeroDemo() {
   const mengklik = langkah === "klik1" || langkah === "klik2" || langkah === "chatWa";
 
   return (
-    <div ref={bingkai}>
+    <div ref={bingkai} className="terang">
       <div className="relative overflow-hidden rounded-[28px] shadow-kartu [contain:paint]">
         <Pemandangan varian="pagi" />
 

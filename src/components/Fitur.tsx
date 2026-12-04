@@ -157,7 +157,7 @@ function Kartu({ className, judul, desk, gambar }: { className: string; judul: s
 
 function Bingkai({ varian, children }: { varian: "siang" | "senja"; children: ReactNode }) {
   return (
-    <div className="relative h-64 overflow-hidden rounded-[14px] sm:h-72">
+    <div className="terang relative h-64 overflow-hidden rounded-[14px] sm:h-72">
       <Pemandangan varian={varian} />
       <div className="relative h-full">{children}</div>
     </div>
@@ -166,7 +166,7 @@ function Bingkai({ varian, children }: { varian: "siang" | "senja"; children: Re
 
 function Datar({ children }: { children: ReactNode }) {
   return (
-    <div className="grid h-48 place-items-center rounded-[14px] bg-gradient-to-b from-awan to-[#eef3f9] px-5">{children}</div>
+    <div className="terang grid h-48 place-items-center rounded-[14px] bg-gradient-to-b from-awan to-[#eef3f9] px-5">{children}</div>
   );
 }
 

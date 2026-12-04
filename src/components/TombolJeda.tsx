@@ -21,7 +21,7 @@ export function TombolJeda({
       aria-pressed={jeda}
       aria-label={jeda ? `Putar ${label}` : `Jeda ${label}`}
       title={jeda ? "Putar animasi" : "Jeda animasi"}
-      className={`grid size-8 place-items-center rounded-full bg-white text-tinta shadow-kartu transition-colors hover:bg-white ${className}`}
+      className={`grid size-8 place-items-center rounded-full bg-permukaan text-tinta shadow-kartu transition-colors hover:bg-kanvas ${className}`}
     >
       {jeda ? <Play className="size-3.5 translate-x-px" /> : <Pause className="size-3.5" />}
     </button>

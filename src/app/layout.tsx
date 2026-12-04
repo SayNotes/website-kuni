@@ -8,6 +8,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@/components/Analytics";
 import { SITE_DESC, SITE_URL } from "@/lib/site";
+import { SKRIP_TEMA } from "@/components/TombolTema";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -28,10 +29,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className="h-full">
+    <html lang="id" className="h-full" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SKRIP_TEMA }} />
+      </head>
       <body className="min-h-full">
         <TooltipProvider delayDuration={200}>{children}</TooltipProvider>
-        <Toaster theme="light" position="bottom-center" richColors={false} />
+        <Toaster theme="system" position="bottom-center" richColors={false} />
         <Analytics />
       </body>
     </html>

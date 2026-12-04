@@ -14,38 +14,41 @@
   Aksen komplementer (berseberangan di roda warna, ±30°), dipakai hemat:
     kunyit  #F59E3B  (amber) — badge, bintang, highlight kecil saja.
 */
-@theme {
-  /* Palet Webkuni dari logo WK, ditata dengan gaya kalem ala Tarn */
-  --color-kanvas: #f7f9fc;
-  --color-tinta: #0f1f33;
-  --color-redup: #56677c;
-  --color-garis: #dbe4ee;
-  --color-biru: #2364aa;
-  --color-biru-tua: #1b4f88;
-  --color-biru-muda: #e6f0f9;
+@theme inline {
+  /* Palet Webkuni dari logo WK. Nilainya di :root / .dark / .terang di bawah. */
+  --color-kanvas: var(--kanvas);
+  --color-permukaan: var(--permukaan);
+  --color-tinta: var(--tinta);
+  --color-redup: var(--redup);
+  --color-garis: var(--garis);
+  --color-biru: var(--biru);
+  --color-biru-tua: var(--biru-tua);
+  --color-biru-muda: var(--biru-muda);
   --color-langit: #3fa7db;
-  --color-awan: #d6e6f5;
+  --color-awan: var(--awan);
   --color-wa: #25d366;
-  --color-hijau: #12a57b;
+  --color-hijau: var(--hijau);
 
   /* nama lama, masih dipakai beberapa komponen */
-  --color-kertas: #f7f9fc;
-  --color-kertas-2: #e6f0f9;
-  --color-tinta-2: #56677c;
-  --color-kobalt: #2364aa;
-  --color-kobalt-tua: #1b4f88;
+  --color-kertas: var(--kanvas);
+  --color-kertas-2: var(--biru-muda);
+  --color-tinta-2: var(--redup);
+  --color-kobalt: var(--biru);
+  --color-kobalt-tua: var(--biru-tua);
   --color-langit-muda: #bfe3f6;
   --color-kunyit: #f59e3b;
-  --color-daun: #12a57b;
+  --color-daun: var(--hijau);
 
+  --shadow-kartu: var(--bayang-kartu);
+  --shadow-jendela: var(--bayang-jendela);
+}
+
+@theme {
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, monospace;
   --font-tangan: "Caveat Variable", cursive;
 
-  --shadow-kartu: 0 0 0 0.5px rgb(16 24 40 / 0.12), 0 1px 2px rgb(16 24 40 / 0.06);
-  --shadow-jendela: 0 0 0 0.5px rgb(16 24 40 / 0.2), 0 2px 4px rgb(16 24 40 / 0.06),
-    0 28px 56px -16px rgb(16 24 40 / 0.4);
   --shadow-tombol: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 2px rgb(16 24 40 / 0.14);
 
   --animate-geser: geser 45s linear infinite;
@@ -118,6 +121,65 @@
   }
 }
 
+
+/* Palet terang (bawaan). `.terang` memaksa palet ini di dalam mockup website klien. */
+:root,
+.terang {
+  --kanvas: #f7f9fc;
+  --permukaan: #ffffff;
+  --tinta: #0f1f33;
+  --redup: #56677c;
+  --garis: #dbe4ee;
+  --biru: #2364aa;
+  --biru-tua: #1b4f88;
+  --biru-muda: #e6f0f9;
+  --awan: #d6e6f5;
+  --hijau: #12a57b;
+  --biru-teks: #2364aa;
+  --bayang-kartu: 0 0 0 0.5px rgb(16 24 40 / 0.12), 0 1px 2px rgb(16 24 40 / 0.06);
+  --bayang-jendela: 0 0 0 0.5px rgb(16 24 40 / 0.2), 0 2px 4px rgb(16 24 40 / 0.06), 0 28px 56px -16px rgb(16 24 40 / 0.4);
+}
+
+/* Palet gelap: navy dari hue logo, bukan hitam netral */
+.dark {
+  --kanvas: #081526;
+  --permukaan: #0f2137;
+  --tinta: #e8f0f8;
+  --redup: #93a6bc;
+  --garis: #1f3550;
+  --biru: #2f7ac4;
+  --biru-tua: #4a90d4;
+  --biru-muda: #12304f;
+  --awan: #16385c;
+  --hijau: #34c99a;
+  --biru-teks: #6fb3ea;
+  --bayang-kartu: 0 0 0 1px rgb(255 255 255 / 0.07), 0 1px 2px rgb(0 0 0 / 0.3);
+  --bayang-jendela: 0 0 0 1px rgb(255 255 255 / 0.08), 0 2px 4px rgb(0 0 0 / 0.3), 0 28px 56px -16px rgb(0 0 0 / 0.6);
+}
+
+.terang {
+  color: var(--tinta);
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+  --grid-rgb: 120 180 230;
+}
+
+/*
+  Mode gelap:
+  - Biru untuk teks dibuat lebih terang (#6fb3ea, kontras ±7:1 di atas permukaan)
+    sementara biru untuk latar tombol tetap pekat agar teks putih di atasnya terbaca.
+  - Mockup website klien (.terang) diredupkan sedikit supaya tidak menyilaukan.
+*/
+.dark .text-biru,
+.dark .hover\:text-biru:hover {
+  color: var(--biru-teks);
+}
+.dark .terang {
+  filter: brightness(0.9) saturate(0.95);
+}
+
 /* Token shadcn/ui dipetakan ke palet logo */
 :root {
   --background: #f7f9fc;
@@ -155,7 +217,7 @@
 }
 
 .dark {
-  --background: #071629;
+  --background: #081526;
   --foreground: #eaf3fb;
   --card: #0a1f38;
   --card-foreground: #eaf3fb;
@@ -227,8 +289,8 @@
 /* grid tipis di belakang hero, warna dari biru logo */
 .blueprint {
   background-image:
-    linear-gradient(to right, rgb(35 100 170 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(35 100 170 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgb(var(--grid-rgb, 35 100 170) / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--grid-rgb, 35 100 170) / 0.07) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
@@ -240,16 +302,16 @@
     @apply mx-auto mt-5 max-w-xl text-center text-lg leading-relaxed text-redup text-pretty;
   }
   .kartu {
-    @apply rounded-[20px] bg-white shadow-kartu;
+    @apply rounded-[20px] bg-permukaan shadow-kartu;
   }
   .tombol-utama {
     @apply inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-biru px-5 text-[15px] font-medium text-white shadow-tombol transition-colors hover:bg-biru-tua;
   }
   .tombol-kedua {
-    @apply inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-white px-5 text-[15px] font-medium text-tinta shadow-kartu transition-colors hover:bg-kanvas;
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-permukaan px-5 text-[15px] font-medium text-tinta shadow-kartu transition-colors hover:bg-kanvas;
   }
   .label-mono {
-    @apply inline-flex items-center rounded-md border border-garis bg-white px-2 py-0.5 font-mono text-xs text-tinta;
+    @apply inline-flex items-center rounded-md border border-garis bg-permukaan px-2 py-0.5 font-mono text-xs text-tinta;
   }
 }
 

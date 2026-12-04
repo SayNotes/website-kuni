@@ -7,6 +7,7 @@ import { navLinks, WA_KONSULTASI } from "@/lib/data";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useCommandMenu } from "./CommandMenu";
 import { Logo } from "./Logo";
+import { TombolTema } from "./TombolTema";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -22,7 +23,7 @@ export function Navbar() {
         transition={{ type: "spring", stiffness: 260, damping: 32 }}
         className={`mx-auto flex items-center justify-between rounded-2xl px-4 py-2.5 ${
           scrolled
-            ? "max-w-3xl bg-white/95 shadow-[0_0_0_0.5px_rgb(16_24_40/0.12),0_8px_24px_-12px_rgb(16_24_40/0.25)]"
+            ? "max-w-3xl bg-permukaan/95 shadow-[0_0_0_0.5px_rgb(16_24_40/0.12),0_8px_24px_-12px_rgb(16_24_40/0.25)] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.08),0_8px_24px_-12px_rgb(0_0_0/0.6)]"
             : "max-w-6xl bg-transparent"
         }`}
         aria-label="Navigasi utama"
@@ -60,11 +61,12 @@ export function Navbar() {
               Cari <kbd className="ml-1 font-sans opacity-70">Ctrl K</kbd>
             </TooltipContent>
           </Tooltip>
+          <TombolTema />
           <a
             href={WA_KONSULTASI}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden h-9 items-center rounded-[10px] bg-tinta px-4 text-[14px] font-medium text-white shadow-tombol transition-colors hover:bg-black sm:inline-flex"
+            className="hidden h-9 items-center rounded-[10px] bg-tinta px-4 text-[14px] font-medium text-kanvas shadow-tombol transition-colors hover:opacity-90 sm:inline-flex"
           >
             Konsultasi
           </a>
@@ -98,7 +100,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: -8, filter: "blur(6px)" }}
             transition={{ duration: 0.2 }}
-            className="mx-auto mt-2 max-w-3xl rounded-2xl bg-white p-2 shadow-jendela md:hidden"
+            className="mx-auto mt-2 max-w-3xl rounded-2xl bg-permukaan p-2 shadow-jendela md:hidden"
           >
             {navLinks.map((l) => (
               <a
