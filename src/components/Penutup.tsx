@@ -1,7 +1,8 @@
-import { navLinks, WA_KONSULTASI, WA_NUMBER } from "@/lib/data";
+import { ALAMAT, EMAIL, INSTAGRAM_URL, navLinks, TIKTOK_URL, WA_KONSULTASI } from "@/lib/data";
 import { WaIcon } from "./Hero";
 import { Logo } from "./Logo";
 import { Pemandangan } from "./Pemandangan";
+import { PitaFooter } from "./PitaFooter";
 import { Reveal } from "./Reveal";
 
 export function Cta() {
@@ -49,49 +50,130 @@ export function Cta() {
 }
 
 export function Footer() {
-  const waDisplay = `+${WA_NUMBER.slice(0, 2)} ${WA_NUMBER.slice(2, 5)}-${WA_NUMBER.slice(5, 9)}-${WA_NUMBER.slice(9)}`;
+  const kontak = [
+    { label: "WhatsApp", href: WA_KONSULTASI, ikon: <WaIcon className="size-[18px]" /> },
+    { label: "Email", href: `mailto:${EMAIL}`, ikon: <IkonEmail /> },
+    { label: "Instagram", href: INSTAGRAM_URL, ikon: <IkonInstagram /> },
+    { label: "TikTok", href: TIKTOK_URL, ikon: <IkonTiktok /> },
+  ];
+
   return (
-    <footer className="mx-auto max-w-6xl px-4 pt-16 pb-10">
-      <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
-        <div>
-          <Logo />
-          <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-redup">
-            Jasa pembuatan website, toko online, dan undangan digital untuk UMKM di seluruh Indonesia.
-          </p>
+    <footer className="mt-8 overflow-hidden">
+      <PitaFooter />
+
+      <div className="mx-auto max-w-6xl px-4 pt-10 pb-10">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.5fr_0.8fr_1fr_1.1fr]">
+          <div className="col-span-2 md:col-span-1">
+            <Logo />
+            <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-redup">
+              Jasa pembuatan website, toko online, dan undangan digital untuk UMKM.
+            </p>
+            <p className="mt-5 flex items-start gap-2 text-[15px] text-tinta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mt-0.5 shrink-0 text-biru" aria-hidden>
+                <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+              </svg>
+              <span>
+                {ALAMAT.kota}, {ALAMAT.provinsi}
+                <span className="block text-redup">Melayani klien di seluruh Indonesia</span>
+              </span>
+            </p>
+          </div>
+
+          <KolomTautan judul="Jelajahi" tautan={navLinks} />
+          <KolomTautan judul="Layanan" tautan={layananFooter} />
+
+          <div className="col-span-2 md:col-span-1">
+            <h2 className="text-[15px] font-medium">Hubungi kami</h2>
+            <ul className="mt-4 flex gap-2.5">
+              {kontak.map((k) => (
+                <li key={k.label}>
+                  <a
+                    href={k.href}
+                    target={k.href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel="noopener noreferrer"
+                    aria-label={k.label}
+                    title={k.label}
+                    className="grid size-11 place-items-center rounded-full bg-white text-tinta shadow-kartu transition-colors hover:bg-biru hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-biru"
+                  >
+                    {k.ikon}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a
+              href={WA_KONSULTASI}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-5 inline-flex items-center gap-1.5 text-[15px] font-medium text-biru"
+            >
+              Konsultasi gratis
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden className="transition-transform group-hover:translate-x-0.5">
+                <path d="M3 8h9m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+            <p className="mt-1.5 text-[14px] text-redup">Rekomendasi paket dan estimasi waktu, tanpa kewajiban.</p>
+          </div>
         </div>
-        <nav aria-label="Tautan footer">
-          <h2 className="text-[15px] font-medium">Jelajahi</h2>
-          <ul className="mt-4 space-y-2.5 text-[15px] text-redup">
-            {navLinks.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} className="transition-colors hover:text-tinta">
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div>
-          <h2 className="text-[15px] font-medium">Kontak</h2>
-          <ul className="mt-4 space-y-2.5 text-[15px] text-redup">
-            <li>
-              <a href={WA_KONSULTASI} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-tinta">
-                WhatsApp {waDisplay}
-              </a>
-            </li>
-            <li>
-              <a href="mailto:halo@webkuni.id" className="transition-colors hover:text-tinta">
-                halo@webkuni.id
-              </a>
-            </li>
-            <li>Bandung, Indonesia</li>
-          </ul>
+
+        <div className="mt-14 flex flex-col justify-between gap-3 border-t border-garis pt-6 text-sm text-redup sm:flex-row">
+          <p>© 2026 Webkuni. Semua hak dilindungi.</p>
+          <p>Dibuat di {ALAMAT.kota} dengan Next.js</p>
         </div>
-      </div>
-      <div className="mt-14 flex flex-col justify-between gap-3 border-t border-garis pt-6 text-sm text-redup sm:flex-row">
-        <p>© 2026 Webkuni. Semua hak dilindungi.</p>
-        <p>Dibuat dengan Next.js</p>
       </div>
     </footer>
+  );
+}
+
+const layananFooter = [
+  { href: "#harga", label: "Landing page" },
+  { href: "#harga", label: "Company profile" },
+  { href: "#harga", label: "Toko online" },
+  { href: "#produk", label: "Undangan digital" },
+  { href: "#layanan", label: "Perbaikan & maintenance" },
+];
+
+function KolomTautan({ judul, tautan }: { judul: string; tautan: { href: string; label: string }[] }) {
+  return (
+    <nav aria-label={judul}>
+      <h2 className="text-[15px] font-medium">{judul}</h2>
+      <ul className="mt-4 space-y-2.5 text-[15px] text-redup">
+        {tautan.map((l) => (
+          <li key={l.label}>
+            <a href={l.href} className="group relative inline-flex items-center transition-colors hover:text-tinta">
+              <span className="absolute -left-3 size-1 rounded-full bg-biru opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
+              <span className="transition-transform group-hover:translate-x-0.5">{l.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+function IkonEmail() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden>
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m4 7 8 6 8-6" />
+    </svg>
+  );
+}
+
+function IkonInstagram() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function IkonTiktok() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.7a7.9 7.9 0 0 0 4.6 1.5V6.8A4.6 4.6 0 0 1 16.6 2Z" />
+    </svg>
   );
 }
