@@ -77,6 +77,7 @@ export function Produk() {
                   <span className="text-[14px]">
                     <span className="text-redup">mulai </span>
                     <span className="font-medium">{p.harga}</span>
+                    <span className="text-redup">{p.sekali ? "" : "/tahun"}</span>
                   </span>
                   <span className="text-[13px] font-medium text-biru opacity-70 transition-opacity group-hover:opacity-100">
                     Tanya via WhatsApp
