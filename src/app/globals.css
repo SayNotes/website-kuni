@@ -375,24 +375,10 @@
   }
 }
 
-/* Huruf untuk kartu "Contoh tampilan" (SIL Open Font License) */
+/* Huruf untuk pita footer (SIL Open Font License) */
 @font-face {
   font-family: "KuniAnton";
   src: url("/fonts/anton.woff2") format("woff2");
   font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "KuniFraunces";
-  src: url("/fonts/fraunces.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "KuniFraunces";
-  src: url("/fonts/fraunces-italic.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: italic;
   font-display: swap;
 }
