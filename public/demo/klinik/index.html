@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klinik Sehati | Klinik umum, gigi, dan anak di Laweyan, Solo</title>
+<meta name="description" content="Klinik umum, gigi, anak, dan bidan di Laweyan, Solo. Menerima BPJS Kesehatan. Buat janji dan ambil antrean lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0e6e66;--teal-tua:#0a524c;--mint:#e5f2ef;--mint-2:#cfe7e2;
+  --kanvas:#f6f9f8;--putih:#fff;--tinta:#10302c;--redup:#4c6460;--garis:#d8e5e2;
+  --kuning:#f4b53f;--f:"Figtree",system-ui,sans-serif;
+  --r1:.5rem;--r2:1rem;--r3:1.5rem;--r4:2rem;--r6:3rem;--r8:4rem;--r12:6rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--kanvas);color:var(--tinta);font:400 1rem/1.55 var(--f);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--r3)}
+.ik{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* nav */
+.kepala{position:sticky;top:0;z-index:20;background:rgb(255 255 255/.94);border-bottom:1px solid var(--garis)}
+.kepala .wrap{display:flex;align-items:center;gap:var(--r4);min-height:72px}
+.logo{display:flex;align-items:center;gap:.625rem;text-decoration:none;font-weight:600;font-size:1.125rem;letter-spacing:-.01em}
+.logo span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--teal);color:#fff}
+.tautan{display:flex;gap:var(--r1);margin-left:auto}
+.tautan a{display:flex;align-items:center;min-height:44px;padding:0 .75rem;border-radius:8px;font-size:.9375rem;font-weight:500;color:var(--redup);text-decoration:none}
+.tautan a:hover{color:var(--tinta);background:var(--mint)}
+.tombol{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 var(--r3);border-radius:999px;border:0;background:var(--teal);color:#fff;font-weight:600;font-size:.9375rem;text-decoration:none;cursor:pointer;transition:background-color 160ms}
+.tombol:hover{background:var(--teal-tua)}
+.tombol.garis{background:var(--putih);color:var(--teal-tua);box-shadow:inset 0 0 0 1px var(--mint-2)}
+.tombol.garis:hover{box-shadow:inset 0 0 0 1px var(--teal)}
+.tombol.kecil{min-height:44px;padding:0 1.125rem}
+.menu{display:none;margin-left:auto}
+.menu summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--garis);cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;left:0;right:0;top:100%;display:grid;padding:var(--r1) var(--r3) var(--r3);background:var(--putih);border-bottom:1px solid var(--garis)}
+.menu nav a{display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--garis);text-decoration:none;font-weight:500}
+.menu nav .tombol{margin-top:var(--r2);border:0}
+
+/* hero */
+.sambut{padding:var(--r8) 0 var(--r6)}
+.sambut .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--r6);align-items:center}
+.buka{display:inline-flex;align-items:center;gap:.5rem;padding:.375rem .75rem;border-radius:999px;background:var(--putih);border:1px solid var(--garis);font-size:.875rem;color:var(--redup)}
+.buka i{width:8px;height:8px;border-radius:50%;background:#22a06b;box-shadow:0 0 0 3px #d5f0e3}
+.sambut h1{margin:var(--r3) 0 var(--r2);font-size:clamp(2.5rem,5.2vw,4rem);line-height:1.05;font-weight:600;letter-spacing:-.03em;max-width:12ch}
+.sambut h1 em{font-style:normal;color:var(--teal)}
+.sambut .lead{margin:0 0 var(--r4);font-size:1.125rem;color:var(--redup);max-width:46ch}
+.aksi{display:flex;flex-wrap:wrap;gap:.75rem}
+.fakta{display:flex;flex-wrap:wrap;gap:var(--r1) var(--r3);margin:var(--r4) 0 0;padding:0;list-style:none;font-size:.9375rem;color:var(--redup)}
+.fakta li{display:flex;align-items:center;gap:.5rem}
+.fakta .ik{color:var(--teal)}
+.panggung{position:relative;min-height:520px}
+.lengkung{position:absolute;inset:0 0 0 12%;border-radius:280px 280px 28px 28px;overflow:hidden;background:var(--mint)}
+.lengkung img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hari-ini{padding:0 0 var(--r8)}
+.jadwal-hari{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:var(--r4);align-items:center;background:var(--putih);border:1px solid var(--garis);border-radius:20px;padding:var(--r3) var(--r4);box-shadow:0 24px 48px -28px rgb(16 48 44/.35)}
+.jadwal-hari h2{margin:0 0 .25rem;font-size:1.125rem;font-weight:600}
+.jadwal-hari p{margin:0;font-size:.875rem;color:var(--redup)}
+.jadwal-hari ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.jadwal-hari li{display:grid;grid-template-columns:40px 1fr;gap:.375rem .75rem;align-items:center;padding:.25rem var(--r3);border-left:1px solid var(--garis)}
+.jadwal-hari li .status{grid-column:2;justify-self:start}
+.inisial{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--mint);color:var(--teal-tua);font-weight:600;font-size:.875rem}
+.jadwal-hari b{display:block;font-weight:600;font-size:.9375rem;line-height:1.25}
+.jadwal-hari small{display:block;font-size:.8125rem;color:var(--redup)}
+.status{font-size:.75rem;font-weight:600;padding:.25rem .5rem;border-radius:6px;white-space:nowrap}
+.status.ada{background:#dcf2e7;color:#17663f}
+.status.nanti{background:#fdf0d5;color:#8a5a00}
+
+/* bagian */
+.bagian{padding:var(--r12) 0}
+.bagian.putih{background:var(--putih);border-block:1px solid var(--garis)}
+.judul{max-width:640px;margin-bottom:var(--r6)}
+.judul h2{margin:0 0 .75rem;font-size:clamp(1.75rem,3.2vw,2.5rem);font-weight:600;line-height:1.15;letter-spacing:-.02em}
+.judul p{margin:0;color:var(--redup);font-size:1.0625rem}
+
+.layanan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--r3)}
+.layanan article{display:flex;flex-direction:column;padding:var(--r4) var(--r3) var(--r3);background:var(--kanvas);border:1px solid var(--garis);border-radius:20px}
+.ikon-lay{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--mint);color:var(--teal);margin-bottom:var(--r3)}
+.ikon-lay .ik{width:26px;height:26px}
+.layanan h3{margin:0 0 .5rem;font-size:1.25rem;font-weight:600}
+.layanan p{margin:0 0 var(--r3);color:var(--redup);font-size:.9375rem}
+.layanan .harga{margin-top:auto;font-size:.875rem;color:var(--redup)}
+.layanan .harga b{color:var(--tinta);font-weight:600}
+.layanan .tanya{background:var(--teal);border-color:var(--teal);color:#fff}
+.layanan .tanya p{color:rgb(255 255 255/.82)}
+.layanan .tanya .tombol{margin-top:auto;align-self:flex-start;background:#fff;color:var(--teal-tua)}
+
+.bingkai-tabel{background:var(--putih);border:1px solid var(--garis);border-radius:20px;overflow-x:auto}
+table{width:100%;min-width:720px;border-collapse:collapse;font-size:.9375rem}
+th,td{text-align:left;padding:1rem var(--r3);border-bottom:1px solid var(--garis);vertical-align:middle}
+thead th{font-size:.875rem;font-weight:600;color:var(--redup);background:var(--kanvas)}
+tbody tr:last-child td{border-bottom:0}
+.dok{display:flex;align-items:center;gap:.75rem}
+.dok b{display:block;font-weight:600}
+.dok small{font-size:.875rem;color:var(--redup)}
+td.jam{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.libur{color:#9aaba8}
+.catatan{margin:var(--r2) 0 0;font-size:.875rem;color:var(--redup)}
+
+.janji{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--r6);align-items:start}
+.bawa{list-style:none;margin:var(--r3) 0 0;padding:0;display:grid;gap:.75rem}
+.bawa li{display:flex;gap:.75rem;align-items:flex-start;padding:var(--r2);background:var(--putih);border:1px solid var(--garis);border-radius:14px}
+.bawa .ik{color:var(--teal);margin-top:2px}
+.bawa b{display:block;font-weight:600}
+.bawa span{font-size:.9375rem;color:var(--redup)}
+form.kartu{background:var(--putih);border:1px solid var(--garis);border-radius:24px;padding:var(--r4)}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:var(--r2)}
+.isian{display:flex;flex-direction:column;gap:.375rem;margin-bottom:var(--r2)}
+.isian label{font-size:.875rem;font-weight:500}
+.isian input,.isian select,.isian textarea{width:100%;height:48px;padding:0 .875rem;border:1px solid var(--garis);border-radius:12px;background:var(--kanvas)}
+.isian textarea{height:auto;min-height:96px;padding:.75rem .875rem;resize:vertical}
+.isian input:focus,.isian select:focus,.isian textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgb(14 110 102/.15);background:var(--putih)}
+.isian small{font-size:.8125rem;color:var(--redup)}
+form .tombol{width:100%}
+
+.lokasi{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--r4);align-items:stretch}
+.peta{min-height:360px;border-radius:20px;overflow:hidden;border:1px solid var(--garis);background:var(--mint)}
+.peta iframe{width:100%;height:100%;min-height:360px;border:0}
+.info-lok{display:flex;flex-direction:column;gap:var(--r3)}
+.info-lok h3{margin:0 0 .5rem;font-size:1.125rem;font-weight:600}
+.info-lok p{margin:0;color:var(--redup)}
+.jam-buka{margin:0;display:grid;gap:0;font-size:.9375rem}
+.jam-buka div{display:flex;justify-content:space-between;padding:.625rem 0;border-bottom:1px solid var(--garis)}
+.jam-buka dt{color:var(--redup)}
+.jam-buka dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
+
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--garis)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--r2);min-height:64px;font-weight:600;font-size:1.0625rem;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--teal);transition:transform 160ms}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 var(--r3);color:var(--redup);max-width:65ch}
+
+footer{background:var(--tinta);color:#c9dad6;font-size:.9375rem}
+.kaki{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:var(--r4);padding:var(--r8) 0 var(--r4)}
+.kaki .logo{color:#fff;margin-bottom:var(--r2)}
+.kaki .logo span{background:#fff;color:var(--teal)}
+.kaki h2{margin:0 0 var(--r2);font-size:1rem;font-weight:600;color:#fff}
+.kaki p{margin:0 0 .5rem;max-width:40ch}
+.kaki ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.kaki a{text-decoration:none}
+.kaki a:hover{color:#fff;text-decoration:underline}
+.bawah{border-top:1px solid rgb(255 255 255/.12);padding-block:var(--r3);font-size:.8125rem;color:#93aaa5}
+
+@media (max-width:1023.98px){
+  .sambut .wrap,.janji,.lokasi{grid-template-columns:1fr}
+  .panggung{min-height:460px;max-width:560px}
+  .layanan{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jadwal-hari{grid-template-columns:1fr;gap:var(--r2)}
+  .jadwal-hari li:first-child{border-left:0;padding-left:0}
+}
+@media (max-width:767.98px){
+  .tautan,.kepala .wrap>.tombol{display:none}
+  .menu{display:block}
+  .sambut{padding-top:var(--r4)}
+  .panggung{min-height:0}
+  .lengkung{position:relative;inset:auto;height:340px;margin-left:12%}
+  .hari-ini{padding-bottom:var(--r6)}
+  .jadwal-hari{padding:var(--r2) var(--r3) var(--r1)}
+  .jadwal-hari ul{grid-template-columns:1fr}
+  .jadwal-hari li,.jadwal-hari li:first-child{grid-template-columns:40px 1fr auto;padding:.75rem 0;border-left:0;border-top:1px solid var(--garis)}
+  .jadwal-hari li .status{grid-column:auto}
+  .layanan,.dua,.kaki{grid-template-columns:1fr}
+  .bagian{padding:var(--r8) 0}
+  .judul{margin-bottom:var(--r4)}
+  form.kartu{padding:var(--r3)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="cek" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<header class="kepala">
+  <div class="wrap">
+    <a class="logo" href="#"><span><svg class="ik" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Klinik Sehati</a>
+    <nav class="tautan" aria-label="Menu utama">
+      <a href="#layanan">Layanan</a><a href="#jadwal">Jadwal dokter</a><a href="#janji">Buat janji</a><a href="#lokasi">Lokasi</a>
+    </nav>
+    <a class="tombol kecil" href="#janji"><svg class="ik"><use href="#wa"/></svg>Ambil antrean</a>
+    <details class="menu">
+      <summary aria-label="Buka menu"><svg class="ik" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav aria-label="Menu utama ponsel">
+        <a href="#layanan">Layanan</a><a href="#jadwal">Jadwal dokter</a><a href="#janji">Buat janji</a><a href="#lokasi">Lokasi</a>
+        <a class="tombol" href="#janji">Ambil antrean lewat WhatsApp</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main>
+  <section class="sambut" aria-labelledby="judul">
+    <div class="wrap">
+      <div>
+        <span class="buka"><i aria-hidden="true"></i>Buka hari ini sampai 21.00</span>
+        <h1 id="judul">Periksa dekat rumah, <em>tanpa antre lama.</em></h1>
+        <p class="lead">Klinik umum, gigi, anak, dan bidan di Laweyan, Solo. Ambil nomor antrean lewat WhatsApp, lalu datang saat giliran Anda hampir tiba.</p>
+        <div class="aksi">
+          <a class="tombol" href="#janji"><svg class="ik"><use href="#wa"/></svg>Ambil antrean lewat WhatsApp</a>
+          <a class="tombol garis" href="#jadwal">Lihat jadwal dokter</a>
+        </div>
+        <ul class="fakta">
+          <li><svg class="ik"><use href="#cek"/></svg>Menerima BPJS Kesehatan</li>
+          <li><svg class="ik"><use href="#cek"/></svg>Parkir mobil di depan klinik</li>
+          <li><svg class="ik"><use href="#cek"/></svg>Hasil lab dikirim ke WhatsApp</li>
+        </ul>
+      </div>
+
+      <div class="panggung">
+        <div class="lengkung"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=900&h=1100&q=75&auto=format&fit=crop" width="900" height="1100" alt="Dokter umum Klinik Sehati dengan jas putih"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hari-ini" aria-labelledby="h-hari">
+    <div class="wrap">
+      <div class="jadwal-hari">
+        <div><h2 id="h-hari">Dokter praktik hari ini</h2><p>Senin, 7 Desember</p></div>
+        <ul>
+          <li><span class="inisial" aria-hidden="true">RA</span><div><b>dr. Rina Anggraeni</b><small>Poli umum, 07.00–14.00</small></div><span class="status ada">Praktik</span></li>
+          <li><span class="inisial" aria-hidden="true">HS</span><div><b>drg. Hendra Saputra</b><small>Poli gigi, 09.00–15.00</small></div><span class="status ada">Praktik</span></li>
+          <li><span class="inisial" aria-hidden="true">DP</span><div><b>dr. Dewi Purnama, Sp.A</b><small>Dokter anak, 16.00–20.00</small></div><span class="status nanti">Mulai 16.00</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian putih" id="layanan" aria-labelledby="h-layanan">
+    <div class="wrap">
+      <div class="judul">
+        <h2 id="h-layanan">Layanan di Klinik Sehati</h2>
+        <p>Satu tempat untuk periksa sehari-hari: dari demam dan cabut gigi sampai imunisasi dan cek darah.</p>
+      </div>
+      <div class="layanan">
+        <article><span class="ikon-lay"><svg class="ik" viewBox="0 0 24 24"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></span><h3>Poli umum</h3><p>Demam, batuk pilek, tekanan darah, gula darah, dan surat keterangan sehat.</p><p class="harga">Pasien umum <b>Rp75.000</b>, BPJS gratis</p></article>
+        <article><span class="ikon-lay"><svg class="ik" viewBox="0 0 24 24"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7.5.5 3 1 6 2.5 6s1.8-3 2.5-5c.4-1 .7-1.5 2-1.5s1.6.5 2 1.5c.7 2 1 5 2.5 5s2-3 2.5-6c.5-3 2-4.5 2-7.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z"/></svg></span><h3>Poli gigi</h3><p>Tambal, cabut, pembersihan karang gigi, dan konsultasi kawat gigi.</p><p class="harga">Mulai <b>Rp150.000</b></p></article>
+        <article><span class="ikon-lay"><svg class="ik" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M9 21v-4l-2-1 1.5-5h7L17 16l-2 1v4"/></svg></span><h3>Dokter anak</h3><p>Tumbuh kembang, imunisasi lengkap, dan anak sakit. Ruang tunggu dipisah.</p><p class="harga">Mulai <b>Rp125.000</b></p></article>
+        <article><span class="ikon-lay"><svg class="ik" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></span><h3>Bidan dan KIA</h3><p>Periksa kehamilan, USG, KB, dan kelas ibu hamil setiap Sabtu pagi.</p><p class="harga">Mulai <b>Rp100.000</b></p></article>
+        <article><span class="ikon-lay"><svg class="ik" viewBox="0 0 24 24"><path d="M9 2v6l-5 9a3 3 0 0 0 2.6 4.5h10.8A3 3 0 0 0 20 17l-5-9V2"/><path d="M8 2h8M7 14h10"/></svg></span><h3>Laboratorium</h3><p>Cek darah lengkap, kolesterol, asam urat, dan urine. Hasil keluar dalam 2 jam.</p><p class="harga">Mulai <b>Rp35.000</b></p></article>
+        <article class="tanya"><h3>Bingung harus ke poli mana?</h3><p>Ceritakan keluhan Anda ke perawat kami lewat WhatsApp. Kami bantu arahkan ke dokter yang tepat.</p><a class="tombol kecil" href="#janji"><svg class="ik"><use href="#wa"/></svg>Tanya perawat</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian" id="jadwal" aria-labelledby="h-jadwal">
+    <div class="wrap">
+      <div class="judul">
+        <h2 id="h-jadwal">Jadwal dokter</h2>
+        <p>Jadwal bisa berubah saat hari libur nasional. Kami kabari lewat WhatsApp kalau dokter berhalangan.</p>
+      </div>
+      <div class="bingkai-tabel" tabindex="0" role="region" aria-label="Tabel jadwal dokter">
+        <table>
+          <thead><tr><th scope="col">Dokter</th><th scope="col">Senin–Jumat</th><th scope="col">Sabtu</th><th scope="col">Minggu</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><div class="dok"><span class="inisial" aria-hidden="true">RA</span><div><b>dr. Rina Anggraeni</b><small>Poli umum</small></div></div></th><td class="jam">07.00–14.00</td><td class="jam">07.00–12.00</td><td class="libur">Libur</td></tr>
+            <tr><th scope="row"><div class="dok"><span class="inisial" aria-hidden="true">AW</span><div><b>dr. Arif Wibowo</b><small>Poli umum</small></div></div></th><td class="jam">14.00–21.00</td><td class="jam">12.00–18.00</td><td class="jam">08.00–14.00</td></tr>
+            <tr><th scope="row"><div class="dok"><span class="inisial" aria-hidden="true">HS</span><div><b>drg. Hendra Saputra</b><small>Poli gigi</small></div></div></th><td class="jam">09.00–15.00</td><td class="jam">09.00–13.00</td><td class="libur">Libur</td></tr>
+            <tr><th scope="row"><div class="dok"><span class="inisial" aria-hidden="true">DP</span><div><b>dr. Dewi Purnama, Sp.A</b><small>Dokter anak</small></div></div></th><td class="jam">16.00–20.00</td><td class="jam">09.00–12.00</td><td class="libur">Libur</td></tr>
+            <tr><th scope="row"><div class="dok"><span class="inisial" aria-hidden="true">SL</span><div><b>Bd. Sri Lestari, S.Tr.Keb</b><small>Bidan dan KIA</small></div></div></th><td class="jam">08.00–16.00</td><td class="jam">07.00–11.00</td><td class="libur">Libur</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="catatan">Pendaftaran tutup 30 menit sebelum jam praktik selesai.</p>
+    </div>
+  </section>
+
+  <section class="bagian putih" id="janji" aria-labelledby="h-janji">
+    <div class="wrap janji">
+      <div>
+        <div class="judul" style="margin-bottom:0">
+          <h2 id="h-janji">Buat janji periksa</h2>
+          <p>Isi data di samping. Pesannya tersusun otomatis di WhatsApp, lalu perawat kami membalas dengan nomor antrean dan perkiraan jam dipanggil.</p>
+        </div>
+        <ul class="bawa">
+          <li><svg class="ik"><use href="#cek"/></svg><div><b>KTP atau kartu keluarga</b><span>Untuk pendaftaran pasien baru.</span></div></li>
+          <li><svg class="ik"><use href="#cek"/></svg><div><b>Kartu BPJS Kesehatan</b><span>Pastikan faskes pertama Anda Klinik Sehati.</span></div></li>
+          <li><svg class="ik"><use href="#cek"/></svg><div><b>Hasil periksa sebelumnya</b><span>Kalau ada, supaya dokter bisa membandingkan.</span></div></li>
+        </ul>
+      </div>
+      <form class="kartu" action="#" aria-labelledby="h-janji">
+        <div class="dua">
+          <div class="isian"><label for="nm">Nama pasien</label><input id="nm" autocomplete="name" required></div>
+          <div class="isian"><label for="hp">Nomor WhatsApp</label><input id="hp" type="tel" inputmode="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="dua">
+          <div class="isian"><label for="poli">Poli</label><select id="poli"><option>Poli umum</option><option>Poli gigi</option><option>Dokter anak</option><option>Bidan dan KIA</option><option>Laboratorium</option></select></div>
+          <div class="isian"><label for="tgl">Tanggal periksa</label><input id="tgl" type="date"></div>
+        </div>
+        <div class="isian"><label for="bayar">Cara bayar</label><select id="bayar"><option>BPJS Kesehatan</option><option>Pasien umum</option><option>Asuransi lain</option></select></div>
+        <div class="isian"><label for="kel">Keluhan singkat</label><textarea id="kel"></textarea><small>Tidak wajib. Membantu kami menyiapkan dokter yang sesuai.</small></div>
+        <button class="tombol" type="submit"><svg class="ik"><use href="#wa"/></svg>Kirim lewat WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="bagian" id="lokasi" aria-labelledby="h-lokasi">
+    <div class="wrap">
+      <div class="judul"><h2 id="h-lokasi">Lokasi dan jam buka</h2></div>
+      <div class="lokasi">
+        <div class="peta"><iframe title="Peta lokasi Klinik Sehati" loading="lazy" src="https://www.google.com/maps?q=Laweyan,+Surakarta&output=embed"></iframe></div>
+        <div class="info-lok">
+          <div><h3>Alamat</h3><p>Jl. Dr. Rajiman 214, Laweyan, Surakarta 57148. Seberang Pasar Kabangan.</p></div>
+          <div><h3>Jam buka</h3>
+            <dl class="jam-buka">
+              <div><dt>Senin–Jumat</dt><dd>07.00–21.00</dd></div>
+              <div><dt>Sabtu</dt><dd>07.00–18.00</dd></div>
+              <div><dt>Minggu</dt><dd>08.00–14.00</dd></div>
+            </dl>
+          </div>
+          <a class="tombol garis" href="#">Buka di Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian putih" aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="judul"><h2 id="h-faq">Pertanyaan yang sering masuk</h2></div>
+      <div class="faq">
+        <details><summary>Apakah bisa datang langsung tanpa janji?</summary><p>Bisa. Pasien yang sudah ambil antrean lewat WhatsApp dipanggil lebih dulu sesuai jamnya, lalu pasien yang datang langsung.</p></details>
+        <details><summary>Bagaimana cara pindah faskes BPJS ke Klinik Sehati?</summary><p>Lewat aplikasi Mobile JKN, pilih menu ubah data peserta, lalu cari Klinik Sehati Laweyan. Perubahan berlaku bulan berikutnya.</p></details>
+        <details><summary>Apakah ada layanan dokter ke rumah?</summary><p>Ada untuk wilayah Laweyan dan Serengan, khusus pasien lansia atau yang sulit bepergian. Hubungi kami minimal sehari sebelumnya.</p></details>
+        <details><summary>Bisa bayar pakai QRIS?</summary><p>Bisa. Kami menerima tunai, QRIS, dan kartu debit.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap kaki">
+    <div>
+      <a class="logo" href="#"><span><svg class="ik" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Klinik Sehati</a>
+      <p>Klinik pratama di Laweyan, Solo. Melayani pasien umum dan BPJS Kesehatan sejak 2014.</p>
+      <p>Jl. Dr. Rajiman 214, Laweyan, Surakarta</p>
+    </div>
+    <div><h2>Layanan</h2><ul><li><a href="#layanan">Poli umum</a></li><li><a href="#layanan">Poli gigi</a></li><li><a href="#layanan">Dokter anak</a></li><li><a href="#layanan">Bidan dan KIA</a></li><li><a href="#layanan">Laboratorium</a></li></ul></div>
+    <div><h2>Hubungi kami</h2><ul><li><a href="#">WhatsApp 0812-2600-4411</a></li><li><a href="#">Telepon (0271) 712 345</a></li><li><a href="#">Instagram @kliniksehati.solo</a></li></ul></div>
+  </div>
+  <div class="wrap bawah">© 2026 Klinik Sehati. Izin operasional No. 503/0128/IOK/2024.</div>
+</footer>
+</body>
+</html>
