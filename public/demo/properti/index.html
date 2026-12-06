@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Griya Asri | Rumah dijual dan disewa di Solo Raya</title>
+<meta name="description" content="Daftar rumah, ruko, dan tanah dijual atau disewakan di Solo Baru, Kartasura, Colomadu, dan sekitarnya. Tanya langsung lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --biru:#1f4bd1;--biru-tua:#183ba6;--biru-muda:#eaf0ff;--biru-2:#cddafc;
+  --putih:#fff;--kanvas:#f7f8fa;--tinta:#111a2c;--redup:#5a6478;--garis:#e2e6ee;
+  --hijau:#13795b;--f:"Plus Jakarta Sans",system-ui,sans-serif;
+  --r1:.5rem;--r2:1rem;--r3:1.5rem;--r4:2rem;--r6:3rem;--r8:4rem;--r12:6rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--putih);color:var(--tinta);font:400 1rem/1.55 var(--f);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--biru);outline-offset:3px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--r3)}
+.ik{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tombol{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 var(--r3);border:0;border-radius:999px;background:var(--biru);color:#fff;font-weight:600;font-size:.9375rem;text-decoration:none;cursor:pointer;transition:background-color 160ms}
+.tombol:hover{background:var(--biru-tua)}
+.tombol.garis{background:var(--putih);color:var(--biru);box-shadow:inset 0 0 0 1px var(--biru-2)}
+.tombol.garis:hover{box-shadow:inset 0 0 0 1px var(--biru)}
+.tombol.kecil{min-height:44px;padding:0 1.125rem}
+
+.kepala{background:var(--putih);border-bottom:1px solid var(--garis);position:sticky;top:0;z-index:20}
+.kepala .wrap{display:flex;align-items:center;gap:var(--r4);min-height:76px}
+.logo{display:flex;align-items:center;gap:.625rem;text-decoration:none}
+.logo>span:first-child{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--biru);color:#fff}
+.logo b{display:block;font-weight:600;font-size:1.0625rem;line-height:1.15}
+.logo small{display:block;font-size:.75rem;color:var(--redup)}
+.tautan{display:flex;gap:.25rem;margin-left:auto}
+.tautan a{display:flex;align-items:center;min-height:44px;padding:0 .875rem;border-radius:999px;font-size:.9375rem;font-weight:500;color:var(--redup);text-decoration:none}
+.tautan a:hover{color:var(--tinta);background:var(--kanvas)}
+.menu{display:none;margin-left:auto}
+.menu summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--garis);border-radius:999px;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;left:0;right:0;top:100%;display:grid;padding:var(--r1) var(--r3) var(--r3);background:var(--putih);border-bottom:1px solid var(--garis)}
+.menu nav a{display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--garis);text-decoration:none;font-weight:500}
+.menu nav .tombol{margin-top:var(--r2);border:0}
+
+/* hero */
+.sambut{position:relative;padding:var(--r12) 0 var(--r8);text-align:center;color:#fff;isolation:isolate}
+.sambut>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.sambut::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(17 26 44/.55),rgb(17 26 44/.25) 55%,rgb(17 26 44/.55));z-index:-1}
+.sambut h1{margin:0 auto var(--r2);font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.05;font-weight:600;letter-spacing:-.035em;max-width:13ch}
+.sambut>.wrap>p{margin:0 auto var(--r6);max-width:46ch;font-size:1.125rem;color:rgb(255 255 255/.9)}
+.cari{max-width:960px;margin:0 auto;text-align:left}
+.pilih{display:inline-flex;gap:4px;padding:4px;margin-bottom:var(--r2);border-radius:999px;background:rgb(255 255 255/.18);border:1px solid rgb(255 255 255/.35)}
+.pilih input{position:absolute;opacity:0}
+.pilih label{display:flex;align-items:center;min-height:44px;padding:0 var(--r3);border-radius:999px;font-weight:600;font-size:.9375rem;color:#fff;cursor:pointer}
+.pilih input:checked+label{background:var(--putih);color:var(--biru)}
+.pilih input:focus-visible+label{outline:2px solid #fff;outline-offset:2px}
+.bar-cari{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;gap:0;padding:.5rem .5rem .5rem 0;background:var(--putih);border-radius:28px;box-shadow:0 30px 60px -30px rgb(17 26 44/.6);color:var(--tinta)}
+.bar-cari .isian{padding:.25rem var(--r3);border-right:1px solid var(--garis)}
+.bar-cari .isian:nth-child(3){border-right:0}
+.bar-cari label{display:block;font-size:.8125rem;font-weight:500;color:var(--redup)}
+.bar-cari select{width:100%;height:36px;border:0;background:transparent;font-weight:500;padding:0;cursor:pointer}
+.bar-cari select:focus{outline:none}
+.bar-cari .isian:focus-within{background:var(--kanvas);border-radius:16px}
+.bar-cari .tombol{height:56px;padding:0 var(--r4)}
+
+/* listing */
+.bagian{padding:var(--r12) 0}
+.bagian.abu{background:var(--kanvas);border-block:1px solid var(--garis)}
+.kepala-bagian{text-align:center;margin-bottom:var(--r4)}
+.kepala-bagian h2{margin:0 0 .5rem;font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.kepala-bagian p{margin:0 auto;color:var(--redup);max-width:52ch}
+.listing>input{position:absolute;opacity:0}
+.saring{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-bottom:var(--r4)}
+.saring label{display:flex;align-items:center;gap:.375rem;min-height:44px;padding:0 1.125rem;border-radius:999px;border:1px solid var(--garis);background:var(--putih);font-size:.9375rem;font-weight:500;cursor:pointer}
+.saring label span{font-size:.8125rem;color:var(--redup)}
+#s-semua:checked~.saring [for=s-semua],#s-rumah:checked~.saring [for=s-rumah],#s-ruko:checked~.saring [for=s-ruko],#s-tanah:checked~.saring [for=s-tanah]{background:var(--biru);border-color:var(--biru);color:#fff}
+#s-semua:checked~.saring [for=s-semua] span,#s-rumah:checked~.saring [for=s-rumah] span,#s-ruko:checked~.saring [for=s-ruko] span,#s-tanah:checked~.saring [for=s-tanah] span{color:rgb(255 255 255/.8)}
+#s-semua:focus-visible~.saring [for=s-semua],#s-rumah:focus-visible~.saring [for=s-rumah],#s-ruko:focus-visible~.saring [for=s-ruko],#s-tanah:focus-visible~.saring [for=s-tanah]{outline:2px solid var(--biru);outline-offset:2px}
+#s-rumah:checked~.grid .kartu:not([data-jenis=rumah]),#s-ruko:checked~.grid .kartu:not([data-jenis=ruko]),#s-tanah:checked~.grid .kartu{display:none}
+.kosong{display:none;grid-column:1/-1;padding:var(--r8) var(--r3);text-align:center;background:var(--putih);border:1px dashed var(--biru-2);border-radius:20px}
+#s-tanah:checked~.grid .kosong{display:block}
+.kosong b{display:block;font-size:1.125rem;font-weight:600;margin-bottom:.25rem}
+.kosong p{margin:0 0 var(--r3);color:var(--redup)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--r3)}
+.kartu{display:flex;flex-direction:column;background:var(--putih);border:1px solid var(--garis);border-radius:20px;overflow:hidden;transition:box-shadow 180ms,border-color 180ms}
+.kartu:hover{border-color:var(--biru-2);box-shadow:0 20px 40px -28px rgb(31 75 209/.45)}
+.foto{position:relative;aspect-ratio:3/2}
+.foto img{width:100%;height:100%;object-fit:cover}
+.lencana{position:absolute;top:var(--r2);left:var(--r2);display:flex;gap:.375rem}
+.lencana span{padding:.25rem .625rem;border-radius:999px;background:var(--putih);font-size:.8125rem;font-weight:600}
+.lencana .jual{background:var(--biru);color:#fff}
+.lencana .sewa{background:var(--hijau);color:#fff}
+.alamat{position:absolute;left:var(--r2);right:var(--r2);bottom:var(--r2);display:flex;align-items:center;gap:.375rem;color:#fff;font-size:.875rem;font-weight:500;text-shadow:0 1px 8px rgb(0 0 0/.5)}
+.alamat .ik{width:16px;height:16px}
+.isi{display:flex;flex-direction:column;flex:1;padding:var(--r2) var(--r3) var(--r3)}
+.harga{margin:0 0 .25rem;font-size:1.375rem;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.harga small{font-size:.875rem;font-weight:500;color:var(--redup)}
+.isi h3{margin:0 0 var(--r2);font-size:1rem;font-weight:500;line-height:1.4}
+.isi h3 a{text-decoration:none}
+.isi h3 a:hover{color:var(--biru)}
+.spek{display:flex;flex-wrap:wrap;gap:var(--r1) var(--r3);margin:0 0 var(--r3);padding:var(--r2) 0 0;list-style:none;border-top:1px solid var(--garis);font-size:.875rem;color:var(--redup)}
+.spek li{display:flex;align-items:center;gap:.375rem}
+.spek .ik{width:18px;height:18px}
+.spek b{color:var(--tinta);font-weight:600}
+.isi .tombol{margin-top:auto}
+.lagi{display:flex;justify-content:center;margin-top:var(--r6)}
+
+.wilayah{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--r2)}
+.wilayah a{display:flex;justify-content:space-between;align-items:center;gap:var(--r2);padding:var(--r3);background:var(--putih);border:1px solid var(--garis);border-radius:16px;text-decoration:none;transition:border-color 160ms}
+.wilayah a:hover{border-color:var(--biru)}
+.wilayah b{display:block;font-weight:600;font-size:1.0625rem}
+.wilayah span{font-size:.875rem;color:var(--redup)}
+.wilayah .panah{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--biru-muda);color:var(--biru)}
+
+.titip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--r8);align-items:center}
+.titip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px}
+.titip h2{margin:0 0 var(--r2);font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.titip>div>p{margin:0 0 var(--r4);color:var(--redup);max-width:48ch}
+.langkah{list-style:none;margin:0 0 var(--r4);padding:0;display:grid;gap:var(--r3);counter-reset:l}
+.langkah li{counter-increment:l;display:grid;grid-template-columns:44px 1fr;gap:var(--r2)}
+.langkah li::before{content:counter(l);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--biru-muda);color:var(--biru);font-weight:600}
+.langkah b{display:block;font-weight:600}
+.langkah span{font-size:.9375rem;color:var(--redup)}
+
+.agen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--r3);padding:var(--r4);background:var(--biru);color:#fff;border-radius:24px}
+.agen h2{margin:0 0 .25rem;font-size:1.5rem;font-weight:600;letter-spacing:-.02em}
+.agen p{margin:0;color:rgb(255 255 255/.82)}
+.agen .tombol{background:#fff;color:var(--biru)}
+.agen .tombol:hover{background:var(--biru-muda)}
+
+footer{border-top:1px solid var(--garis);font-size:.9375rem;color:var(--redup)}
+.kaki{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:var(--r4);padding-block:var(--r8) var(--r4)}
+.kaki p{margin:var(--r2) 0 0;max-width:36ch}
+.kaki h2{margin:0 0 var(--r2);font-size:1rem;font-weight:600;color:var(--tinta)}
+.kaki ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.kaki a{text-decoration:none}
+.kaki a:hover{color:var(--biru);text-decoration:underline}
+.bawah{border-top:1px solid var(--garis);padding-block:var(--r3);font-size:.8125rem}
+
+@media (max-width:1023.98px){
+  .grid{grid-template-columns:1fr 1fr}
+  .titip{grid-template-columns:1fr;gap:var(--r4)}
+  .wilayah{grid-template-columns:1fr 1fr}
+  .kaki{grid-template-columns:1fr 1fr}
+  .bar-cari{grid-template-columns:1fr 1fr;padding:.5rem;border-radius:24px;row-gap:.25rem}
+  .bar-cari .isian{border-right:0}
+  .bar-cari .tombol{grid-column:1/-1}
+}
+@media (max-width:767.98px){
+  .tautan,.kepala .wrap>.tombol{display:none}
+  .menu{display:block}
+  .sambut{padding:var(--r8) 0 var(--r6)}
+  .bar-cari{grid-template-columns:1fr}
+  .bar-cari .isian{border-bottom:1px solid var(--garis);padding:.25rem var(--r2)}
+  .bar-cari .isian:nth-child(3){border-bottom:0}
+  .grid,.wilayah,.kaki{grid-template-columns:1fr}
+  .bagian{padding:var(--r8) 0}
+  .agen{padding:var(--r3)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="kasur" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M2 16h20M6 10V6h12v4"/></symbol>
+  <symbol id="mandi" viewBox="0 0 24 24"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM6 12V5a2 2 0 0 1 4 0M7 20l-1 2M17 20l1 2"/></symbol>
+  <symbol id="luas" viewBox="0 0 24 24"><path d="M3 9V3h6M21 15v6h-6M3 3l7 7M21 21l-7-7"/></symbol>
+  <symbol id="panah" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="kepala">
+  <div class="wrap">
+    <a class="logo" href="#"><span><svg class="ik" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg></span><span><b>Griya Asri</b><small>Properti Solo Raya</small></span></a>
+    <nav class="tautan" aria-label="Menu utama">
+      <a href="#listing">Dijual</a><a href="#listing">Disewa</a><a href="#wilayah">Wilayah</a><a href="#titip">Titip jual</a>
+    </nav>
+    <a class="tombol kecil" href="#"><svg class="ik"><use href="#wa"/></svg>Hubungi kami</a>
+    <details class="menu">
+      <summary aria-label="Buka menu"><svg class="ik" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav aria-label="Menu utama ponsel">
+        <a href="#listing">Dijual</a><a href="#listing">Disewa</a><a href="#wilayah">Wilayah</a><a href="#titip">Titip jual</a>
+        <a class="tombol" href="#">Hubungi lewat WhatsApp</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main>
+  <section class="sambut" aria-labelledby="judul">
+    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=2000&h=1100&q=72&auto=format&fit=crop" width="2000" height="1100" alt="Rumah modern dua lantai berwarna putih" fetchpriority="high">
+    <div class="wrap">
+      <h1 id="judul">Rumah siap huni di Solo Raya</h1>
+      <p>Lebih dari 140 rumah, ruko, dan tanah yang sudah kami cek surat-suratnya. Lihat foto dan harganya, lalu jadwalkan survei lewat WhatsApp.</p>
+      <form class="cari" action="#listing" aria-label="Cari properti">
+        <div class="pilih" role="radiogroup" aria-label="Dijual atau disewa">
+          <input type="radio" name="status" id="p-jual" checked><label for="p-jual">Dijual</label>
+          <input type="radio" name="status" id="p-sewa"><label for="p-sewa">Disewa</label>
+        </div>
+        <div class="bar-cari">
+          <div class="isian"><label for="tipe">Tipe</label><select id="tipe"><option>Semua tipe</option><option>Rumah</option><option>Ruko</option><option>Tanah</option></select></div>
+          <div class="isian"><label for="lokasi">Lokasi</label><select id="lokasi"><option>Semua wilayah</option><option>Solo Baru</option><option>Kartasura</option><option>Colomadu</option><option>Jebres</option><option>Laweyan</option><option>Banjarsari</option></select></div>
+          <div class="isian"><label for="harga">Harga maksimal</label><select id="harga"><option>Berapa saja</option><option>Rp500 juta</option><option>Rp1 miliar</option><option>Rp2 miliar</option><option>Di atas Rp2 miliar</option></select></div>
+          <button class="tombol" type="submit"><svg class="ik" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Cari</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="bagian" id="listing" aria-labelledby="h-listing">
+    <div class="wrap listing">
+      <div class="kepala-bagian">
+        <h2 id="h-listing">Listing terbaru</h2>
+        <p>Diperbarui setiap Senin. Harga bisa dinego langsung dengan pemilik lewat kami.</p>
+      </div>
+      <input type="radio" name="saring" id="s-semua" checked>
+      <input type="radio" name="saring" id="s-rumah">
+      <input type="radio" name="saring" id="s-ruko">
+      <input type="radio" name="saring" id="s-tanah">
+      <div class="saring" role="group" aria-label="Saring tipe properti">
+        <label for="s-semua">Semua <span>6</span></label>
+        <label for="s-rumah">Rumah <span>5</span></label>
+        <label for="s-ruko">Ruko <span>1</span></label>
+        <label for="s-tanah">Tanah <span>0</span></label>
+      </div>
+      <div class="grid">
+        <article class="kartu" data-jenis="rumah">
+          <div class="foto"><img src="https://images.unsplash.com/photo-1721222204126-e7042f2893b1?w=720&h=480&q=72&auto=format&fit=crop" width="720" height="480" alt="Rumah modern dengan kolam renang" loading="lazy"><div class="lencana"><span class="jual">Dijual</span><span>Baru</span></div><p class="alamat"><svg class="ik"><use href="#pin"/></svg>Perum Solo Baru, Grogol</p></div>
+          <div class="isi"><p class="harga">Rp2,45 M</p><h3><a href="#">Rumah 2 lantai dengan kolam renang, dekat The Park Mall</a></h3>
+            <ul class="spek"><li><svg class="ik"><use href="#kasur"/></svg><b>4</b> KT</li><li><svg class="ik"><use href="#mandi"/></svg><b>3</b> KM</li><li><svg class="ik"><use href="#luas"/></svg>LT <b>210</b> m²</li><li>LB <b>260</b> m²</li></ul>
+            <a class="tombol garis" href="#"><svg class="ik"><use href="#wa"/></svg>Tanya rumah ini</a></div>
+        </article>
+        <article class="kartu" data-jenis="rumah">
+          <div class="foto"><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=720&h=480&q=72&auto=format&fit=crop" width="720" height="480" alt="Rumah modern dengan halaman rumput" loading="lazy"><div class="lencana"><span class="jual">Dijual</span></div><p class="alamat"><svg class="ik"><use href="#pin"/></svg>Gonilan, Kartasura</p></div>
+          <div class="isi"><p class="harga">Rp1,15 M</p><h3><a href="#">Rumah dekat kampus UMS, halaman luas, SHM</a></h3>
+            <ul class="spek"><li><svg class="ik"><use href="#kasur"/></svg><b>3</b> KT</li><li><svg class="ik"><use href="#mandi"/></svg><b>2</b> KM</li><li><svg class="ik"><use href="#luas"/></svg>LT <b>180</b> m²</li><li>LB <b>140</b> m²</li></ul>
+            <a class="tombol garis" href="#"><svg class="ik"><use href="#wa"/></svg>Tanya rumah ini</a></div>
+        </article>
+        <article class="kartu" data-jenis="rumah">
+          <div class="foto"><img src="https://images.unsplash.com/photo-1614678223955-5ff3a3a0283a?w=720&h=480&q=72&auto=format&fit=crop" width="720" height="480" alt="Rumah putih dengan taman tropis" loading="lazy"><div class="lencana"><span class="sewa">Disewa</span></div><p class="alamat"><svg class="ik"><use href="#pin"/></svg>Gentan, Baki</p></div>
+          <div class="isi"><p class="harga">Rp55 jt <small>per tahun</small></p><h3><a href="#">Rumah semi furnished, cocok untuk keluarga muda</a></h3>
+            <ul class="spek"><li><svg class="ik"><use href="#kasur"/></svg><b>3</b> KT</li><li><svg class="ik"><use href="#mandi"/></svg><b>2</b> KM</li><li><svg class="ik"><use href="#luas"/></svg>LT <b>150</b> m²</li><li>LB <b>120</b> m²</li></ul>
+            <a class="tombol garis" href="#"><svg class="ik"><use href="#wa"/></svg>Tanya rumah ini</a></div>
+        </article>
+        <article class="kartu" data-jenis="rumah">
+          <div class="foto"><img src="https://images.unsplash.com/photo-1712524122793-1c6c63d8b4c8?w=720&h=480&q=72&auto=format&fit=crop" width="720" height="480" alt="Rumah putih besar dengan kolam di depan" loading="lazy"><div class="lencana"><span class="jual">Dijual</span></div><p class="alamat"><svg class="ik"><use href="#pin"/></svg>Fajar Indah, Colomadu</p></div>
+          <div class="isi"><p class="harga">Rp3,2 M</p><h3><a href="#">Rumah hook 2 lantai, carport 2 mobil, akses tol</a></h3>
+            <ul class="spek"><li><svg class="ik"><use href="#kasur"/></svg><b>5</b> KT</li><li><svg class="ik"><use href="#mandi"/></svg><b>4</b> KM</li><li><svg class="ik"><use href="#luas"/></svg>LT <b>300</b> m²</li><li>LB <b>340</b> m²</li></ul>
+            <a class="tombol garis" href="#"><svg class="ik"><use href="#wa"/></svg>Tanya rumah ini</a></div>
+        </article>
+        <article class="kartu" data-jenis="ruko">
+          <div class="foto"><img src="https://images.unsplash.com/photo-1562171115-33c70a93e459?w=720&h=480&q=72&auto=format&fit=crop" width="720" height="480" alt="Bangunan ruko di pinggir jalan kota" loading="lazy"><div class="lencana"><span class="sewa">Disewa</span><span>Ruko</span></div><p class="alamat"><svg class="ik"><use href="#pin"/></svg>Jl. Kolonel Sutarto, Jebres</p></div>
+          <div class="isi"><p class="harga">Rp90 jt <small>per tahun</small></p><h3><a href="#">Ruko 3 lantai di jalan utama, cocok untuk kantor atau kafe</a></h3>
+            <ul class="spek"><li><svg class="ik"><use href="#mandi"/></svg><b>3</b> KM</li><li><svg class="ik"><use href="#luas"/></svg>LT <b>90</b> m²</li><li>LB <b>240</b> m²</li></ul>
+            <a class="tombol garis" href="#"><svg class="ik"><use href="#wa"/></svg>Tanya ruko ini</a></div>
+        </article>
+        <article class="kartu" data-jenis="rumah">
+          <div class="foto"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=720&h=480&q=72&auto=format&fit=crop" width="720" height="480" alt="Rumah dua lantai putih dengan jendela besar" loading="lazy"><div class="lencana"><span class="jual">Dijual</span></div><p class="alamat"><svg class="ik"><use href="#pin"/></svg>Pajang, Laweyan</p></div>
+          <div class="isi"><p class="harga">Rp1,85 M</p><h3><a href="#">Rumah baru renovasi, 5 menit ke Stasiun Purwosari</a></h3>
+            <ul class="spek"><li><svg class="ik"><use href="#kasur"/></svg><b>4</b> KT</li><li><svg class="ik"><use href="#mandi"/></svg><b>3</b> KM</li><li><svg class="ik"><use href="#luas"/></svg>LT <b>160</b> m²</li><li>LB <b>200</b> m²</li></ul>
+            <a class="tombol garis" href="#"><svg class="ik"><use href="#wa"/></svg>Tanya rumah ini</a></div>
+        </article>
+        <div class="kosong"><b>Belum ada tanah yang kami pasarkan minggu ini</b><p>Sebutkan lokasi dan luas yang Anda cari. Kami kabari begitu ada yang cocok.</p><a class="tombol kecil" href="#"><svg class="ik"><use href="#wa"/></svg>Titip cari tanah</a></div>
+      </div>
+      <div class="lagi"><a class="tombol" href="#">Lihat semua 142 listing<svg class="ik"><use href="#panah"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="bagian abu" id="wilayah" aria-labelledby="h-wilayah">
+    <div class="wrap">
+      <div class="kepala-bagian"><h2 id="h-wilayah">Cari per wilayah</h2><p>Wilayah yang paling sering dicari pembeli kami.</p></div>
+      <div class="wilayah">
+        <a href="#"><div><b>Solo Baru</b><span>38 listing</span></div><span class="panah"><svg class="ik"><use href="#panah"/></svg></span></a>
+        <a href="#"><div><b>Kartasura</b><span>24 listing</span></div><span class="panah"><svg class="ik"><use href="#panah"/></svg></span></a>
+        <a href="#"><div><b>Colomadu</b><span>21 listing</span></div><span class="panah"><svg class="ik"><use href="#panah"/></svg></span></a>
+        <a href="#"><div><b>Jebres</b><span>19 listing</span></div><span class="panah"><svg class="ik"><use href="#panah"/></svg></span></a>
+        <a href="#"><div><b>Laweyan</b><span>22 listing</span></div><span class="panah"><svg class="ik"><use href="#panah"/></svg></span></a>
+        <a href="#"><div><b>Banjarsari</b><span>18 listing</span></div><span class="panah"><svg class="ik"><use href="#panah"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian" id="titip" aria-labelledby="h-titip">
+    <div class="wrap">
+      <div class="titip">
+        <img src="https://images.unsplash.com/photo-1614678223955-5ff3a3a0283a?w=900&h=680&q=72&auto=format&fit=crop" width="900" height="680" alt="Teras rumah dengan taman" loading="lazy">
+        <div>
+          <h2 id="h-titip">Mau jual atau sewakan rumah?</h2>
+          <p>Titipkan ke kami. Tidak ada biaya di depan; komisi 2,5% baru dibayar setelah rumah terjual.</p>
+          <ol class="langkah">
+            <li><div><b>Kirim lokasi dan foto rumah</b><span>Lewat WhatsApp, cukup 5–10 foto dari HP.</span></div></li>
+            <li><div><b>Kami survei dan cek surat</b><span>Dalam 3 hari kerja, sekaligus memberi saran harga pasar.</span></div></li>
+            <li><div><b>Rumah tayang dan kami pasarkan</b><span>Di website ini, marketplace properti, dan grup pembeli kami.</span></div></li>
+          </ol>
+          <a class="tombol" href="#"><svg class="ik"><use href="#wa"/></svg>Titip jual lewat WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:var(--r12)" aria-labelledby="h-agen">
+    <div class="agen">
+      <div><h2 id="h-agen">Belum menemukan yang cocok?</h2><p>Sebutkan budget dan wilayah incaran. Agen kami mencarikan dari daftar yang belum tayang.</p></div>
+      <a class="tombol" href="#"><svg class="ik"><use href="#wa"/></svg>Bicara dengan agen</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap kaki">
+    <div>
+      <a class="logo" href="#"><span><svg class="ik" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg></span><span><b>Griya Asri</b><small>Properti Solo Raya</small></span></a>
+      <p>Agen properti di Solo Raya sejak 2016. Ruko Solo Square Blok B-7, Jl. Slamet Riyadi, Surakarta.</p>
+    </div>
+    <div><h2>Properti</h2><ul><li><a href="#listing">Rumah dijual</a></li><li><a href="#listing">Rumah disewa</a></li><li><a href="#listing">Ruko</a></li><li><a href="#listing">Tanah</a></li></ul></div>
+    <div><h2>Layanan</h2><ul><li><a href="#titip">Titip jual</a></li><li><a href="#">Bantuan KPR</a></li><li><a href="#">Cek legalitas</a></li></ul></div>
+    <div><h2>Hubungi kami</h2><ul><li><a href="#">WhatsApp 0811-2655-0700</a></li><li><a href="#">Instagram @griyaasri.solo</a></li></ul></div>
+  </div>
+  <div class="wrap bawah">© 2026 Griya Asri Properti</div>
+</footer>
+</body>
+</html>
