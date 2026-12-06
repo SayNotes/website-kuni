@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raka Aditya | Desainer grafis dan ilustrator</title>
+<meta name="description" content="Portofolio dan CV Raka Aditya, desainer grafis dan ilustrator lepas dari Solo. Logo, kemasan, ilustrasi, dan konten media sosial untuk UMKM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --putih:#fff;--kanvas:#f6f6f3;--tinta:#16171b;--redup:#5c5f69;--garis:#e2e2dc;--kobalt:#2742e8;--kobalt-tua:#1c31b8;--kobalt-muda:#e9ecff;
+  --f:"Onest",system-ui,sans-serif;
+  --r1:.5rem;--r2:1rem;--r3:1.5rem;--r4:2rem;--r6:3rem;--r8:4rem;--r12:6rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--kanvas);color:var(--tinta);font:400 1.0625rem/1.6 var(--f);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--kobalt);outline-offset:3px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 var(--r3)}
+.ik{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tombol{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 var(--r3);border:0;border-radius:999px;background:var(--kobalt);color:#fff;font-weight:500;font-size:1rem;text-decoration:none;cursor:pointer;transition:background-color 160ms}
+.tombol:hover{background:var(--kobalt-tua)}
+.tombol.garis{background:var(--putih);color:var(--tinta);box-shadow:inset 0 0 0 1px var(--garis)}
+.tombol.garis:hover{box-shadow:inset 0 0 0 1px var(--tinta)}
+
+/* nav */
+.kepala{position:sticky;top:0;z-index:20;background:rgb(246 246 243/.92);border-bottom:1px solid var(--garis)}
+.kepala .wrap{display:flex;align-items:center;gap:var(--r4);min-height:72px}
+.logo{display:flex;align-items:center;gap:.625rem;font-weight:600;text-decoration:none}
+.logo span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--tinta);color:#fff;font-size:.875rem}
+.tautan{display:flex;gap:.25rem;margin-left:auto}
+.tautan a{display:flex;align-items:center;min-height:44px;padding:0 .875rem;border-radius:999px;font-weight:500;color:var(--redup);text-decoration:none}
+.tautan a:hover{color:var(--tinta);background:var(--putih)}
+.menu{display:none;margin-left:auto;position:relative}
+.menu summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--garis);border-radius:999px;cursor:pointer;background:var(--putih)}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:0;top:52px;display:grid;width:min(300px,calc(100vw - 2*var(--r3)));padding:var(--r1) var(--r3) var(--r3);background:var(--putih);border:1px solid var(--garis);border-radius:16px}
+.menu nav a{display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--garis);text-decoration:none;font-weight:500}
+.menu nav .tombol{margin-top:var(--r2);border:0}
+
+/* hero */
+.sambut{padding:var(--r8) 0 var(--r6)}
+.sambut .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--r6);align-items:center}
+.status{display:inline-flex;align-items:center;gap:.5rem;padding:.375rem .875rem;border-radius:999px;background:var(--putih);border:1px solid var(--garis);font-size:.875rem;color:var(--redup)}
+.status i{width:8px;height:8px;border-radius:50%;background:#22a05b;box-shadow:0 0 0 3px #d6f0e1}
+.sambut h1{margin:var(--r3) 0 var(--r2);font-size:clamp(2.75rem,6.4vw,5rem);line-height:1;font-weight:600;letter-spacing:-.04em}
+.sambut .lead{margin:0 0 var(--r4);max-width:46ch;font-size:1.1875rem;color:var(--redup)}
+.aksi{display:flex;flex-wrap:wrap;gap:.75rem}
+.kartu-nama{position:relative;padding:var(--r4);background:var(--putih);border:1px solid var(--garis);border-radius:28px}
+.avatar{display:grid;place-items:center;width:120px;height:120px;margin-bottom:var(--r3);border-radius:32px;background:var(--kobalt);color:#fff;font-size:2.5rem;font-weight:600;letter-spacing:-.03em;position:relative;overflow:hidden}
+.avatar::after{content:"";position:absolute;right:-24px;bottom:-24px;width:72px;height:72px;border-radius:50%;background:#ffcf3f}
+.avatar span{position:relative;z-index:1}
+.kartu-nama dl{margin:0;display:grid;gap:.875rem}
+.kartu-nama div{display:grid;grid-template-columns:96px 1fr;gap:var(--r2);font-size:.9375rem}
+.kartu-nama dt{color:var(--redup)}
+.kartu-nama dd{margin:0;font-weight:500}
+
+/* keahlian */
+.keahlian{padding:var(--r4) 0;border-block:1px solid var(--garis)}
+.keahlian .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--r3)}
+.keahlian b{display:block;font-weight:600;margin-bottom:.25rem}
+.keahlian span{font-size:.9375rem;color:var(--redup)}
+
+/* bagian */
+.bagian{padding:var(--r12) 0}
+.kepala-bagian{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--r3);margin-bottom:var(--r4)}
+.kepala-bagian h2{margin:0;font-size:clamp(2rem,4vw,3rem);font-weight:600;line-height:1.05;letter-spacing:-.035em}
+.kepala-bagian p{margin:.5rem 0 0;color:var(--redup);max-width:52ch}
+
+/* karya */
+.karya{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--r4) var(--r3)}
+.proyek a{display:block;text-decoration:none}
+.sampul{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--bg,#ddd)}
+.sampul img{width:100%;height:100%;object-fit:cover;transition:transform 400ms}
+.proyek a:hover .sampul img,.proyek a:hover .sampul .komposisi{transform:scale(1.03)}
+.komposisi{position:absolute;inset:0;transition:transform 400ms}
+.info{display:flex;justify-content:space-between;align-items:baseline;gap:var(--r2);margin-top:var(--r2)}
+.info h3{margin:0;font-size:1.25rem;font-weight:600;letter-spacing:-.015em}
+.proyek a:hover h3{text-decoration:underline;text-underline-offset:4px}
+.info span{font-size:.9375rem;color:var(--redup);white-space:nowrap}
+.proyek p{margin:.25rem 0 0;color:var(--redup);font-size:.9375rem}
+/* komposisi CSS untuk proyek tanpa foto */
+.k-logo{display:grid;place-items:center;background:#2c1d16}
+.k-logo .tanda{display:grid;place-items:center;width:132px;height:132px;border-radius:50%;background:#e8d6bd;color:#2c1d16;font-weight:600;font-size:1.125rem;line-height:1.1;text-align:center}
+.k-logo .warna{position:absolute;left:24px;bottom:24px;display:flex;gap:8px}
+.k-logo .warna i{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 2px rgb(255 255 255/.25)}
+.k-poster{display:grid;place-items:center;background:#ffcf3f}
+.poster{width:52%;aspect-ratio:3/4;padding:18px;background:#16171b;color:#ffcf3f;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-4deg);box-shadow:0 20px 40px -20px rgb(0 0 0/.6)}
+.poster b{font-size:clamp(1.25rem,3vw,2rem);line-height:.95;font-weight:600;letter-spacing:-.04em}
+.poster small{font-size:.75rem;color:#fff}
+.k-klinik{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px;background:#e5f2ef}
+.k-klinik div{display:grid;place-items:center;border-radius:16px;background:#fff}
+.k-klinik .besar{grid-row:span 2;background:#0e6e66;color:#fff}
+.k-klinik .besar svg{width:64px;height:64px}
+.k-klinik span{font-weight:600;color:#0e6e66}
+
+/* pengalaman */
+.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:var(--r8);align-items:start}
+.cv .tentang p{margin:0 0 var(--r2);color:#3d4048;max-width:48ch}
+.riwayat{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta)}
+.riwayat li{display:grid;grid-template-columns:140px 1fr;gap:var(--r3);padding:var(--r3) 0;border-bottom:1px solid var(--garis)}
+.riwayat time{font-weight:500;color:var(--redup);font-variant-numeric:tabular-nums}
+.riwayat b{display:block;font-weight:600;font-size:1.125rem}
+.riwayat .tempat{display:block;color:var(--redup);font-size:.9375rem;margin-bottom:.375rem}
+.riwayat p{margin:0;font-size:.9375rem;color:#3d4048}
+.alat{display:flex;flex-wrap:wrap;gap:.5rem;margin:var(--r3) 0 0;padding:0;list-style:none}
+.alat li{padding:.375rem .875rem;border-radius:999px;background:var(--putih);border:1px solid var(--garis);font-size:.875rem;font-weight:500}
+
+/* kontak */
+.kontak{background:var(--kobalt);color:#fff}
+.kontak .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--r8);align-items:start}
+.kontak h2{margin:0 0 var(--r3);font-size:clamp(2.5rem,5vw,4rem);font-weight:600;line-height:1;letter-spacing:-.04em}
+.kontak .lead{margin:0 0 var(--r4);color:#d9defd;max-width:42ch}
+.kontak ul{list-style:none;margin:0;padding:0;display:grid;gap:.25rem}
+.kontak li a{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid rgb(255 255 255/.25);text-decoration:none;font-weight:500}
+.kontak li a:hover{border-color:#fff}
+.kontak li span{color:#c4cbfb;font-weight:400}
+form.kartu{padding:var(--r4);background:var(--putih);color:var(--tinta);border-radius:24px}
+form h3{margin:0 0 var(--r3);font-size:1.375rem;font-weight:600}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:var(--r2)}
+.isian{display:flex;flex-direction:column;gap:.375rem;margin-bottom:var(--r2)}
+.isian label{font-size:.875rem;font-weight:500}
+.isian input,.isian select,.isian textarea{width:100%;height:48px;padding:0 .875rem;border:1px solid var(--garis);border-radius:12px;background:var(--kanvas)}
+.isian textarea{height:auto;min-height:110px;padding:.75rem .875rem;resize:vertical}
+.isian input:focus,.isian select:focus,.isian textarea:focus{outline:none;border-color:var(--kobalt);box-shadow:0 0 0 3px rgb(39 66 232/.15);background:#fff}
+form .tombol{width:100%}
+footer{background:var(--kobalt);color:#c4cbfb;font-size:.875rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--r2);padding-block:var(--r3);border-top:1px solid rgb(255 255 255/.2)}
+
+@media (max-width:1023.98px){
+  .sambut .wrap,.cv,.kontak .wrap{grid-template-columns:1fr;gap:var(--r4)}
+  .keahlian .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:767.98px){
+  .tautan,.kepala .wrap>.tombol{display:none}
+  .menu{display:block}
+  .sambut{padding:var(--r4) 0}
+  .karya,.dua{grid-template-columns:1fr}
+  .bagian{padding:var(--r8) 0}
+  .kepala-bagian{flex-direction:column;align-items:flex-start}
+  .riwayat li{grid-template-columns:1fr;gap:.25rem}
+  .kartu-nama,form.kartu{padding:var(--r3)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="panah" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="unduh" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="serong" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+</svg>
+
+<header class="kepala">
+  <div class="wrap">
+    <a class="logo" href="#"><span aria-hidden="true">RA</span>Raka Aditya</a>
+    <nav class="tautan" aria-label="Menu utama"><a href="#karya">Karya</a><a href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a></nav>
+    <a class="tombol" href="#"><svg class="ik"><use href="#unduh"/></svg>Unduh CV</a>
+    <details class="menu">
+      <summary aria-label="Buka menu"><svg class="ik" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav aria-label="Menu utama ponsel"><a href="#karya">Karya</a><a href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a><a class="tombol" href="#">Unduh CV</a></nav>
+    </details>
+  </div>
+</header>
+
+<main>
+  <section class="sambut" aria-labelledby="judul">
+    <div class="wrap">
+      <div>
+        <span class="status"><i aria-hidden="true"></i>Menerima proyek baru mulai Januari 2027</span>
+        <h1 id="judul">Halo, saya Raka. Desainer grafis dari Solo.</h1>
+        <p class="lead">Saya membantu usaha kecil punya logo, kemasan, dan konten yang mudah diingat pelanggan. Enam tahun bekerja di agensi dan sebagai desainer lepas.</p>
+        <div class="aksi"><a class="tombol" href="#karya">Lihat karya<svg class="ik"><use href="#panah"/></svg></a><a class="tombol garis" href="#"><svg class="ik"><use href="#unduh"/></svg>Unduh CV (PDF)</a></div>
+      </div>
+      <aside class="kartu-nama" aria-label="Ringkasan">
+        <div class="avatar" aria-hidden="true"><span>RA</span></div>
+        <dl>
+          <div><dt>Peran</dt><dd>Desainer grafis dan ilustrator</dd></div>
+          <div><dt>Lokasi</dt><dd>Surakarta, bisa kerja jarak jauh</dd></div>
+          <div><dt>Pengalaman</dt><dd>6 tahun, 70+ proyek</dd></div>
+          <div><dt>Bahasa</dt><dd>Indonesia, Inggris, Jawa</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="keahlian" aria-label="Keahlian">
+    <div class="wrap">
+      <div><b>Logo dan identitas</b><span>Logo, palet warna, dan panduan merek.</span></div>
+      <div><b>Kemasan</b><span>Label, kantong, dan kotak produk.</span></div>
+      <div><b>Ilustrasi</b><span>Buku anak, maskot, dan mural.</span></div>
+      <div><b>Media sosial</b><span>Templat unggahan dan materi iklan.</span></div>
+    </div>
+  </section>
+
+  <section class="bagian" id="karya" aria-labelledby="h-karya">
+    <div class="wrap">
+      <div class="kepala-bagian"><div><h2 id="h-karya">Karya pilihan</h2><p>Beberapa proyek 2024–2026. Studi kasus lengkap bisa saya kirim lewat email.</p></div></div>
+      <div class="karya">
+        <article class="proyek"><a href="#">
+          <div class="sampul"><div class="komposisi k-logo" aria-hidden="true"><span class="tanda">Rumpun<br>Kopi</span><span class="warna"><i style="background:#e8d6bd"></i><i style="background:#b5461a"></i><i style="background:#6f7d58"></i></span></div></div>
+          <div class="info"><h3>Identitas merek Rumpun Kopi</h3><span>2026</span></div><p>Logo, palet warna, dan panduan merek untuk roastery di Bandung.</p></a></article>
+        <article class="proyek"><a href="#">
+          <div class="sampul"><img src="https://images.unsplash.com/photo-1743356629215-abb470447e71?w=900&h=675&q=72&auto=format&fit=crop" width="900" height="675" alt="Biji kopi sangrai di mangkuk kecil" loading="lazy"></div>
+          <div class="info"><h3>Label kemasan biji kopi</h3><span>2026</span></div><p>Sistem label untuk enam asal kopi, satu templat yang mudah diganti.</p></a></article>
+        <article class="proyek"><a href="#">
+          <div class="sampul"><div class="komposisi k-poster" aria-hidden="true"><div class="poster"><b>Pasar Kopi Solo</b><small>14–15 Februari 2026, Pamedan Mangkunegaran</small></div></div></div>
+          <div class="info"><h3>Poster Pasar Kopi Solo</h3><span>2026</span></div><p>Poster, spanduk, dan tiket untuk festival kopi dua hari.</p></a></article>
+        <article class="proyek"><a href="#">
+          <div class="sampul"><img src="https://images.unsplash.com/photo-1453749024858-4bca89bd9edc?w=900&h=675&q=72&auto=format&fit=crop" width="900" height="675" alt="Krayon warna-warni dalam kotak" loading="lazy"></div>
+          <div class="info"><h3>Ilustrasi buku anak “Si Coret”</h3><span>2025</span></div><p>24 halaman ilustrasi crayon untuk Sanggar Coret.</p></a></article>
+        <article class="proyek"><a href="#">
+          <div class="sampul"><img src="https://images.unsplash.com/photo-1761637604809-735817ea2bd2?w=900&h=675&q=72&auto=format&fit=crop" width="900" height="675" alt="Kue lapis dengan buah beri" loading="lazy"></div>
+          <div class="info"><h3>Templat Instagram Dapur Ayuni</h3><span>2025</span></div><p>12 templat unggahan dan cerita yang bisa diisi sendiri di Canva.</p></a></article>
+        <article class="proyek"><a href="#">
+          <div class="sampul"><div class="komposisi k-klinik" aria-hidden="true"><div class="besar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div><span>Klinik Sehati</span></div><div><span>Aa Bb Cc</span></div></div></div>
+          <div class="info"><h3>Logo Klinik Sehati</h3><span>2024</span></div><p>Logo, papan nama, dan seragam untuk klinik pratama di Laweyan.</p></a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian" id="pengalaman" aria-labelledby="h-cv" style="padding-top:0">
+    <div class="wrap cv">
+      <div class="tentang">
+        <div class="kepala-bagian" style="margin-bottom:var(--r3)"><div><h2 id="h-cv">Pengalaman</h2></div></div>
+        <p>Saya belajar desain di ISI Surakarta, lalu tiga tahun di agensi di Yogyakarta mengerjakan merek restoran dan hotel. Sejak 2021 saya bekerja lepas dan lebih banyak membantu UMKM.</p>
+        <p>Di luar proyek, saya mengajar kelas ilustrasi akhir pekan untuk remaja.</p>
+        <ul class="alat" aria-label="Alat yang dipakai"><li>Figma</li><li>Adobe Illustrator</li><li>Photoshop</li><li>Procreate</li><li>Canva</li></ul>
+      </div>
+      <ol class="riwayat">
+        <li><time>2021–sekarang</time><div><b>Desainer grafis lepas</b><span class="tempat">Surakarta</span><p>Lebih dari 50 klien UMKM, dari kafe dan toko kue sampai klinik dan sekolah.</p></div></li>
+        <li><time>2018–2021</time><div><b>Desainer grafis</b><span class="tempat">Studio Garis, Yogyakarta</span><p>Merancang identitas merek dan materi promosi untuk 20+ restoran dan hotel.</p></div></li>
+        <li><time>2017</time><div><b>Magang desain</b><span class="tempat">Penerbit buku anak, Solo</span><p>Membantu tata letak dan ilustrasi untuk 6 judul buku cerita.</p></div></li>
+        <li><time>2014–2018</time><div><b>S1 Desain Komunikasi Visual</b><span class="tempat">Institut Seni Indonesia Surakarta</span><p>Tugas akhir: identitas visual pasar tradisional Gede Hardjonagoro.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bagian kontak" id="kontak" aria-labelledby="h-kontak">
+    <div class="wrap">
+      <div>
+        <h2 id="h-kontak">Punya proyek? Ayo ngobrol.</h2>
+        <p class="lead">Ceritakan usaha dan kebutuhan Anda. Saya balas dalam 1 hari kerja dengan perkiraan waktu dan biaya.</p>
+        <ul>
+          <li><a href="#">Email<span>halo@rakaaditya.id</span></a></li>
+          <li><a href="#">WhatsApp<span>0812-2944-3170</span></a></li>
+          <li><a href="#">Instagram<span>@raka.gambar</span></a></li>
+          <li><a href="#">Behance<span>behance.net/rakaaditya</span></a></li>
+        </ul>
+      </div>
+      <form class="kartu" action="#" aria-labelledby="h-form">
+        <h3 id="h-form">Kirim pesan</h3>
+        <div class="dua">
+          <div class="isian"><label for="nm">Nama</label><input id="nm" autocomplete="name" required></div>
+          <div class="isian"><label for="em">Email atau WhatsApp</label><input id="em" required></div>
+        </div>
+        <div class="isian"><label for="jn">Jenis proyek</label><select id="jn"><option>Logo dan identitas</option><option>Kemasan</option><option>Ilustrasi</option><option>Media sosial</option><option>Lainnya</option></select></div>
+        <div class="isian"><label for="ps">Ceritakan proyeknya</label><textarea id="ps"></textarea></div>
+        <button class="tombol" type="submit">Kirim pesan</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Raka Aditya</span><span>Dibuat di Surakarta</span></div></footer>
+</body>
+</html>
