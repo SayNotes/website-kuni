@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanggar Coret | Kelas menggambar anak 4–12 tahun di Solo</title>
+<meta name="description" content="Kelas menggambar, mewarnai, cat air, dan clay untuk anak 4–12 tahun di Solo. Maksimal 8 anak per kelas, bahan disediakan. Coba kelas pertama gratis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --langit:#bcd6ff;--langit-2:#8fb6ff;--nila:#3f46d6;--nila-tua:#2f35b0;--nila-muda:#eef0ff;
+  --tinta:#121735;--redup:#565c7a;--garis:#e1e4f2;--putih:#fff;
+  --kuning:#ffd45e;--kuning-m:#fff6d8;--merah-m:#ffe3ec;--merah:#ff8fb3;--hijau-m:#dcf5e8;--hijau:#5ccb93;
+  --f:"Archivo",system-ui,sans-serif;
+  --r1:.5rem;--r2:1rem;--r3:1.5rem;--r4:2rem;--r6:3rem;--r8:4rem;--r12:6rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6f7ff;color:var(--tinta);font:400 1rem/1.55 var(--f);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--nila);outline-offset:3px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 var(--r3)}
+.ik{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lebar{font-stretch:125%;letter-spacing:-.02em}
+.tombol{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:0 var(--r4);border:0;border-radius:999px;background:var(--nila);color:#fff;font-weight:600;font-size:1rem;text-decoration:none;cursor:pointer;transition:background-color 160ms,transform 160ms}
+.tombol:hover{background:var(--nila-tua)}
+.tombol.putih{background:#fff;color:var(--tinta)}
+.tombol.putih:hover{background:var(--nila-muda)}
+.tombol.kecil{min-height:44px;padding:0 1.25rem;font-size:.9375rem}
+
+/* langit */
+.langit{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--langit-2) 0%,var(--langit) 45%,#f6f7ff 100%);padding-bottom:180px;isolation:isolate}
+.awan{position:absolute;border-radius:50%;background:#fff;filter:blur(22px);opacity:.9;z-index:-1}
+.awan.a1{width:420px;height:180px;left:-80px;top:120px}
+.awan.a2{width:300px;height:140px;left:160px;top:80px;opacity:.7}
+.awan.a3{width:460px;height:200px;right:-120px;top:110px}
+.awan.a4{width:280px;height:120px;right:180px;top:60px;opacity:.65}
+.awan.a5{width:1200px;height:260px;left:50%;margin-left:-600px;bottom:-60px;opacity:1;filter:blur(40px)}
+
+.kepala .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--r3);min-height:88px}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:600;font-size:1.125rem;text-decoration:none;color:var(--tinta)}
+.logo svg{width:34px;height:34px;color:#fff}
+.pil-nav{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgb(255 255 255/.45);border:1px solid rgb(255 255 255/.7)}
+.pil-nav a{display:flex;align-items:center;min-height:44px;padding:0 1.125rem;border-radius:999px;font-size:.9375rem;font-weight:500;text-decoration:none}
+.pil-nav a:hover{background:rgb(255 255 255/.6)}
+.pil-nav a[aria-current]{background:#fff}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border-radius:999px;background:#fff;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:0;top:52px;z-index:20;display:grid;width:min(300px,calc(100vw - 2*var(--r3)));padding:var(--r1) var(--r3) var(--r3);background:#fff;border-radius:20px;box-shadow:0 20px 40px -20px rgb(18 23 53/.35)}
+.menu nav a{display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--garis);text-decoration:none;font-weight:500}
+.menu nav .tombol{margin-top:var(--r2);border:0}
+
+.sambut{position:relative;text-align:center;padding:var(--r6) 0 0}
+.lambang{display:grid;place-items:center;width:84px;height:84px;margin:0 auto var(--r3);border-radius:50%;border:2px solid #fff;color:#fff}
+.lambang svg{width:44px;height:44px}
+.sambut h1{margin:0 0 var(--r2);font-size:clamp(2.75rem,8.4vw,6.25rem);line-height:.95;font-weight:600}
+.sambut p{margin:0 auto var(--r4);max-width:44ch;font-size:1.125rem;color:#2d3459}
+.aksi{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
+.tag{position:absolute;padding:.625rem 1.25rem;border-radius:999px;background:#fff;font-weight:600;font-size:1rem;box-shadow:0 10px 24px -12px rgb(18 23 53/.35);white-space:nowrap}
+.tag i{font-style:normal;color:var(--nila)}
+.t1{left:4%;top:42%;transform:rotate(-12deg)}
+.t2{left:12%;top:62%;transform:rotate(8deg)}
+.t3{left:1%;top:78%;transform:rotate(-4deg)}
+.t4{right:5%;top:40%;transform:rotate(10deg)}
+.t5{right:13%;top:61%;transform:rotate(-9deg)}
+.t6{right:2%;top:79%;transform:rotate(6deg)}
+
+/* panel putih */
+.panel{position:relative;z-index:2;margin-top:-120px}
+.panel-isi{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:var(--r4);padding:var(--r6) var(--r4);background:#fff;border-radius:32px;box-shadow:0 40px 80px -50px rgb(63 70 214/.45)}
+.panel-isi h2{margin:0;font-size:clamp(1.75rem,3vw,2.25rem);line-height:1.05;font-weight:600}
+.alasan{text-align:center}
+.bentuk{display:block;width:64px;height:64px;margin:0 auto var(--r2)}
+.alasan b{display:block;font-weight:600;font-size:1.125rem;margin-bottom:.375rem}
+.alasan p{margin:0;font-size:.9375rem;color:var(--redup)}
+
+.bagian{padding:var(--r12) 0 0}
+.judul{text-align:center;margin-bottom:var(--r6)}
+.judul h2{margin:0 0 .75rem;font-size:clamp(2rem,4.4vw,3.25rem);line-height:1;font-weight:600}
+.judul p{margin:0 auto;max-width:52ch;color:var(--redup);font-size:1.0625rem}
+
+.kelas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--r3)}
+.kelas article{display:flex;flex-direction:column;padding:var(--r4) var(--r3) var(--r3);border-radius:28px;background:var(--bg);border:1px solid rgb(18 23 53/.06)}
+.usia{align-self:flex-start;padding:.375rem .875rem;border-radius:999px;background:#fff;font-weight:600;font-size:.875rem;margin-bottom:var(--r3)}
+.kelas h3{margin:0 0 .5rem;font-size:1.75rem;line-height:1;font-weight:600}
+.kelas>article>p{margin:0 0 var(--r3);color:#3e4466}
+.kelas ul{list-style:none;margin:0 0 var(--r3);padding:0;display:grid;gap:.5rem;font-size:.9375rem}
+.kelas li{display:flex;gap:.625rem;align-items:flex-start}
+.kelas li svg{width:18px;height:18px;margin-top:2px;color:var(--aksen)}
+.kelas .harga{margin-top:auto;padding-top:var(--r2);border-top:1px solid rgb(18 23 53/.1);display:flex;justify-content:space-between;align-items:center;gap:var(--r2)}
+.kelas .harga b{display:block;font-size:1.375rem;font-weight:600;font-variant-numeric:tabular-nums}
+.kelas .harga small{font-size:.8125rem;color:var(--redup)}
+
+.bingkai-tabel{background:#fff;border:1px solid var(--garis);border-radius:24px;overflow-x:auto}
+table{width:100%;min-width:760px;border-collapse:collapse;font-size:.9375rem}
+th,td{padding:.875rem var(--r2);border-bottom:1px solid var(--garis);border-right:1px solid var(--garis);text-align:left;vertical-align:top}
+th:last-child,td:last-child{border-right:0}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+thead th{background:#f6f7ff;font-weight:600;font-size:.875rem;color:var(--redup)}
+tbody th{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;width:120px}
+.sesi{display:block;padding:.5rem .75rem;border-radius:12px;border:1px solid var(--c);background:var(--bg);font-weight:500;font-size:.875rem;line-height:1.3}
+.sesi::before{content:"";display:inline-block;width:8px;height:8px;margin-right:.4375rem;border-radius:50%;background:var(--c);vertical-align:.0625rem}
+.sesi small{display:block;padding-left:.9375rem;font-weight:400;font-size:.75rem;color:var(--redup)}
+.s-kecil{--bg:var(--kuning-m);--c:#f2c23a}
+.s-tengah{--bg:var(--merah-m);--c:#f59bbb}
+.s-besar{--bg:var(--hijau-m);--c:#7fd3a6}
+.keterangan{display:flex;flex-wrap:wrap;gap:var(--r1) var(--r3);margin:var(--r2) 0 0;padding:0;list-style:none;font-size:.875rem;color:var(--redup)}
+.keterangan li{display:flex;align-items:center;gap:.5rem}
+.keterangan i{width:12px;height:12px;border-radius:4px}
+
+.bahan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--r6);align-items:center}
+.foto-bahan{position:relative}
+.foto-bahan img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:28px}
+.foto-bahan .tag{position:absolute;left:auto;right:-12px;top:24px;transform:rotate(6deg)}
+.foto-bahan .tag.bawah{right:auto;left:-12px;top:auto;bottom:28px;transform:rotate(-5deg)}
+.bahan h2{margin:0 0 var(--r2);font-size:clamp(2rem,4vw,2.75rem);line-height:1.02;font-weight:600}
+.bahan>div>p{margin:0 0 var(--r3);color:var(--redup);max-width:48ch}
+.daftar-bahan{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:0;padding:0;list-style:none}
+.daftar-bahan li{display:flex;align-items:center;gap:.625rem;padding:.75rem var(--r2);background:#fff;border:1px solid var(--garis);border-radius:14px;font-size:.9375rem;font-weight:500}
+.daftar-bahan li span{width:14px;height:14px;border-radius:50%;background:var(--c)}
+
+.daftar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--r6);align-items:start;padding-bottom:var(--r12)}
+form.kartu{padding:var(--r4);background:#fff;border:1px solid var(--garis);border-radius:28px}
+form h2{margin:0 0 .5rem;font-size:clamp(1.75rem,3.4vw,2.25rem);line-height:1.05;font-weight:600}
+form>p{margin:0 0 var(--r3);color:var(--redup)}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:var(--r2)}
+.isian{display:flex;flex-direction:column;gap:.375rem;margin-bottom:var(--r2)}
+.isian label,.isian legend{font-size:.875rem;font-weight:500}
+.isian input,.isian select{width:100%;height:52px;padding:0 var(--r2);border:1px solid var(--garis);border-radius:14px;background:#f6f7ff}
+.isian input:focus,.isian select:focus{outline:none;border-color:var(--nila);box-shadow:0 0 0 3px rgb(63 70 214/.15);background:#fff}
+fieldset.isian{border:0;padding:0;margin:0 0 var(--r3)}
+.hari{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.375rem}
+.isian .hari input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}
+.hari label{display:flex;align-items:center;min-height:44px;padding:0 var(--r2);border-radius:999px;border:1px solid var(--garis);font-weight:500;cursor:pointer}
+.hari input:checked+label{background:var(--nila);border-color:var(--nila);color:#fff}
+.hari input:focus-visible+label{outline:2px solid var(--nila);outline-offset:2px}
+form .tombol{width:100%}
+.faq h2{margin:0 0 var(--r2);font-size:1.5rem;font-weight:600}
+.faq details{border-bottom:1px solid var(--garis)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--r2);min-height:60px;font-weight:600;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--nila)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 var(--r2);color:var(--redup)}
+.alamat{margin-top:var(--r4);padding:var(--r3);border-radius:20px;background:var(--nila-muda)}
+.alamat b{display:block;font-weight:600;margin-bottom:.25rem}
+.alamat p{margin:0;color:var(--redup);font-size:.9375rem}
+
+footer{background:var(--tinta);color:#c6cae6;font-size:.9375rem}
+.kaki{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--r3);padding-block:var(--r4)}
+.kaki .logo{color:#fff}
+.kaki ul{display:flex;flex-wrap:wrap;gap:var(--r1) var(--r3);list-style:none;margin:0;padding:0}
+.kaki a{text-decoration:none}
+.kaki a:hover{color:#fff;text-decoration:underline}
+
+@media (max-width:1023.98px){
+  .panel-isi{grid-template-columns:1fr 1fr 1fr}
+  .panel-isi h2{grid-column:1/-1;text-align:center}
+  .kelas{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+  .bahan,.daftar{grid-template-columns:1fr}
+  .t2,.t5{display:none}
+}
+@media (max-width:767.98px){
+  .pil-nav,.kepala .wrap>.tombol{display:none}
+  .menu{display:block}
+  .langit{padding-bottom:140px}
+  .sambut{padding-top:var(--r4)}
+  .tag{font-size:.875rem;padding:.5rem 1rem}
+  .lambang{display:none}
+  .t1{left:4%;top:12px}
+  .t4{right:4%;top:56px}
+  .t3,.t6{display:none}
+  .sambut{padding-bottom:var(--r6)}
+  .panel{margin-top:-80px}
+  .panel-isi{grid-template-columns:1fr;padding:var(--r4) var(--r3);gap:var(--r4)}
+  .bagian{padding-top:var(--r8)}
+  .dua,.daftar-bahan{grid-template-columns:1fr}
+  form.kartu{padding:var(--r3)}
+  .foto-bahan .tag{right:8px}
+  .foto-bahan .tag.bawah{left:8px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bintang" viewBox="0 0 32 32"><path d="M16 1c1.2 8.2 6.8 13.8 15 15-8.2 1.2-13.8 6.8-15 15-1.2-8.2-6.8-13.8-15-15C9.2 14.8 14.8 9.2 16 1Z" fill="currentColor"/></symbol>
+  <symbol id="cek" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+</svg>
+
+<div class="langit">
+  <span class="awan a1" aria-hidden="true"></span><span class="awan a2" aria-hidden="true"></span><span class="awan a3" aria-hidden="true"></span><span class="awan a4" aria-hidden="true"></span><span class="awan a5" aria-hidden="true"></span>
+  <header class="kepala">
+    <div class="wrap">
+      <a class="logo" href="#"><svg aria-hidden="true"><use href="#bintang"/></svg>Sanggar Coret</a>
+      <nav class="pil-nav" aria-label="Menu utama"><a href="#" aria-current="page">Beranda</a><a href="#kelas">Kelas</a><a href="#jadwal">Jadwal</a><a href="#daftar">Daftar</a></nav>
+      <a class="tombol putih kecil" href="#daftar"><svg class="ik"><use href="#wa"/></svg>Hubungi kami</a>
+      <details class="menu">
+        <summary aria-label="Buka menu"><svg class="ik" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <nav aria-label="Menu utama ponsel"><a href="#kelas">Kelas</a><a href="#jadwal">Jadwal</a><a href="#daftar">Daftar</a><a class="tombol" href="#daftar">Coba kelas gratis</a></nav>
+      </details>
+    </div>
+  </header>
+
+  <section class="sambut" aria-labelledby="judul">
+    <div class="wrap">
+      <span class="lambang" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 38 32 16l4 4-22 22H10Z"/><path d="M28 20l4 4"/><circle cx="14" cy="14" r="4"/><circle cx="36" cy="36" r="3"/></svg></span>
+      <h1 id="judul" class="lebar">Sanggar Coret</h1>
+      <p>Kelas menggambar, mewarnai, dan cat air untuk anak 4–12 tahun di Solo. Satu kelas paling banyak 8 anak, semua bahan kami siapkan.</p>
+      <div class="aksi">
+        <a class="tombol" href="#daftar">Coba kelas pertama gratis</a>
+        <a class="tombol putih" href="#jadwal">Lihat jadwal</a>
+      </div>
+    </div>
+    <span class="tag t1" aria-hidden="true"><i>#</i>menggambar</span>
+    <span class="tag t2" aria-hidden="true"><i>#</i>mewarnai</span>
+    <span class="tag t3" aria-hidden="true"><i>#</i>komik</span>
+    <span class="tag t4" aria-hidden="true"><i>#</i>cat air</span>
+    <span class="tag t5" aria-hidden="true"><i>#</i>clay</span>
+    <span class="tag t6" aria-hidden="true"><i>#</i>kolase</span>
+  </section>
+</div>
+
+<main>
+  <section class="wrap panel" aria-labelledby="h-kenapa">
+    <div class="panel-isi">
+      <h2 id="h-kenapa" class="lebar">Kenapa anak betah di sini?</h2>
+      <div class="alasan">
+        <svg class="bentuk" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="g1" cx="35%" cy="30%"><stop offset="0" stop-color="#a9b4ff"/><stop offset="1" stop-color="#3f46d6"/></radialGradient></defs><path d="M32 4c6 0 8 6 13 8s11 1 13 7-3 9-2 14 5 9 2 14-9 4-13 7-6 10-13 10-9-6-13-8-11-2-13-7 3-9 2-14-6-9-2-14 9-3 13-6 7-11 13-11Z" fill="url(#g1)"/></svg>
+        <b>Kelas kecil</b><p>Paling banyak 8 anak, jadi kakak pengajar bisa mendampingi satu per satu.</p>
+      </div>
+      <div class="alasan">
+        <svg class="bentuk" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffb800"/></linearGradient></defs><path d="M32 2c2.4 16.4 13.6 27.6 30 30-16.4 2.4-27.6 13.6-30 30C29.6 45.6 18.4 34.4 2 32 18.4 29.6 29.6 18.4 32 2Z" fill="url(#g2)"/></svg>
+        <b>Boleh berantakan</b><p>Celemek, cat, dan kertas sudah kami siapkan. Baju di rumah tetap bersih.</p>
+      </div>
+      <div class="alasan">
+        <svg class="bentuk" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ff0c6"/><stop offset="1" stop-color="#34b878"/></linearGradient></defs><rect x="8" y="8" width="48" height="48" rx="16" transform="rotate(12 32 32)" fill="url(#g3)"/></svg>
+        <b>Pameran tiap semester</b><p>Karya anak dipajang di galeri kecil kami, keluarga boleh datang.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian" id="kelas" aria-labelledby="h-kelas">
+    <div class="wrap">
+      <div class="judul"><h2 id="h-kelas" class="lebar">Kelas sesuai usia</h2><p>Setiap kelas bertemu sekali seminggu selama 90 menit. Anak boleh pindah kelas kalau sudah siap.</p></div>
+      <div class="kelas">
+        <article style="--bg:var(--kuning-m);--aksen:#d89a00">
+          <span class="usia">4–6 tahun</span><h3 class="lebar">Coret Kecil</h3><p>Mengenal warna dan bentuk lewat crayon, jari, dan stempel.</p>
+          <ul><li><svg class="ik"><use href="#cek"/></svg>Melatih genggaman pensil</li><li><svg class="ik"><use href="#cek"/></svg>Mewarnai tanpa keluar garis</li><li><svg class="ik"><use href="#cek"/></svg>Kolase dari kertas warna</li></ul>
+          <div class="harga"><div><b>Rp300.000</b><small>per bulan, 4 pertemuan</small></div><a class="tombol kecil" href="#daftar">Coba gratis</a></div>
+        </article>
+        <article style="--bg:var(--merah-m);--aksen:#e05b8a">
+          <span class="usia">7–9 tahun</span><h3 class="lebar">Coret Tengah</h3><p>Menggambar dari pengamatan dan mulai bercerita lewat gambar.</p>
+          <ul><li><svg class="ik"><use href="#cek"/></svg>Gambar hewan dan benda di sekitar</li><li><svg class="ik"><use href="#cek"/></svg>Pensil warna dan cat poster</li><li><svg class="ik"><use href="#cek"/></svg>Clay sederhana</li></ul>
+          <div class="harga"><div><b>Rp350.000</b><small>per bulan, 4 pertemuan</small></div><a class="tombol kecil" href="#daftar">Coba gratis</a></div>
+        </article>
+        <article style="--bg:var(--hijau-m);--aksen:#239a5f">
+          <span class="usia">10–12 tahun</span><h3 class="lebar">Coret Besar</h3><p>Teknik yang lebih serius untuk anak yang ingin ikut lomba.</p>
+          <ul><li><svg class="ik"><use href="#cek"/></svg>Cat air dan gradasi</li><li><svg class="ik"><use href="#cek"/></svg>Perspektif dan proporsi</li><li><svg class="ik"><use href="#cek"/></svg>Membuat komik 4 panel</li></ul>
+          <div class="harga"><div><b>Rp400.000</b><small>per bulan, 4 pertemuan</small></div><a class="tombol kecil" href="#daftar">Coba gratis</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian" id="jadwal" aria-labelledby="h-jadwal">
+    <div class="wrap">
+      <div class="judul"><h2 id="h-jadwal" class="lebar">Jadwal minggu ini</h2><p>Pilih satu jadwal yang paling pas. Sisa kursi kami kabari lewat WhatsApp.</p></div>
+      <div class="bingkai-tabel" role="region" aria-label="Tabel jadwal kelas" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Jam</th><th scope="col">Selasa</th><th scope="col">Kamis</th><th scope="col">Jumat</th><th scope="col">Sabtu</th><th scope="col">Minggu</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">09.00–10.30</th><td></td><td></td><td></td><td><span class="sesi s-kecil">Coret Kecil<small>Sisa 2 kursi</small></span></td><td><span class="sesi s-tengah">Coret Tengah<small>Penuh</small></span></td></tr>
+            <tr><th scope="row">11.00–12.30</th><td></td><td></td><td></td><td><span class="sesi s-besar">Coret Besar<small>Sisa 3 kursi</small></span></td><td><span class="sesi s-kecil">Coret Kecil<small>Sisa 4 kursi</small></span></td></tr>
+            <tr><th scope="row">15.30–17.00</th><td><span class="sesi s-kecil">Coret Kecil<small>Sisa 1 kursi</small></span></td><td><span class="sesi s-tengah">Coret Tengah<small>Sisa 3 kursi</small></span></td><td><span class="sesi s-besar">Coret Besar<small>Sisa 5 kursi</small></span></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="keterangan" aria-label="Keterangan warna">
+        <li><i style="background:var(--kuning)"></i>Coret Kecil, 4–6 tahun</li>
+        <li><i style="background:var(--merah)"></i>Coret Tengah, 7–9 tahun</li>
+        <li><i style="background:var(--hijau)"></i>Coret Besar, 10–12 tahun</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bagian" aria-labelledby="h-bahan">
+    <div class="wrap bahan">
+      <div class="foto-bahan">
+        <img src="https://images.unsplash.com/photo-1453749024858-4bca89bd9edc?w=900&h=720&q=72&auto=format&fit=crop" width="900" height="720" alt="Krayon warna-warni dalam kotak kuning" loading="lazy">
+        <span class="tag" aria-hidden="true"><i>#</i>sudah termasuk</span>
+        <span class="tag bawah" aria-hidden="true"><i>#</i>aman untuk anak</span>
+      </div>
+      <div>
+        <h2 id="h-bahan" class="lebar">Datang saja, bahan kami siapkan</h2>
+        <p>Semua bahan sudah termasuk biaya bulanan dan memakai cat berbahan dasar air yang aman. Karya bisa dibawa pulang setiap selesai kelas.</p>
+        <ul class="daftar-bahan">
+          <li><span style="--c:#ffb800"></span>Crayon dan pensil warna</li>
+          <li><span style="--c:#ff8fb3"></span>Cat poster dan cat air</li>
+          <li><span style="--c:#5ccb93"></span>Kertas gambar A3</li>
+          <li><span style="--c:#3f46d6"></span>Clay dan alat pahat</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian" id="daftar" aria-labelledby="h-daftar">
+    <div class="wrap daftar">
+      <form class="kartu" action="#" aria-labelledby="h-daftar">
+        <h2 id="h-daftar" class="lebar">Coba kelas pertama gratis</h2>
+        <p>Isi data di bawah. Pesannya terkirim ke WhatsApp kami, lalu kami balas dengan jadwal yang masih kosong.</p>
+        <div class="dua">
+          <div class="isian"><label for="anak">Nama anak</label><input id="anak" autocomplete="off" required></div>
+          <div class="isian"><label for="usia">Usia anak</label><select id="usia"><option>4 tahun</option><option>5 tahun</option><option>6 tahun</option><option>7 tahun</option><option>8 tahun</option><option>9 tahun</option><option>10 tahun</option><option>11 tahun</option><option>12 tahun</option></select></div>
+        </div>
+        <div class="isian"><label for="ortu">Nomor WhatsApp orang tua</label><input id="ortu" type="tel" inputmode="tel" autocomplete="tel" required></div>
+        <fieldset class="isian">
+          <legend>Hari yang paling memungkinkan</legend>
+          <div class="hari">
+            <input type="checkbox" id="h1"><label for="h1">Selasa</label>
+            <input type="checkbox" id="h2"><label for="h2">Kamis</label>
+            <input type="checkbox" id="h3"><label for="h3">Jumat</label>
+            <input type="checkbox" id="h4" checked><label for="h4">Sabtu</label>
+            <input type="checkbox" id="h5"><label for="h5">Minggu</label>
+          </div>
+        </fieldset>
+        <button class="tombol" type="submit"><svg class="ik"><use href="#wa"/></svg>Kirim lewat WhatsApp</button>
+      </form>
+      <div class="faq">
+        <h2>Yang sering ditanyakan</h2>
+        <details><summary>Orang tua boleh menunggu di dalam?</summary><p>Boleh, kami punya ruang tunggu dengan jendela ke kelas. Tapi anak biasanya lebih fokus kalau tidak ditemani.</p></details>
+        <details><summary>Anak saya belum bisa menggambar sama sekali.</summary><p>Tidak apa-apa. Kelas Coret Kecil memang dimulai dari mengenal warna dan memegang crayon.</p></details>
+        <details><summary>Kalau anak sakit, apakah pertemuan hangus?</summary><p>Tidak. Pertemuan bisa diganti di jadwal lain pada bulan yang sama.</p></details>
+        <details><summary>Bisa bayar per pertemuan?</summary><p>Bisa, Rp100.000 per pertemuan. Paket bulanan lebih hemat.</p></details>
+        <div class="alamat"><b>Sanggar Coret</b><p>Jl. Adi Sucipto 58, Manahan, Banjarsari, Surakarta. Ada parkir mobil di halaman.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap kaki">
+    <a class="logo" href="#"><svg aria-hidden="true" style="width:28px;height:28px;color:var(--kuning)"><use href="#bintang"/></svg>Sanggar Coret</a>
+    <ul><li><a href="#">WhatsApp 0819-0466-2210</a></li><li><a href="#">Instagram @sanggarcoret</a></li><li>© 2026 Sanggar Coret</li></ul>
+  </div>
+</footer>
+</body>
+</html>
