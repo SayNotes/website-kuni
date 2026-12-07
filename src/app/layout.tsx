@@ -13,16 +13,16 @@ import { SKRIP_TEMA } from "@/components/TombolTema";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
-  title: "Webkuni — Jasa Pembuatan Website & Toko Online",
+  title: "WebKuni",
   description: SITE_DESC,
   icons: { icon: "/logo-wk.png" },
   openGraph: {
-    title: "Webkuni — Jasa Pembuatan Website & Toko Online",
+    title: "WebKuni",
     description:
       "Landing page, company profile, hingga toko online yang pesanannya masuk ke WhatsApp. Mulai Rp199rb.",
     locale: "id_ID",
     type: "website",
-    siteName: "Webkuni",
+    siteName: "WebKuni",
   },
   twitter: { card: "summary_large_image" },
 };
