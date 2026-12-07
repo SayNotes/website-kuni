@@ -4,8 +4,8 @@ import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
-/** Skrip kecil di <head> agar tema terpasang sebelum halaman tampil (tanpa kedip). */
-export const SKRIP_TEMA = `try{var t=localStorage.getItem("tema");if(t==="gelap"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
+/** Skrip kecil di <head> agar tema terpasang sebelum halaman tampil (tanpa kedip). Default terang; gelap hanya bila dipilih. */
+export const SKRIP_TEMA = `try{if(localStorage.getItem("tema")==="gelap")document.documentElement.classList.add("dark")}catch(e){}`;
 
 function langganan(cb: () => void) {
   const pengamat = new MutationObserver(cb);
