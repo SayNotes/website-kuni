@@ -13,11 +13,11 @@ import { SKRIP_TEMA } from "@/components/TombolTema";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
-  title: "WebKuni",
+  title: "Jasa Pembuatan Website UMKM | WebKuni",
   description: SITE_DESC,
   icons: { icon: "/logo-wk.png" },
   openGraph: {
-    title: "WebKuni",
+    title: "Jasa Pembuatan Website UMKM | WebKuni",
     description:
       "Landing page, company profile, hingga toko online yang pesanannya masuk ke WhatsApp. Mulai Rp199rb.",
     locale: "id_ID",
@@ -25,6 +25,8 @@ export const metadata: Metadata = {
     siteName: "WebKuni",
   },
   twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION && { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION } }),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

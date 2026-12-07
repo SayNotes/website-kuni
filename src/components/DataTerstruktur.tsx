@@ -23,10 +23,20 @@ export function DataTerstruktur() {
     },
   };
 
+  // WebSite: membantu Google menampilkan nama "WebKuni" di hasil pencarian.
+  const situs = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    alternateName: ["Webkuni", "webkuni.my.id"],
+    url: SITE_URL,
+    inLanguage: "id-ID",
+  };
+
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify([situs, data]).replace(/</g, "\\u003c") }}
     />
   );
 }
