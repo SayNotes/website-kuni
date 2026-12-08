@@ -134,11 +134,9 @@ export const termasuk = [
 
 export const layananMini = [
   { nama: "Setup domain & hosting", desk: "Website sudah jadi? Kami sambungkan domain, pasang SSL, dan online-kan.", harga: "Rp75rb" },
-  { nama: "Undangan digital", desk: "Pernikahan atau acara dengan RSVP dan peta.", harga: "Rp99rb" },
   { nama: "Perbaikan website", desk: "Untuk website dari tempat lain: tampilan rusak, form error, atau lambat.", harga: "mulai Rp50rb" },
-  { nama: "Pindah ke Webkuni", desk: "Website lama dipindahkan ke server kami, lalu kami yang urus.", harga: "Rp99rb" },
-  { nama: "Perawatan bulanan", desk: "Backup, update isi, dan pemantauan untuk website dari tempat lain.", harga: "Rp100rb/bln" },
-  { nama: "Google Maps & Profil Bisnis", desk: "Usaha muncul di Google Maps lengkap dengan jam buka dan foto.", harga: "Rp99rb" },
+  { nama: "Perawatan bulanan", desk: "Backup, update isi, dan pemantauan untuk website dari tempat lain.", harga: "Rp49rb/bln" },
+  { nama: "Google Maps & Profil Bisnis", desk: "Kami bantu daftarkan dan verifikasi usaha Anda di Google Maps, lengkap dengan jam buka dan foto.", harga: "Rp99rb" },
 ];
 
 export const langkah = [
