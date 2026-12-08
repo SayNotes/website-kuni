@@ -81,7 +81,7 @@ export const paket: Paket[] = [
     harga: "Rp199rb",
     hargaAngka: 199000,
     hargaNormal: 299000,
-    perpanjangan: 129000,
+    perpanjangan: 150000,
     fitur: ["1 halaman penuh", "Tombol WhatsApp & form kontak", "Ubah isi lewat WhatsApp 2x/bulan", "1x revisi"],
   },
   {
