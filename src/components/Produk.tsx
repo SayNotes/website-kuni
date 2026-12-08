@@ -77,7 +77,7 @@ export function Produk() {
                   <span className="text-[14px]">
                     <span className="block">
                       {p.hargaNormal ? <s className="mr-1.5 text-[13px] text-redup">{p.hargaNormal}</s> : <span className="text-redup">mulai </span>}
-                      <span className="font-medium">{p.harga}</span>
+                      <span className="text-[17px] font-semibold tracking-[-0.01em] text-biru">{p.harga}</span>
                       <span className="text-redup">{p.sekali ? " sekali bayar" : "/tahun"}</span>
                     </span>
                     {!p.sekali && (
