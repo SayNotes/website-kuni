@@ -1,4 +1,4 @@
-import { ALAMAT, EMAIL, INSTAGRAM_URL, navLinks, TIKTOK_URL, WA_KONSULTASI } from "@/lib/data";
+import { ALAMAT, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, navLinks, WA_KONSULTASI } from "@/lib/data";
 import { WaIcon } from "./WaIcon";
 import { Logo } from "./Logo";
 import { Pemandangan } from "./Pemandangan";
@@ -53,8 +53,7 @@ export function Footer() {
   const kontak = [
     { label: "WhatsApp", href: WA_KONSULTASI, ikon: <WaIcon className="size-[18px]" /> },
     { label: "Email", href: `mailto:${EMAIL}`, ikon: <IkonEmail /> },
-    { label: "Instagram", href: INSTAGRAM_URL, ikon: <IkonInstagram /> },
-    { label: "TikTok", href: TIKTOK_URL, ikon: <IkonTiktok /> },
+    { label: `Instagram ${INSTAGRAM_HANDLE}`, href: INSTAGRAM_URL, ikon: <IkonInstagram /> },
   ];
 
   return (
@@ -101,6 +100,16 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block text-[15px] text-tinta transition-colors hover:text-biru"
+            >
+              <span className="text-redup">Instagram </span>
+              {INSTAGRAM_HANDLE}
+            </a>
+            <br />
             <a
               href={WA_KONSULTASI}
               target="_blank"
@@ -170,10 +179,4 @@ function IkonInstagram() {
   );
 }
 
-function IkonTiktok() {
-  return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.7a7.9 7.9 0 0 0 4.6 1.5V6.8A4.6 4.6 0 0 1 16.6 2Z" />
-    </svg>
-  );
-}
+

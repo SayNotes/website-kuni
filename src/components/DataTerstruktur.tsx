@@ -1,4 +1,4 @@
-import { WA_NUMBER } from "@/lib/data";
+import { INSTAGRAM_URL, WA_NUMBER } from "@/lib/data";
 import { SITE_DESC, SITE_NAME, SITE_URL } from "@/lib/site";
 
 /** Data terstruktur (schema.org) agar Google paham Webkuni adalah jasa lokal. */
@@ -12,6 +12,7 @@ export function DataTerstruktur() {
     image: `${SITE_URL}/opengraph-image`,
     description: SITE_DESC,
     telephone: `+${WA_NUMBER}`,
+    sameAs: [INSTAGRAM_URL],
     email: "halo@webkuni.id",
     priceRange: "Rp99.000 – Rp1.290.000",
     areaServed: { "@type": "Country", name: "Indonesia" },

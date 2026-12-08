@@ -1,4 +1,5 @@
-export const WA_NUMBER = "6281234567890";
+/** Nomor WhatsApp pemesanan: 0898-6025-862 (format internasional untuk wa.me). */
+export const WA_NUMBER = "628986025862";
 
 export function waLink(text: string) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -11,7 +12,7 @@ export const WA_KONSULTASI = waLink(
 /** Kontak & media sosial. Ganti dengan akun asli sebelum online. */
 export const EMAIL = "halo@webkuni.id";
 export const INSTAGRAM_URL = "https://www.instagram.com/webkuniofficial/";
-export const TIKTOK_URL = "https://tiktok.com/@webkuni.id";
+export const INSTAGRAM_HANDLE = "@webkuniofficial";
 export const ALAMAT = { kota: "Surakarta", provinsi: "Jawa Tengah" };
 
 export const navLinks = [
