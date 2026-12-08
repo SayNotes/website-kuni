@@ -27,15 +27,19 @@ export type Kategori = "Bisnis" | "Toko" | "Edukasi" | "Acara & Sosial" | "Siste
 export const kategori: ("Semua" | Kategori)[] = ["Semua", "Bisnis", "Toko", "Edukasi", "Acara & Sosial"];
 
 /** `sekali`: bayar sekali pakai (mis. undangan), bukan per tahun */
-type Produk = { nama: string; desk: string; harga: string; kategori: Kategori; sekali?: boolean };
+/** `hargaNormal`: harga sebelum promo, tampil dicoret */
+type Produk = { nama: string; desk: string; harga: string; hargaNormal?: string; kategori: Kategori; sekali?: boolean };
+
+/** Label promo di kartu paket utama. */
+export const LABEL_PROMO = "Promo Pembukaan";
 
 /** Jenis website yang ditawarkan saat ini. */
 export const produk: Produk[] = [
-  { nama: "Landing Page", desk: "Satu halaman untuk promo, jasa, atau iklan.", harga: "Rp199rb", kategori: "Bisnis" },
-  { nama: "Company Profile", desk: "Profil usaha lengkap dengan layanan, tim, dan kontak.", harga: "Rp599rb", kategori: "Bisnis" },
+  { nama: "Landing Page", desk: "Satu halaman untuk promo, jasa, atau iklan.", harga: "Rp199rb", hargaNormal: "Rp299rb", kategori: "Bisnis" },
+  { nama: "Company Profile", desk: "Profil usaha lengkap dengan layanan, tim, dan kontak.", harga: "Rp599rb", hargaNormal: "Rp899rb", kategori: "Bisnis" },
   { nama: "Portofolio & Personal", desk: "Tampilkan karya dan CV untuk freelancer atau kreator.", harga: "Rp199rb", kategori: "Bisnis" },
   { nama: "Blog & Berita", desk: "Website artikel dengan kategori, pencarian, dan SEO.", harga: "Rp499rb", kategori: "Bisnis" },
-  { nama: "Toko Online", desk: "Katalog produk dan keranjang, pesanan masuk ke WhatsApp.", harga: "Rp999rb", kategori: "Toko" },
+  { nama: "Toko Online", desk: "Katalog produk dan keranjang, pesanan masuk ke WhatsApp.", harga: "Rp999rb", hargaNormal: "Rp1,49jt", kategori: "Toko" },
   { nama: "Restoran & Menu Digital", desk: "Menu berfoto dan QR meja, pesanan masuk ke WhatsApp.", harga: "Rp349rb", kategori: "Toko" },
   { nama: "Properti & Katalog", desk: "Daftar rumah atau kendaraan dengan filter, tanya langsung via WhatsApp.", harga: "Rp699rb", kategori: "Toko" },
   { nama: "Sekolah & Pesantren", desk: "Profil, berita, info PPDB, dan galeri kegiatan.", harga: "Rp1,29jt", kategori: "Edukasi" },
@@ -61,6 +65,8 @@ export type Paket = {
   /** harga tahun pertama (sudah termasuk pembuatan) */
   harga: string;
   hargaAngka: number;
+  /** harga normal sebelum promo, tampil dicoret */
+  hargaNormal: number;
   /** biaya perpanjangan per tahun, tetap */
   perpanjangan: number;
   fitur: string[];
@@ -74,6 +80,7 @@ export const paket: Paket[] = [
     desk: "Satu halaman untuk promo, jasa, atau personal branding. Langsung online dan siap dibagikan.",
     harga: "Rp199rb",
     hargaAngka: 199000,
+    hargaNormal: 299000,
     perpanjangan: 129000,
     fitur: ["1 halaman penuh", "Tombol WhatsApp & form kontak", "Ubah isi lewat WhatsApp 2x/bulan", "1x revisi"],
   },
@@ -82,6 +89,7 @@ export const paket: Paket[] = [
     desk: "Website resmi untuk UMKM, kantor, atau komunitas.",
     harga: "Rp599rb",
     hargaAngka: 599000,
+    hargaNormal: 899000,
     perpanjangan: 399000,
     laris: true,
     fitur: ["Sampai 5 halaman", "SEO dasar & Google Maps", "Dashboard edit konten", "3x revisi"],
@@ -91,6 +99,7 @@ export const paket: Paket[] = [
     desk: "Pesanan langsung masuk ke WhatsApp Anda. Tanpa biaya bulanan dan tanpa batas pesanan.",
     harga: "Rp999rb",
     hargaAngka: 999000,
+    hargaNormal: 1490000,
     perpanjangan: 599000,
     fitur: ["Sampai 100 produk", "Keranjang & pesan via WhatsApp", "Tanpa batas jumlah pesanan", "Kategori & pencarian", "Dashboard kelola produk", "3x revisi"],
   },

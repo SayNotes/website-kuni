@@ -73,9 +73,9 @@ export function Produk() {
                   <span className="label-mono shrink-0 text-redup">{p.kategori}</span>
                 </span>
                 <span className="mt-1.5 flex-1 text-[14px] leading-relaxed text-redup">{p.desk}</span>
-                <span className="mt-5 flex items-center justify-between border-t border-garis pt-4">
+                <span className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-garis pt-4">
                   <span className="text-[14px]">
-                    <span className="text-redup">mulai </span>
+                    {p.hargaNormal ? <s className="mr-1.5 text-[13px] text-redup">{p.hargaNormal}</s> : <span className="text-redup">mulai </span>}
                     <span className="font-medium">{p.harga}</span>
                     <span className="text-redup">{p.sekali ? "" : "/tahun"}</span>
                   </span>

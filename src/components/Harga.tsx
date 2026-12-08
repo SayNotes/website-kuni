@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { paket, termasuk, waLink, type Paket } from "@/lib/data";
+import { LABEL_PROMO, paket, termasuk, waLink, type Paket } from "@/lib/data";
 import { AnimatedNumber, rupiahRingkas } from "./AnimatedNumber";
 import { Reveal } from "./Reveal";
 import { Centang } from "./SebelumSesudah";
@@ -101,7 +101,8 @@ function KartuPaket({ p }: { p: Paket }) {
       }}
       className={`kartu flex w-[84%] shrink-0 snap-start flex-col p-6 sm:h-full sm:w-auto ${p.laris ? "ring-2 ring-biru" : ""}`}
     >
-      <div className="flex h-6 items-center max-lg:h-auto max-lg:empty:hidden">
+      <div className="flex h-6 flex-wrap items-center gap-1.5">
+        <span className="rounded-md bg-hijau/12 px-2 py-0.5 font-mono text-xs whitespace-nowrap text-hijau">{LABEL_PROMO}</span>
         {p.laris && (
           <span className="rounded-md bg-biru-muda px-2 py-0.5 font-mono text-xs whitespace-nowrap text-biru">Rekomendasi</span>
         )}
@@ -110,6 +111,12 @@ function KartuPaket({ p }: { p: Paket }) {
       <p className="mt-2 text-[15px] leading-relaxed text-redup lg:min-h-[96px]">{p.desk}</p>
 
       <div className="mt-5">
+        <span className="flex items-center gap-2 text-[15px]">
+          <s className="text-redup decoration-redup/70">{rupiah(p.hargaNormal)}</s>
+          <span className="rounded-md bg-hijau/12 px-1.5 py-0.5 text-[12px] font-medium text-hijau">
+            Hemat {Math.round((1 - p.hargaAngka / p.hargaNormal) * 100)}%
+          </span>
+        </span>
         <AnimatedNumber
           value={p.hargaAngka}
           prefix="Rp"
