@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { angkaRupiah, kategori, produk, setaraBulan, waLink } from "@/lib/data";
 import { Reveal } from "./Reveal";
+import { WaIcon } from "./WaIcon";
 
 export function Produk() {
   const [aktif, setAktif] = useState<(typeof kategori)[number]>("Semua");
@@ -73,7 +74,11 @@ export function Produk() {
                   <span className="label-mono shrink-0 text-redup">{p.kategori}</span>
                 </span>
                 <span className="mt-1.5 flex-1 text-[14px] leading-relaxed text-redup">{p.desk}</span>
-                <span className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-garis pt-4">
+                <span className="mt-5 flex items-center gap-3 border-t border-garis pt-4">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-biru-muda text-biru transition-transform group-hover:scale-105">
+                    <WaIcon className="size-[18px]" />
+                    <span className="sr-only">Tanya via WhatsApp</span>
+                  </span>
                   <span className="text-[14px]">
                     <span className="block">
                       {p.hargaNormal ? <s className="mr-1.5 text-[13px] text-redup">{p.hargaNormal}</s> : <span className="text-redup">mulai </span>}
@@ -85,9 +90,6 @@ export function Produk() {
                         setara {setaraBulan(angkaRupiah(p.harga))}/bln{p.perpanjangan && ` · perpanjangan ${p.perpanjangan}/thn`}
                       </span>
                     )}
-                  </span>
-                  <span className="text-[13px] font-medium text-biru underline-offset-4 group-hover:underline">
-                    Tanya via WhatsApp
                   </span>
                 </span>
               </a>
