@@ -100,7 +100,7 @@ export const paket: Paket[] = [
     hargaAngka: 399000,
     hargaNormal: 599000,
     perpanjangan: 199000,
-    fitur: ["1 halaman, hingga 7 section", "Domain .my.id (upgrade .com +Rp150rb/thn)", "Tombol WhatsApp & form kontak", "Ubah isi lewat WhatsApp 2x/bulan", "1x revisi"],
+    fitur: ["1 halaman, hingga 7 section", "Tombol WhatsApp & form kontak", "Ubah isi lewat WhatsApp 2x/bulan", "1x revisi"],
   },
   {
     nama: "Company Profile",
