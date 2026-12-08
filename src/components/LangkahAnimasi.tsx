@@ -205,7 +205,7 @@ export function IlusInvoice({ urutan = 0 }: { urutan?: number }) {
             transition={{ duration: 0.3 }}
           >
             <span className="text-redup">Company Profile</span>
-            <span>Rp799.000</span>
+            <span>Rp699.000</span>
           </motion.div>
           <motion.div
             className="-mx-1.5 flex justify-between rounded-md border-t border-dashed border-garis px-1.5 pt-1.5 pb-0.5 font-medium"
@@ -218,7 +218,7 @@ export function IlusInvoice({ urutan = 0 }: { urutan?: number }) {
             transition={{ duration: 0.3, delay: baris && fase === 2 ? 0.12 : 0 }}
           >
             <span>DP 50%</span>
-            <span>Rp399.500</span>
+            <span>Rp349.500</span>
           </motion.div>
         </div>
       </motion.div>

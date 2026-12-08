@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Jasa Pembuatan Website UMKM | WebKuni",
     description:
-      "Landing page, company profile, hingga toko online yang pesanannya masuk ke WhatsApp. Mulai Rp199rb.",
+      "Landing page, company profile, hingga toko online yang pesanannya masuk ke WhatsApp. Mulai Rp399rb.",
     locale: "id_ID",
     type: "website",
     siteName: "WebKuni",

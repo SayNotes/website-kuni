@@ -80,7 +80,11 @@ export function Produk() {
                       <span className="font-medium">{p.harga}</span>
                       <span className="text-redup">{p.sekali ? " sekali bayar" : "/tahun"}</span>
                     </span>
-                    {!p.sekali && <span className="block text-[12px] text-redup">setara {setaraBulan(angkaRupiah(p.harga))}/bulan</span>}
+                    {!p.sekali && (
+                      <span className="block text-[12px] text-redup">
+                        setara {setaraBulan(angkaRupiah(p.harga))}/bln{p.perpanjangan && ` · perpanjangan ${p.perpanjangan}/thn`}
+                      </span>
+                    )}
                   </span>
                   <span className="text-[13px] font-medium text-biru underline-offset-4 group-hover:underline">
                     Tanya via WhatsApp

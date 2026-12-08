@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { WA_KONSULTASI } from "@/lib/data";
+import { paket, WA_KONSULTASI } from "@/lib/data";
 import { HeroDemo } from "./HeroDemo";
 import { CatatanGrid, CatatanSekitar } from "./CatatanManfaat";
 import { KataBerganti } from "./KataBerganti";
@@ -60,7 +60,7 @@ export function Hero() {
             <a href="#harga" className="tombol-kedua pr-1.5">
               Lihat paket
               <span className="ml-2 border-l border-garis pl-3 pr-2 text-redup">
-                mulai Rp199rb
+                mulai {paket[0].harga}
               </span>
             </a>
           </div>
