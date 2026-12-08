@@ -53,9 +53,9 @@ export const setaraBulan = (tahunan: number) => `Rp${Math.round(tahunan / 12 / 1
 
 /** Jenis website yang ditawarkan saat ini. */
 export const produk: Produk[] = [
-  { nama: "Landing Page", desk: "Satu halaman untuk promo, jasa, atau iklan.", harga: "Rp399rb", hargaNormal: "Rp599rb", perpanjangan: "Rp150rb", kategori: "Bisnis" },
+  { nama: "Landing Page", desk: "Satu halaman untuk promo, jasa, atau iklan.", harga: "Rp399rb", hargaNormal: "Rp599rb", perpanjangan: "Rp199rb", kategori: "Bisnis" },
   { nama: "Company Profile", desk: "Profil usaha lengkap dengan layanan, tim, dan kontak.", harga: "Rp699rb", hargaNormal: "Rp1,05jt", perpanjangan: "Rp399rb", kategori: "Bisnis" },
-  { nama: "Portofolio & Personal", desk: "1 halaman berbasis template untuk karya dan CV freelancer atau kreator.", harga: "Rp199rb", perpanjangan: "Rp150rb", kategori: "Bisnis" },
+  { nama: "Portofolio & Personal", desk: "1 halaman berbasis template untuk karya dan CV freelancer atau kreator.", harga: "Rp199rb", perpanjangan: "Rp99rb", kategori: "Bisnis" },
   { nama: "Blog & Berita", desk: "Website artikel dengan kategori, pencarian, dan SEO.", harga: "Rp799rb", perpanjangan: "Rp399rb", kategori: "Bisnis" },
   { nama: "Toko Online", desk: "Katalog produk dan keranjang, pesanan masuk ke WhatsApp.", harga: "Rp1,19jt", hargaNormal: "Rp1,79jt", perpanjangan: "Rp599rb", kategori: "Toko" },
   { nama: "Restoran & Menu Digital", desk: "Menu berfoto dan QR meja, pesanan masuk ke WhatsApp.", harga: "Rp699rb", perpanjangan: "Rp399rb", kategori: "Toko" },
@@ -99,8 +99,8 @@ export const paket: Paket[] = [
     harga: "Rp399rb",
     hargaAngka: 399000,
     hargaNormal: 599000,
-    perpanjangan: 150000,
-    fitur: ["1 halaman, hingga 7 section", "Domain .my.id (bisa upgrade ke .com)", "Tombol WhatsApp & form kontak", "Ubah isi lewat WhatsApp 2x/bulan", "1x revisi"],
+    perpanjangan: 199000,
+    fitur: ["1 halaman, hingga 7 section", "Domain .my.id (upgrade .com +Rp150rb/thn)", "Tombol WhatsApp & form kontak", "Ubah isi lewat WhatsApp 2x/bulan", "1x revisi"],
   },
   {
     nama: "Company Profile",
