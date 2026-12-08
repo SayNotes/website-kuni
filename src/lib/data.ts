@@ -44,7 +44,7 @@ export const setaraBulan = (tahunan: number) => `Rp${Math.round(tahunan / 12 / 1
 
 /** Jenis website yang ditawarkan saat ini. */
 export const produk: Produk[] = [
-  { nama: "Landing Page", desk: "Satu halaman untuk promo, jasa, atau iklan.", harga: "Rp199rb", hargaNormal: "Rp299rb", kategori: "Bisnis" },
+  { nama: "Landing Page", desk: "Satu halaman untuk promo, jasa, atau iklan.", harga: "Rp399rb", hargaNormal: "Rp599rb", kategori: "Bisnis" },
   { nama: "Company Profile", desk: "Profil usaha lengkap dengan layanan, tim, dan kontak.", harga: "Rp699rb", hargaNormal: "Rp1,05jt", kategori: "Bisnis" },
   { nama: "Portofolio & Personal", desk: "Tampilkan karya dan CV untuk freelancer atau kreator.", harga: "Rp199rb", kategori: "Bisnis" },
   { nama: "Blog & Berita", desk: "Website artikel dengan kategori, pencarian, dan SEO.", harga: "Rp499rb", kategori: "Bisnis" },
@@ -87,11 +87,11 @@ export const paket: Paket[] = [
   {
     nama: "Landing Page",
     desk: "Satu halaman untuk promo, jasa, atau personal branding. Langsung online dan siap dibagikan.",
-    harga: "Rp199rb",
-    hargaAngka: 199000,
-    hargaNormal: 299000,
+    harga: "Rp399rb",
+    hargaAngka: 399000,
+    hargaNormal: 599000,
     perpanjangan: 150000,
-    fitur: ["1 halaman penuh", "Tombol WhatsApp & form kontak", "Ubah isi lewat WhatsApp 2x/bulan", "1x revisi"],
+    fitur: ["1 halaman, hingga 7 section", "Tombol WhatsApp & form kontak", "Ubah isi lewat WhatsApp 2x/bulan", "1x revisi"],
   },
   {
     nama: "Company Profile",
