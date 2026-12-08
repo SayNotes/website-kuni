@@ -31,12 +31,21 @@ export const kategori: ("Semua" | Kategori)[] = ["Semua", "Bisnis", "Toko", "Edu
 type Produk = { nama: string; desk: string; harga: string; hargaNormal?: string; kategori: Kategori; sekali?: boolean };
 
 /** Label promo di kartu paket utama. */
-export const LABEL_PROMO = "Promo Pembukaan";
+export const LABEL_PROMO = "Diskon";
+
+/** "Rp199rb" / "Rp1,29jt" → 199000 / 1290000 */
+export const angkaRupiah = (s: string) => {
+  const m = s.match(/Rp([\d,]+)(rb|jt)/);
+  return m ? parseFloat(m[1].replace(",", ".")) * (m[2] === "jt" ? 1e6 : 1e3) : 0;
+};
+
+/** Harga per tahun dibagi 12, dibulatkan ke ribuan: 199000 → "Rp17rb" */
+export const setaraBulan = (tahunan: number) => `Rp${Math.round(tahunan / 12 / 1000)}rb`;
 
 /** Jenis website yang ditawarkan saat ini. */
 export const produk: Produk[] = [
   { nama: "Landing Page", desk: "Satu halaman untuk promo, jasa, atau iklan.", harga: "Rp199rb", hargaNormal: "Rp299rb", kategori: "Bisnis" },
-  { nama: "Company Profile", desk: "Profil usaha lengkap dengan layanan, tim, dan kontak.", harga: "Rp599rb", hargaNormal: "Rp899rb", kategori: "Bisnis" },
+  { nama: "Company Profile", desk: "Profil usaha lengkap dengan layanan, tim, dan kontak.", harga: "Rp699rb", hargaNormal: "Rp1,05jt", kategori: "Bisnis" },
   { nama: "Portofolio & Personal", desk: "Tampilkan karya dan CV untuk freelancer atau kreator.", harga: "Rp199rb", kategori: "Bisnis" },
   { nama: "Blog & Berita", desk: "Website artikel dengan kategori, pencarian, dan SEO.", harga: "Rp499rb", kategori: "Bisnis" },
   { nama: "Toko Online", desk: "Katalog produk dan keranjang, pesanan masuk ke WhatsApp.", harga: "Rp1,19jt", hargaNormal: "Rp1,79jt", kategori: "Toko" },
@@ -87,9 +96,9 @@ export const paket: Paket[] = [
   {
     nama: "Company Profile",
     desk: "Website resmi untuk UMKM, kantor, atau komunitas.",
-    harga: "Rp599rb",
-    hargaAngka: 599000,
-    hargaNormal: 899000,
+    harga: "Rp699rb",
+    hargaAngka: 699000,
+    hargaNormal: 1050000,
     perpanjangan: 399000,
     laris: true,
     fitur: ["Sampai 5 halaman", "SEO dasar & Google Maps", "Dashboard edit konten", "3x revisi"],

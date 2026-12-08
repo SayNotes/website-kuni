@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { kategori, produk, waLink } from "@/lib/data";
+import { angkaRupiah, kategori, produk, setaraBulan, waLink } from "@/lib/data";
 import { Reveal } from "./Reveal";
 
 export function Produk() {
@@ -75,9 +75,12 @@ export function Produk() {
                 <span className="mt-1.5 flex-1 text-[14px] leading-relaxed text-redup">{p.desk}</span>
                 <span className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-garis pt-4">
                   <span className="text-[14px]">
-                    {p.hargaNormal ? <s className="mr-1.5 text-[13px] text-redup">{p.hargaNormal}</s> : <span className="text-redup">mulai </span>}
-                    <span className="font-medium">{p.harga}</span>
-                    <span className="text-redup">{p.sekali ? "" : "/tahun"}</span>
+                    <span className="block">
+                      {p.hargaNormal ? <s className="mr-1.5 text-[13px] text-redup">{p.hargaNormal}</s> : <span className="text-redup">mulai </span>}
+                      <span className="font-medium">{p.harga}</span>
+                      <span className="text-redup">{p.sekali ? " sekali bayar" : "/tahun"}</span>
+                    </span>
+                    {!p.sekali && <span className="block text-[12px] text-redup">setara {setaraBulan(angkaRupiah(p.harga))}/bulan</span>}
                   </span>
                   <span className="text-[13px] font-medium text-biru underline-offset-4 group-hover:underline">
                     Tanya via WhatsApp

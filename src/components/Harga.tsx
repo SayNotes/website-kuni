@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { LABEL_PROMO, paket, termasuk, waLink, type Paket } from "@/lib/data";
+import { LABEL_PROMO, paket, setaraBulan, termasuk, waLink, type Paket } from "@/lib/data";
 import { AnimatedNumber, rupiahRingkas } from "./AnimatedNumber";
 import { Reveal } from "./Reveal";
 import { Centang } from "./SebelumSesudah";
@@ -123,7 +123,9 @@ function KartuPaket({ p }: { p: Paket }) {
           format={rupiahRingkas}
           className="block text-[40px] leading-[1.1] font-medium tracking-[-0.04em] tabular-nums"
         />
-        <span className="block text-[14px] text-redup">tahun pertama</span>
+        <span className="block text-[14px] text-redup">
+          tahun pertama · setara <span className="font-medium whitespace-nowrap text-tinta">{setaraBulan(p.hargaAngka)}/bulan</span>
+        </span>
         <span className="mt-3 block border-t border-dashed border-garis pt-3 text-[14px] text-redup">
           Perpanjangan <span className="font-medium whitespace-nowrap text-tinta">{rupiah(p.perpanjangan)}/tahun</span>
         </span>
