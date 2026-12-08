@@ -114,7 +114,7 @@ function KartuPaket({ p }: { p: Paket }) {
         <span className="flex items-center gap-2 text-[15px]">
           <s className="text-redup decoration-redup/70">{rupiah(p.hargaNormal)}</s>
           <span className="rounded-md bg-hijau/12 px-1.5 py-0.5 text-[12px] font-medium text-hijau">
-            Hemat {Math.round((1 - p.hargaAngka / p.hargaNormal) * 100)}%
+            Hemat {Math.floor((1 - p.hargaAngka / p.hargaNormal) * 100)}%
           </span>
         </span>
         <AnimatedNumber
