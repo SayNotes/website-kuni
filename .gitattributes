@@ -1,0 +1,7 @@
+# Folder demo berisi situs statis (HTML) — bukan kode utama aplikasi Next.js.
+# Dikecualikan dari statistik bahasa GitHub supaya TypeScript jadi mayoritas.
+public/demo/** linguist-vendored
+public/demo/**/*.html linguist-documentation
+
+# Normalisasi line ending
+* text=auto eol=lf
