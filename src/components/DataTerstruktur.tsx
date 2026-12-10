@@ -8,7 +8,7 @@ export function DataTerstruktur() {
     "@type": "ProfessionalService",
     name: SITE_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/logo-wk.png`,
+    logo: `${SITE_URL}/icon-512.png`,
     image: `${SITE_URL}/opengraph-image`,
     description: SITE_DESC,
     telephone: `+${WA_NUMBER}`,

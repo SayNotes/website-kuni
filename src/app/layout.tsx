@@ -15,7 +15,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   title: "Jasa Pembuatan Website UMKM | WebKuni",
   description: SITE_DESC,
-  icons: { icon: "/logo-wk.png" },
   openGraph: {
     title: "Jasa Pembuatan Website UMKM | WebKuni",
     description:
