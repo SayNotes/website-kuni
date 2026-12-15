@@ -23,7 +23,6 @@ const contoh: Contoh[] = [
   { jenis: "Travel & tur", desk: "Jadwal open trip, sisa kursi, dan paket perjalanan", nama: "Jelajah Nusa", demo: "/demo/travel/index.html" },
   { jenis: "Portofolio & CV", desk: "Karya pilihan, pengalaman kerja, dan unduh CV", nama: "Raka Aditya", demo: "/demo/portofolio/index.html" },
   { jenis: "Kursus", desk: "Kelas per usia, jadwal mingguan, dan daftar uji coba", nama: "Sanggar Coret", demo: "/demo/kursus/index.html" },
-  { jenis: "Undangan digital", desk: "Animasi buka undangan, hitung mundur, dan konfirmasi kehadiran", nama: "Rani & Dimas", demo: "/demo/undangan/index.html", pratinjau: "/demo/undangan/index.html#isi" },
 ];
 
 const N = contoh.length;
